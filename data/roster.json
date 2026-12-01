@@ -1,0 +1,693 @@
+{
+ "_help": "Built-in roster from nfl.com/teams/las-vegas-raiders/roster (active players with numbers), checked Nov 16 2026. Depth-chart positions (LT/LG/RG/RT) kept for the offensive starters. 'starter' = first-team offense used in the Sunday sim; 'featured' = shown in team check-ins. Players can paste a fresher roster in Settings. Painted portraits (from the user's v2 asset pack) for Nailor, Tucker, Miller, Bech, Jeanty and Bowers; everyone else gets a jersey card.",
+ "updated": "2026-11-16",
+ "players": [
+  {
+   "id": "ashton-jeanty",
+   "name": "Ashton Jeanty",
+   "number": 2,
+   "position": "RB",
+   "portrait": "img/portraits/ashton-jeanty.webp",
+   "starter": true,
+   "featured": true
+  },
+  {
+   "id": "connor-heyward",
+   "name": "Connor Heyward",
+   "number": 34,
+   "position": "FB",
+   "portrait": {
+    "card": {
+     "number": 34,
+     "pos": "FB"
+    }
+   },
+   "starter": true,
+   "featured": true
+  },
+  {
+   "id": "jalen-nailor",
+   "name": "Jalen Nailor",
+   "number": 9,
+   "position": "WR",
+   "portrait": "img/portraits/jalen-nailor.webp",
+   "starter": true,
+   "featured": true,
+   "lockerSlot": "center"
+  },
+  {
+   "id": "tre-tucker",
+   "name": "Tre Tucker",
+   "number": 1,
+   "position": "WR",
+   "portrait": "img/portraits/tre-tucker.webp",
+   "starter": true,
+   "featured": true,
+   "lockerSlot": "left"
+  },
+  {
+   "id": "brock-bowers",
+   "name": "Brock Bowers",
+   "number": 89,
+   "position": "TE",
+   "portrait": "img/portraits/brock-bowers.webp",
+   "starter": true,
+   "featured": true
+  },
+  {
+   "id": "kolton-miller",
+   "name": "Kolton Miller",
+   "number": 74,
+   "position": "LT",
+   "portrait": "img/portraits/kolton-miller.webp",
+   "starter": true,
+   "featured": true,
+   "lockerSlot": "right"
+  },
+  {
+   "id": "spencer-burford",
+   "name": "Spencer Burford",
+   "number": 70,
+   "position": "LG",
+   "portrait": {
+    "card": {
+     "number": 70,
+     "pos": "LG"
+    }
+   },
+   "starter": true,
+   "featured": true
+  },
+  {
+   "id": "tyler-linderbaum",
+   "name": "Tyler Linderbaum",
+   "number": 65,
+   "position": "C",
+   "portrait": {
+    "card": {
+     "number": 65,
+     "pos": "C"
+    }
+   },
+   "starter": true,
+   "featured": true
+  },
+  {
+   "id": "jackson-powers-johnson",
+   "name": "Jackson Powers-Johnson",
+   "number": 58,
+   "position": "RG",
+   "portrait": {
+    "card": {
+     "number": 58,
+     "pos": "RG"
+    }
+   },
+   "starter": true,
+   "featured": true
+  },
+  {
+   "id": "dj-glaze",
+   "name": "DJ Glaze",
+   "number": 71,
+   "position": "RT",
+   "portrait": {
+    "card": {
+     "number": 71,
+     "pos": "RT"
+    }
+   },
+   "starter": true,
+   "featured": true
+  },
+  {
+   "id": "jack-bech",
+   "name": "Jack Bech",
+   "number": 18,
+   "position": "WR",
+   "portrait": "img/portraits/jack-bech.webp",
+   "starter": false,
+   "featured": true
+  },
+  {
+   "id": "michael-mayer",
+   "name": "Michael Mayer",
+   "number": 87,
+   "position": "TE",
+   "portrait": {
+    "card": {
+     "number": 87,
+     "pos": "TE"
+    }
+   },
+   "starter": false,
+   "featured": true
+  },
+  {
+   "id": "donte-thornton",
+   "name": "Dont'e Thornton Jr.",
+   "number": 10,
+   "position": "WR",
+   "portrait": {
+    "card": {
+     "number": 10,
+     "pos": "WR"
+    }
+   },
+   "starter": false,
+   "featured": true
+  },
+  {
+   "id": "aidan-oconnell",
+   "name": "Aidan O'Connell",
+   "number": 12,
+   "position": "QB",
+   "portrait": {
+    "card": {
+     "number": 12,
+     "pos": "QB"
+    }
+   },
+   "starter": false,
+   "featured": true
+  },
+  {
+   "id": "chigozie-anusiem",
+   "name": "Chigozie Anusiem",
+   "number": 29,
+   "position": "DB",
+   "portrait": {
+    "card": {
+     "number": 29,
+     "pos": "DB"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "malik-benson",
+   "name": "Malik Benson",
+   "number": 19,
+   "position": "WR",
+   "portrait": {
+    "card": {
+     "number": 19,
+     "pos": "WR"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "thomas-booker",
+   "name": "Thomas Booker",
+   "number": 99,
+   "position": "DT",
+   "portrait": {
+    "card": {
+     "number": 99,
+     "pos": "DT"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "adam-butler",
+   "name": "Adam Butler",
+   "number": 69,
+   "position": "DT",
+   "portrait": {
+    "card": {
+     "number": 69,
+     "pos": "DT"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "jeremy-chinn",
+   "name": "Jeremy Chinn",
+   "number": 11,
+   "position": "SAF",
+   "portrait": {
+    "card": {
+     "number": 11,
+     "pos": "SAF"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "aj-cole",
+   "name": "AJ Cole",
+   "number": 6,
+   "position": "P",
+   "portrait": {
+    "card": {
+     "number": 6,
+     "pos": "P"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "maxx-crosby",
+   "name": "Maxx Crosby",
+   "number": 98,
+   "position": "DE",
+   "portrait": {
+    "card": {
+     "number": 98,
+     "pos": "DE"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "nakobe-dean",
+   "name": "Nakobe Dean",
+   "number": 17,
+   "position": "LB",
+   "portrait": {
+    "card": {
+     "number": 17,
+     "pos": "LB"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "tommy-eichenberg",
+   "name": "Tommy Eichenberg",
+   "number": 44,
+   "position": "LB",
+   "portrait": {
+    "card": {
+     "number": 44,
+     "pos": "LB"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "foley-fatukasi",
+   "name": "Foley Fatukasi",
+   "number": 94,
+   "position": "DT",
+   "portrait": {
+    "card": {
+     "number": 94,
+     "pos": "DT"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "matt-gay",
+   "name": "Matt Gay",
+   "number": 14,
+   "position": "K",
+   "portrait": {
+    "card": {
+     "number": 14,
+     "pos": "K"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "charles-grant",
+   "name": "Charles Grant",
+   "number": 60,
+   "position": "OT",
+   "portrait": {
+    "card": {
+     "number": 60,
+     "pos": "OT"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "tonka-hemingway",
+   "name": "Tonka Hemingway",
+   "number": 97,
+   "position": "DT",
+   "portrait": {
+    "card": {
+     "number": 97,
+     "pos": "DT"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "dalton-johnson",
+   "name": "Dalton Johnson",
+   "number": 43,
+   "position": "SAF",
+   "portrait": {
+    "card": {
+     "number": 43,
+     "pos": "SAF"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "taron-johnson",
+   "name": "Taron Johnson",
+   "number": 3,
+   "position": "CB",
+   "portrait": {
+    "card": {
+     "number": 3,
+     "pos": "CB"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "malcolm-koonce",
+   "name": "Malcolm Koonce",
+   "number": 51,
+   "position": "DE",
+   "portrait": {
+    "card": {
+     "number": 51,
+     "pos": "DE"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "dylan-laube",
+   "name": "Dylan Laube",
+   "number": 23,
+   "position": "RB",
+   "portrait": {
+    "card": {
+     "number": 23,
+     "pos": "RB"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "cody-lindenberg",
+   "name": "Cody Lindenberg",
+   "number": 55,
+   "position": "LB",
+   "portrait": {
+    "card": {
+     "number": 55,
+     "pos": "LB"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "darrell-luter-jr",
+   "name": "Darrell Luter Jr.",
+   "number": 25,
+   "position": "CB",
+   "portrait": {
+    "card": {
+     "number": 25,
+     "pos": "CB"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "hezekiah-masses",
+   "name": "Hezekiah Masses",
+   "number": 35,
+   "position": "CB",
+   "portrait": {
+    "card": {
+     "number": 35,
+     "pos": "CB"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "tristin-mccollum",
+   "name": "Tristin McCollum",
+   "number": 27,
+   "position": "DB",
+   "portrait": {
+    "card": {
+     "number": 27,
+     "pos": "DB"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "jermod-mccoy",
+   "name": "Jermod McCoy",
+   "number": 28,
+   "position": "CB",
+   "portrait": {
+    "card": {
+     "number": 28,
+     "pos": "CB"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "segun-olubi",
+   "name": "Segun Olubi",
+   "number": 50,
+   "position": "LB",
+   "portrait": {
+    "card": {
+     "number": 50,
+     "pos": "LB"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "kwity-paye",
+   "name": "Kwity Paye",
+   "number": 95,
+   "position": "DE",
+   "portrait": {
+    "card": {
+     "number": 95,
+     "pos": "DE"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "jj-pegues",
+   "name": "JJ Pegues",
+   "number": 92,
+   "position": "DT",
+   "portrait": {
+    "card": {
+     "number": 92,
+     "pos": "DT"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "isaiah-pola-mao",
+   "name": "Isaiah Pola-Mao",
+   "number": 20,
+   "position": "SAF",
+   "portrait": {
+    "card": {
+     "number": 20,
+     "pos": "SAF"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "darien-porter",
+   "name": "Darien Porter",
+   "number": 26,
+   "position": "CB",
+   "portrait": {
+    "card": {
+     "number": 26,
+     "pos": "CB"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "caleb-rogers",
+   "name": "Caleb Rogers",
+   "number": 76,
+   "position": "G",
+   "portrait": {
+    "card": {
+     "number": 76,
+     "pos": "G"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "carter-runyon",
+   "name": "Carter Runyon",
+   "number": 84,
+   "position": "TE",
+   "portrait": {
+    "card": {
+     "number": 84,
+     "pos": "TE"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "eric-stokes",
+   "name": "Eric Stokes",
+   "number": 5,
+   "position": "CB",
+   "portrait": {
+    "card": {
+     "number": 5,
+     "pos": "CB"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "treydan-stukes",
+   "name": "Treydan Stukes",
+   "number": 31,
+   "position": "SAF",
+   "portrait": {
+    "card": {
+     "number": 31,
+     "pos": "SAF"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "ian-thomas",
+   "name": "Ian Thomas",
+   "number": 80,
+   "position": "TE",
+   "portrait": {
+    "card": {
+     "number": 80,
+     "pos": "TE"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "quay-walker",
+   "name": "Quay Walker",
+   "number": 7,
+   "position": "LB",
+   "portrait": {
+    "card": {
+     "number": 7,
+     "pos": "LB"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "alex-ward",
+   "name": "Alex Ward",
+   "number": 47,
+   "position": "LS",
+   "portrait": {
+    "card": {
+     "number": 47,
+     "pos": "LS"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "mike-washington-jr",
+   "name": "Mike Washington Jr.",
+   "number": 4,
+   "position": "RB",
+   "portrait": {
+    "card": {
+     "number": 4,
+     "pos": "RB"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "dareke-young",
+   "name": "Dareke Young",
+   "number": 81,
+   "position": "WR",
+   "portrait": {
+    "card": {
+     "number": 81,
+     "pos": "WR"
+    }
+   },
+   "starter": false,
+   "featured": false
+  },
+  {
+   "id": "trey-zuhn-iii",
+   "name": "Trey Zuhn III",
+   "number": 66,
+   "position": "G",
+   "portrait": {
+    "card": {
+     "number": 66,
+     "pos": "G"
+    }
+   },
+   "starter": false,
+   "featured": false
+  }
+ ]
+}

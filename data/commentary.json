@@ -1,0 +1,63 @@
+{
+ "_help": "Sunday commentary. Each key fires when that thing happens in the simulation. {receiver} and {opponent} are filled in.",
+ "kickoff": "Kickoff! Las Vegas vs. {opponent}.",
+ "momPep": "Mom's pregame pep talk helps him settle down.",
+ "momTense": "Rough pregame phone call. Mendoza looks tight early.",
+ "guarantee": "Mendoza guaranteed a win this week. The crowd hasn't forgotten.",
+ "blitzRead": [
+  "Film study pays off—he spots the blitz!",
+  "He saw that blitz coming from the film room."
+ ],
+ "blitzMiss": [
+  "The blitz gets home. That one wasn't in his notes."
+ ],
+ "extraWork": [
+  "That extra work with {receiver} shows.",
+  "{receiver} is exactly where Mendoza expected. Practice pays."
+ ],
+ "shakeOff": [
+  "He shakes off the mistake and settles down.",
+  "Short memory. That's a pro."
+ ],
+ "rattled": [
+  "Still rattled from that last mistake."
+ ],
+ "tired": [
+  "Short nights all week. That throw sails high.",
+  "Tired legs. The throw is a step late."
+ ],
+ "nameMix": [
+  "Miscommunication with {receiver}. The timing is off."
+ ],
+ "timing": [
+  "Perfect timing between Mendoza and {receiver}."
+ ],
+ "td": [
+  "TOUCHDOWN! Mendoza finds {receiver}!",
+  "TOUCHDOWN, {receiver}! Vegas erupts!"
+ ],
+ "rushTd": [
+  "TOUCHDOWN! {rb} punches it in!"
+ ],
+ "int": [
+  "INTERCEPTED!",
+  "Picked off!"
+ ],
+ "oppTd": [
+  "{opponent} touchdown."
+ ],
+ "fgGood": [
+  "{yards}-yard field goal… GOOD."
+ ],
+ "fgMiss": [
+  "{yards}-yard field goal… no good!"
+ ],
+ "punt": [
+  "Punt."
+ ],
+ "sack": [
+  "Sacked!"
+ ],
+ "halftime": "Halftime.",
+ "final": "FINAL."
+}

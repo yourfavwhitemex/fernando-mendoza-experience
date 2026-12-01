@@ -1,0 +1,428 @@
+{
+ "_help": "Scene images and overlay positions, in pixels of each image. Swap an image by changing 'img' and its 'w'/'h', then adjust the boxes [left, top, right, bottom]. 'zoom' is the area to zoom into on narrow phone screens.",
+ "home": {
+  "img": "img/home.webp",
+  "w": 1448,
+  "h": 1086,
+  "notify": [
+   528,
+   335,
+   1140,
+   560
+  ],
+  "popups": [
+   560,
+   30,
+   1100,
+   140
+  ],
+  "hotspots": {
+   "call": [
+    600,
+    545,
+    705,
+    632
+   ],
+   "study": [
+    625,
+    750,
+    960,
+    875
+   ],
+   "team": [
+    962,
+    720,
+    1160,
+    870
+   ],
+   "media": [
+    190,
+    120,
+    475,
+    275
+   ],
+   "rest": [
+    1180,
+    410,
+    1405,
+    530
+   ],
+   "photo": [
+    1168,
+    638,
+    1332,
+    830
+   ]
+  },
+  "variants": {
+   "_help": "Image per time slot (0 = 9 AM, 1 = 1 PM, 2 = 6:30 PM, night = lights out).",
+   "0": "img/home-morning.webp",
+   "1": "img/home-morning.webp",
+   "2": "img/home.webp",
+   "night": "img/home-night.webp"
+  }
+ },
+ "call": {
+  "img": "img/call.webp",
+  "w": 1448,
+  "h": 1086,
+  "mood": [
+   1000,
+   22,
+   1290,
+   102
+  ],
+  "hearts": [
+   20,
+   22,
+   420,
+   98
+  ],
+  "popups": [
+   380,
+   22,
+   780,
+   150
+  ],
+  "moods": {
+   "_help": "Mom's side of the call changes with her mood.",
+   "PROUD": "img/call-happy.webp",
+   "HAPPY": "img/call-happy.webp",
+   "WORRIED": "img/call-worried.webp",
+   "SAD": "img/call-worried.webp",
+   "MAD": "img/call-mad.webp"
+  }
+ },
+ "media": {
+  "img": "img/media.webp",
+  "w": 1448,
+  "h": 1086,
+  "meter": [
+   20,
+   20,
+   300,
+   82
+  ],
+  "timer": [
+   1262,
+   15,
+   1435,
+   125
+  ],
+  "popups": [
+   880,
+   205,
+   1220,
+   300
+  ],
+  "headline": [
+   300,
+   18,
+   1150,
+   150
+  ]
+ },
+ "playbook": {
+  "img": "img/playbook.webp",
+  "w": 1448,
+  "h": 1086,
+  "timer": [
+   1170,
+   20,
+   1432,
+   160
+  ],
+  "title": [
+   480,
+   330,
+   960,
+   398
+  ],
+  "popups": [
+   520,
+   240,
+   980,
+   320
+  ],
+  "routeBox": [
+   452,
+   438,
+   698,
+   628
+  ],
+  "rightBox": [
+   722,
+   438,
+   998,
+   628
+  ],
+  "tablet": [
+   1022,
+   528,
+   1206,
+   660
+  ],
+  "zoom": [
+   370,
+   330,
+   1070,
+   700
+  ]
+ },
+ "locker": {
+  "img": "img/locker-room.webp",
+  "w": 1448,
+  "h": 1086,
+  "popups": [
+   450,
+   615,
+   1100,
+   700
+  ],
+  "frames": {
+   "left": [
+    492,
+    277,
+    685,
+    555
+   ],
+   "center": [
+    706,
+    147,
+    1017,
+    587
+   ],
+   "right": [
+    1041,
+    276,
+    1236,
+    555
+   ]
+  },
+  "plates": {
+   "left": [
+    506,
+    458,
+    672,
+    548
+   ],
+   "center": [
+    724,
+    440,
+    1000,
+    576
+   ],
+   "right": [
+    1055,
+    458,
+    1228,
+    548
+   ]
+  },
+  "jerseys": {
+   "left": [
+    300,
+    385,
+    446,
+    470
+   ],
+   "right": [
+    1270,
+    385,
+    1408,
+    470
+   ]
+  },
+  "numbers": {
+   "_help": "Where painted-style jersey numbers are drawn (the art has blank numbers).",
+   "left": [
+    506,
+    462,
+    672,
+    548
+   ],
+   "center": [
+    724,
+    438,
+    1000,
+    576
+   ],
+   "right": [
+    1055,
+    462,
+    1228,
+    548
+   ]
+  },
+  "jerseyNumbers": {
+   "left": 89,
+   "right": 2
+  },
+  "paintedPortraits": true
+ },
+ "film": {
+  "img": "img/film-room.webp",
+  "w": 1448,
+  "h": 1086,
+  "tv": [
+   538,
+   142,
+   1186,
+   538
+  ],
+  "board": [
+   1200,
+   142,
+   1388,
+   538
+  ],
+  "popups": [
+   600,
+   575,
+   1150,
+   650
+  ]
+ },
+ "field": {
+  "img": "img/field.webp",
+  "w": 1448,
+  "h": 1086,
+  "scoreboard": [
+   128,
+   88,
+   1322,
+   150
+  ],
+  "goalLeft": 165,
+  "goalRight": 1283,
+  "top": 245,
+  "bottom": 862,
+  "endzoneLeft": [
+   52,
+   248,
+   165,
+   860
+  ],
+  "endzoneRight": [
+   1285,
+   248,
+   1398,
+   860
+  ],
+  "numbersTop": [
+   262,
+   330
+  ],
+  "numbersBottom": [
+   778,
+   846
+  ],
+  "popups": [
+   300,
+   880,
+   1150,
+   960
+  ]
+ },
+ "title": {
+  "img": "img/title.webp",
+  "w": 1448,
+  "h": 1086,
+  "logo": [
+   40,
+   120,
+   760,
+   560
+  ],
+  "popups": [
+   60,
+   600,
+   700,
+   700
+  ]
+ },
+ "postgame": {
+  "img": "img/postgame-locker.webp",
+  "w": 1448,
+  "h": 1086,
+  "popups": [
+   450,
+   615,
+   1100,
+   700
+  ],
+  "notify": [
+   470,
+   620,
+   1010,
+   790
+  ]
+ },
+ "lockerWin": {
+  "img": "img/locker-room.webp",
+  "w": 1448,
+  "h": 1086,
+  "popups": [
+   450,
+   615,
+   1100,
+   700
+  ],
+  "notify": [
+   470,
+   620,
+   1010,
+   790
+  ]
+ },
+ "phone": {
+  "img": "img/phone.webp",
+  "w": 1448,
+  "h": 1086,
+  "screen": [
+   886,
+   168,
+   1262,
+   920
+  ],
+  "popups": [
+   80,
+   40,
+   820,
+   150
+  ]
+ },
+ "night": {
+  "img": "img/night-bg.webp",
+  "w": 1536,
+  "h": 1024,
+  "popups": [
+   380,
+   760,
+   1156,
+   900
+  ]
+ },
+ "prayer": {
+  "img": "img/prayer-corner.webp",
+  "w": 1448,
+  "h": 1086,
+  "popups": [
+   620,
+   40,
+   1180,
+   150
+  ]
+ },
+ "church": {
+  "img": "img/church.webp",
+  "w": 1448,
+  "h": 1086,
+  "popups": [
+   360,
+   700,
+   1100,
+   800
+  ]
+ }
+}

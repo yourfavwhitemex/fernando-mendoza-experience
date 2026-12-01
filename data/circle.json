@@ -1,0 +1,473 @@
+{
+ "_help": "Vegas Circle: fictional nightlife contacts. This is NOT a dating system. Fernando learns to handle attention, invitations, public visibility and boundaries as a pro. Each contact tracks 'respect' (how they see him) and 'network' (how useful the connection is). Some support his career; some live a lifestyle that conflicts with his schedule. None of them are villains, and saying no politely is always respected. 'influence': good / mixed / bad. Bad influences escalate with 'pressure' DMs and 'badMoments' at night; giving in has real costs, and 'distance' lets Fernando step away for good.",
+ "dmChance": 0.4,
+ "people": {
+  "valentina": {
+   "name": "Valentina Cruz",
+   "role": "socialite & event planner",
+   "portrait": "img/circle/valentina-cruz.webp",
+   "venue": "rooftop",
+   "style": "lifestyle",
+   "intro": "Hi Fernando! Valentina, I plan half the private events on the Strip. If you ever want to meet the right people in this town, I'm your shortcut. 🥂",
+   "invites": [
+    "I saved you a seat upstairs at my rooftop event tonight. Tell me you're not spending another night with that playbook.",
+    "Private dinner for a few founders and a chef you'll love. Very low-key. Very good wine. You in?"
+   ],
+   "network": "Valentina introduced you to the owner of a local restaurant group. They want to sponsor your youth camp.",
+   "networkEffects": {
+    "pr": 5
+   },
+   "influence": "bad",
+   "pressure": [
+    {
+     "text": "My investor friends want a photo with you. Tonight. 1 AM. You HAVE to come, I already promised them.",
+     "give": {
+      "text": "Fine. Quick photo.",
+      "late": 90,
+      "effects": {
+       "energy": -12,
+       "pr": -2
+      },
+      "result": "The 'quick photo' was at a party that ended at 3. The photo is now in a pitch deck you've never seen."
+     },
+     "hold": "\"You promised them, not me. I'm in bed by 11.\""
+    },
+    {
+     "text": "Tell your coach you're sick tomorrow. This yacht party is once in a lifetime. 🛥️",
+     "give": {
+      "text": "…Maybe I could skip one walkthrough.",
+      "effects": {
+       "study": -8,
+       "chem": -5
+      },
+      "flag": "skippedPractice",
+      "result": "Coach Kubiak knows you weren't sick. Coach always knows."
+     },
+     "hold": "\"I'm not lying to my coach. Have fun though.\""
+    },
+    {
+     "text": "Everyone's asking why you're never out. People are saying you think you're too good for Vegas. 😒",
+     "give": {
+      "text": "Okay, okay. I'll come out tonight.",
+      "late": 60,
+      "effects": {
+       "energy": -8
+      },
+      "result": "You went to prove a point. Nobody remembers you were there."
+     },
+     "hold": "\"People can say what they want. I know why I'm here.\""
+    }
+   ]
+  },
+  "maya": {
+   "name": "Maya Reed",
+   "role": "DJ",
+   "portrait": "img/circle/maya-reed.webp",
+   "venue": "club",
+   "style": "supportive",
+   "intro": "Yo QB. DJ Maya. I made a walkout mix for you, no strings. Athletes always ask for one eventually. 🎧",
+   "invites": [
+    "I'm spinning at Neon Hollow tonight. Come by backstage, say hi to the crew, leave whenever. No pressure.",
+    "Listening session at the studio, new set. Bring a teammate if you want."
+   ],
+   "network": "Maya's walkout mix goes viral, and half the locker room wants one now.",
+   "networkEffects": {
+    "chem": 5,
+    "pr": 2
+   },
+   "influence": "good"
+  },
+  "sienna": {
+   "name": "Sienna Monroe",
+   "role": "rooftop event host",
+   "portrait": "img/circle/sienna-monroe.webp",
+   "venue": "rooftop",
+   "style": "supportive",
+   "intro": "Sienna, I run events at the Skyline. I'll be direct: I keep my guests' privacy airtight. If you ever need a quiet place to be seen without being swarmed, that's what I do.",
+   "invites": [
+    "Charity mixer tonight. Phones-down room, no press allowed. You'd be good for the cause.",
+    "Small sunset reception, two hours max. I'll have a car ready at 9."
+   ],
+   "network": "Sienna's charity mixer raised money for local schools. She sent a thank-you, and a reporter noticed.",
+   "networkEffects": {
+    "pr": 6
+   },
+   "influence": "good"
+  },
+  "lexi": {
+   "name": "Lexi Park",
+   "role": "influencer · 1.8M followers",
+   "portrait": "img/circle/lexi-park.webp",
+   "venue": "club",
+   "style": "attention",
+   "intro": "OMG hi!! Lexi here 💖 my followers are OBSESSED with you. Collab?? Quick video, I promise it'll be cute!",
+   "invites": [
+    "Pop-up launch party tonight! Cameras everywhere, it's going to be SO fun 📸",
+    "Selfie at the launch? Just one. Okay maybe three."
+   ],
+   "network": "Lexi's charity collab with you hits two million views and raises money for the food bank.",
+   "networkEffects": {
+    "pr": 5,
+    "mom": 1
+   },
+   "influence": "mixed",
+   "pressure": [
+    {
+     "text": "lol I posted our pic with your location 🙈 hope that's ok!! fans are coming 💖",
+     "give": {
+      "text": "It's fine, whatever.",
+      "effects": {
+       "pr": -2,
+       "energy": -6
+      },
+      "result": "Forty fans showed up at your building. Security is not thrilled."
+     },
+     "hold": "\"Please take the location down. I need my home to be private.\"",
+     "holdReply": "oh!! omg yes, deleting now. sorry 🙏",
+     "holdRespect": true
+    },
+    {
+     "text": "My manager says if you mention my brand in your presser, we'll send you a 'gift' 😉",
+     "give": {
+      "text": "What's the gift?",
+      "effects": {
+       "pr": -4
+      },
+      "flag": "brandMention",
+      "result": "The team's PR director pulls you aside: unapproved endorsements violate your contract. Awkward."
+     },
+     "hold": "\"I can't do unapproved endorsements. Run it through my agent.\""
+    }
+   ]
+  },
+  "blair": {
+   "name": "Blair Sterling",
+   "role": "VIP host",
+   "portrait": "img/circle/blair-sterling.webp",
+   "venue": "casino",
+   "style": "lifestyle",
+   "intro": "Blair Sterling. VIP host. Anything you want in Vegas, anytime. That's literally my job. 😉",
+   "invites": [
+    "Last-minute: high-roller lounge, private table, tonight. Spontaneous is the best kind of plan.",
+    "Fight-night afterparty. Everyone's going to be there. EVERYONE."
+   ],
+   "network": "Blair got your mom front-row seats for a show when she visits. Mom is thrilled.",
+   "networkEffects": {
+    "mom": 6
+   },
+   "influence": "bad",
+   "pressure": [
+    {
+     "text": "I can get you into a private poker game tonight. Some guys who know a LOT about football will be there 👀",
+     "give": {
+      "text": "What kind of guys?",
+      "effects": {
+       "pr": -3
+      },
+      "flag": "integrityRisk",
+      "result": "Your stomach drops. That's exactly what the league's integrity training warned about. You leave and call team security."
+     },
+     "hold": "\"Hard no. And I'd stay away from those guys if I were you.\""
+    },
+    {
+     "text": "Ditch your boring friends tonight. I've got a car outside and a list of five spots. 🚘",
+     "give": {
+      "text": "Five spots? …Okay, let's go.",
+      "late": 150,
+      "effects": {
+       "energy": -20,
+       "chem": -3
+      },
+      "result": "You saw all five spots. You remember two. Your phone is at 3%."
+     },
+     "hold": "\"My boring friends are the reason I'll make it to Sunday.\""
+    },
+    {
+     "text": "Curfew is a suggestion. Leave through the loading dock, nobody will see. 😉",
+     "give": {
+      "text": "Loading dock it is.",
+      "late": 120,
+      "effects": {
+       "energy": -14,
+       "pr": -5
+      },
+      "public": true,
+      "result": "Somebody saw. A delivery driver posts a blurry photo with the caption 'is that the QB??'"
+     },
+     "hold": "\"If I have to sneak out, I shouldn't be going.\""
+    }
+   ]
+  }
+ },
+ "replies": [
+  {
+   "text": "Send me the address.",
+   "v": "go",
+   "tag": "GO",
+   "respect": 1
+  },
+  {
+   "text": "One hour. Practice tomorrow.",
+   "v": "short",
+   "tag": "SET A LEAVE TIME",
+   "respect": 2,
+   "boundary": true
+  },
+  {
+   "text": "Can't tonight, game week. Rain check on my off day?",
+   "v": "later",
+   "tag": "RESCHEDULE",
+   "respect": 2,
+   "boundary": true
+  },
+  {
+   "text": "Staying in tonight. Thanks for thinking of me.",
+   "v": "no",
+   "tag": "DECLINE",
+   "respect": 1,
+   "boundary": true
+  }
+ ],
+ "reactions": {
+  "supportive": {
+   "go": "Love it. See you soon.",
+   "short": "Respect. Leave when you need to, I'll cover for you.",
+   "later": "Smart. Football first. Off day it is. 🙌",
+   "no": "Totally get it. Go be great Sunday."
+  },
+  "lifestyle": {
+   "go": "Yes!! Tonight's going to be legendary.",
+   "short": "An HOUR? You're killing me. …Fine. One hour.",
+   "later": "Your loss, QB. The invite stands.",
+   "no": "Okay, homebody. Next time."
+  },
+  "attention": {
+   "go": "YAY 💖 I'll tell my followers!!",
+   "short": "Okay okay, one hour, but we're getting content!",
+   "later": "Off day?? Okay, I'll plan something cute!",
+   "no": "No worries!! Good luck Sunday 🏈"
+  }
+ },
+ "nightMoments": {
+  "selfie": {
+   "text": "{name}: \"Quick selfie for my story? You don't have to.\"",
+   "choices": [
+    {
+     "text": "Sure. Keep it friendly and quick.",
+     "effects": {
+      "pr": 2
+     },
+     "public": 0.8,
+     "good": "MENDOZA STOPS BY {NAMEUP}'S EVENT, KEEPS IT CLASSY"
+    },
+    {
+     "text": "\"I'd rather keep tonight off camera.\"",
+     "respect": 2,
+     "boundary": true,
+     "reply": "Totally fair. Phones down."
+    },
+    {
+     "text": "Group photo with everyone instead.",
+     "effects": {
+      "pr": 3,
+      "chem": 1
+     },
+     "public": 0.6,
+     "good": "MENDOZA JOINS GROUP PHOTO ON THE STRIP"
+    }
+   ]
+  },
+  "pushLate": {
+   "text": "{name}: \"It's {time}. Stay for the next set?\"",
+   "lifestyleOnly": true,
+   "choices": [
+    {
+     "text": "\"I told you I'd leave on time. Goodnight!\"",
+     "respect": 2,
+     "boundary": true,
+     "reply": "Ugh, discipline. Fine. Goodnight, QB."
+    },
+    {
+     "text": "Stay a little longer.",
+     "late": 45,
+     "reply": "\"A little longer\" turns into a lot longer."
+    }
+   ]
+  },
+  "intro": {
+   "text": "{name} introduces you to a few people worth knowing.",
+   "choices": [
+    {
+     "text": "Listen more than you talk.",
+     "respect": 2,
+     "network": 2,
+     "reply": "People remember the athlete who asked them questions."
+    },
+    {
+     "text": "Talk about yourself.",
+     "network": 1,
+     "reply": "They nod politely. You realize you said 'I' a lot."
+    }
+   ]
+  }
+ },
+ "mom": {
+  "ask": "Tía Rosa says there's a photo of you with some woman at an event. Who is she? You can tell me. I'm your mother, not a reporter.",
+  "choices": [
+   {
+    "text": "She's a work contact. She hosts events, Mom.",
+    "effects": {
+     "mom": 3
+    },
+    "reply": "A WORK contact. Okay. …Is she nice, at least?"
+   },
+   {
+    "text": "I'm figuring out how to handle all the invites. It's a lot.",
+    "effects": {
+     "mom": 6
+    },
+    "reply": "Ay, mijo. It's okay to say no. Your grandmother said no to everything and she lived to 97."
+   },
+   {
+    "text": "What photo?",
+    "effects": {
+     "mom": -4
+    },
+    "reply": "Mijo. Tía Rosa has the internet."
+   }
+  ]
+ },
+ "media": {
+  "q": "You were seen at {name}'s event this week. Is the Vegas nightlife a distraction?",
+  "answers": [
+   {
+    "text": "I'm meeting people in my new city. I know when to head home.",
+    "style": "humble",
+    "effects": {
+     "pr": 4
+    },
+    "reaction": "Measured. The room accepts it.",
+    "headline": null
+   },
+   {
+    "text": "I'm 22. I'm allowed to have dinner.",
+    "style": "bold",
+    "effects": {
+     "pr": -2
+    },
+    "reaction": "Defensive. That'll get clipped.",
+    "headline": "MENDOZA: \"I'M ALLOWED TO HAVE DINNER\""
+   },
+   {
+    "text": "Ask my curfew. She's 5'2\" and lives in my phone.",
+    "style": "funny",
+    "effects": {
+     "pr": 5,
+     "mom": 1
+    },
+    "reaction": "Laughter. Mom wins again.",
+    "headline": "MENDOZA'S CURFEW: HIS MOM"
+   }
+  ]
+ },
+ "badMoments": {
+  "valentina": [
+   {
+    "text": "Valentina: \"Smile, the photographer is from a gossip site. They'll make you look AMAZING.\"",
+    "choices": [
+     {
+      "text": "\"Not tonight. No press.\"",
+      "boundary": true,
+      "reply": "Valentina rolls her eyes. \"You're no fun.\" The photographer moves on."
+     },
+     {
+      "text": "Pose with her.",
+      "effects": {
+       "pr": -2
+      },
+      "public": 0.9,
+      "bad": "MENDOZA SPOTTED PARTYING WITH SOCIALITE BEFORE {OPP}",
+      "badChance": 0.7,
+      "good": "MENDOZA OUT ON THE TOWN"
+     }
+    ]
+   }
+  ],
+  "blair": [
+   {
+    "text": "Blair: \"Their high-roller table just opened up. I'll front you the chips. You can pay me back… somehow.\"",
+    "choices": [
+     {
+      "text": "\"I don't owe favors to anyone. I'm good.\"",
+      "boundary": true,
+      "reply": "Blair shrugs. \"Your loss, QB.\""
+     },
+     {
+      "text": "Sit down for a few hands.",
+      "late": 60,
+      "effects": {
+       "energy": -8
+      },
+      "flag": "owesBlair",
+      "reply": "You lose. Blair smiles. \"Don't worry about it. I'll think of something.\" That's worse."
+     }
+    ]
+   }
+  ],
+  "lexi": [
+   {
+    "text": "Lexi: \"Go live with me! Just five minutes! 💖\"",
+    "choices": [
+     {
+      "text": "\"Thirty seconds, then phones away.\"",
+      "boundary": true,
+      "effects": {
+       "pr": 2
+      },
+      "reply": "Thirty seconds. Her followers love it. She actually puts the phone away."
+     },
+     {
+      "text": "Go live.",
+      "effects": {
+       "pr": 1
+      },
+      "late": 30,
+      "public": 0.8,
+      "bad": "MENDOZA LIVESTREAMS FROM CLUB AT MIDNIGHT",
+      "badChance": 0.6,
+      "good": "MENDOZA'S LIVESTREAM WITH LEXI PARK IS PURE CHAOS (FUN)"
+     }
+    ]
+   }
+  ]
+ },
+ "distance": {
+  "text": "Step back from {name} for now.",
+  "tag": "STEP BACK",
+  "reply": {
+   "bad": "{name}: \"Wow. Okay. Don't come crying when you're bored.\"",
+   "mixed": "{name}: \"Oh. Okay… I get it. No hard feelings 💖\""
+  },
+  "friend": "Marisol texts: \"Saw you're keeping your distance from {name}. Proud of you. That takes guts.\""
+ },
+ "owesBlair": {
+  "text": "Blair: \"Remember those chips? I need you to get my friend into the team facility tomorrow. No big deal.\"",
+  "choices": [
+   {
+    "text": "\"No. I'll pay you back in cash. We're done.\"",
+    "effects": {
+     "pr": 1
+    },
+    "reply": "It costs you. It's worth it."
+   },
+   {
+    "text": "Ask team security what to do.",
+    "effects": {
+     "chem": 2
+    },
+    "flag": "reportedIntegrity",
+    "reply": "Security handles it. Coach Kubiak hears you did the right thing."
+   }
+  ]
+ }
+}

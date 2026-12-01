@@ -1,0 +1,411 @@
+{
+ "_help": "Mom's dialogue. 'if' conditions use stats/flags: mom, missed, day, week, brokePromise, keptCallback, brokeCallback, lastWin, lastLoss, firstCall. Use && to combine. {missed}, {opponent}, {lastScore} are filled in automatically. effects change stats (mom, pr, study, chem, energy). 'composure' adds Sunday composure.",
+ "greetings": [
+  {
+   "if": "brokePromise",
+   "text": "You said you'd call after the game. I waited up until midnight. With snacks."
+  },
+  {
+   "if": "wentChurch",
+   "text": "Tía Rosa saw you at church on the livestream! I'm so happy, mijo. Did you sing? Tell me you sang."
+  },
+  {
+   "if": "momSawPhoto",
+   "text": "I saw the photo. From last night. You had time for the club, though. 😐"
+  },
+  {
+   "if": "momVisit",
+   "text": "Mijo, I'm literally in your kitchen. Why are we on the phone? …Okay, fine, this is cute."
+  },
+  {
+   "if": "momPostIgnored",
+   "text": "I posted about you and you didn't even like it. I saw. Tía Rosa liked it in four seconds."
+  },
+  {
+   "if": "momPostReplied",
+   "text": "You replied to my post! Everyone at church saw it. I'm famous now."
+  },
+  {
+   "if": "brokeCallback",
+   "text": "You said you'd call me back. That was a day ago. I aged a year."
+  },
+  {
+   "if": "keptCallback",
+   "text": "You called back! Like you said you would! Who raised you? Oh right. Me."
+  },
+  {
+   "if": "missed>=3",
+   "text": "Oh. So you DO have my number."
+  },
+  {
+   "if": "missed>=1",
+   "text": "There he is. {missed} missed calls. Not that I'm counting."
+  },
+  {
+   "if": "lastWin&&day==0",
+   "text": "My son, the WINNING quarterback! The neighbors are sick of me."
+  },
+  {
+   "if": "lastLoss&&day==0",
+   "text": "Mijo. I watched the game. Are you okay? Don't say 'fine.'"
+  },
+  {
+   "if": "mom>=60",
+   "text": "Starting quarterback. Still my baby."
+  },
+  {
+   "if": "mom>=40",
+   "text": "Hi, honey. Everything okay over there in Vegas?"
+  },
+  {
+   "text": "Oh good. You're alive."
+  }
+ ],
+ "openers": [
+  {
+   "if": "momSawPhoto",
+   "text": "You're right. I should've called you instead.",
+   "effects": {
+    "mom": 7
+   },
+   "reply": "…Okay. That's the right answer. Was it fun at least?",
+   "clearsMissed": true
+  },
+  {
+   "if": "momSawPhoto",
+   "text": "It was a team thing, and I got home safe. Promise.",
+   "effects": {
+    "mom": 3
+   },
+   "reply": "Safe is all I care about. Mostly. Also call me."
+  },
+  {
+   "if": "momSawPhoto",
+   "text": "What photo?",
+   "effects": {
+    "mom": -7
+   },
+   "reply": "Mijo. I have the internet. Tía Rosa sent it to me. Three times."
+  },
+  {
+   "if": "missed>=1&&!momSawPhoto",
+   "text": "Sorry I missed your calls.",
+   "effects": {
+    "mom": 6
+   },
+   "reply": "Apology accepted. This time.",
+   "clearsMissed": true
+  },
+  {
+   "text": "I missed you, Mom.",
+   "effects": {
+    "mom": 8,
+    "composure": 1
+   },
+   "popup": "COMPOSURE BOOST",
+   "next": "eaten",
+   "repeat": {
+    "reply": "You said that last time too. …I'll allow it.",
+    "effects": {
+     "mom": 3
+    }
+   },
+   "if": "!momSawPhoto"
+  },
+  {
+   "text": "Did you watch practice?",
+   "effects": {
+    "mom": 4
+   },
+   "next": "practice",
+   "if": "!momSawPhoto"
+  },
+  {
+   "text": "I only have a minute.",
+   "effects": {
+    "mom": -6
+   },
+   "next": "minute",
+   "if_low": {
+    "mom": 40,
+    "reply": "…Okay."
+   },
+   "if": "!momSawPhoto"
+  }
+ ],
+ "nodes": {
+  "eaten": {
+   "text": "Good. Now tell me if you've eaten.",
+   "choices": [
+    {
+     "text": "I had a salad.",
+     "effects": {
+      "mom": 3
+     },
+     "reply": "A salad is a side dish, mijo. But okay."
+    },
+    {
+     "text": "Does a protein bar count?",
+     "effects": {
+      "mom": -1
+     },
+     "reply": "That's a candy bar with a lawyer."
+    },
+    {
+     "text": "The team chef feeds us.",
+     "effects": {
+      "mom": 2
+     },
+     "reply": "Tell the chef I said thank you. And to add rice."
+    }
+   ]
+  },
+  "practice": {
+   "text": "They posted a clip! Who's the fast one with the number 1? Is he eating?",
+   "choices": [
+    {
+     "text": "That's Tre Tucker.",
+     "requires": "knows:tre-tucker",
+     "effects": {
+      "mom": 5,
+      "chem": 2
+     },
+     "reply": "Tre Tucker! I'll remember. Tell him I said hello."
+    },
+    {
+     "text": "He's… my friend. The fast one.",
+     "effects": {
+      "mom": 1
+     },
+     "reply": "You don't know his name, do you."
+    },
+    {
+     "text": "Did you see my throw though?",
+     "effects": {
+      "mom": 2
+     },
+     "reply": "I saw it. I screamed. The cat left."
+    }
+   ]
+  },
+  "minute": {
+   "text": "A minute. Okay. Then I'll talk fast. Will you call me back tomorrow?",
+   "choices": [
+    {
+     "text": "I promise. Tomorrow.",
+     "setCallback": true,
+     "effects": {
+      "mom": 4
+     },
+     "reply": "Tomorrow. I'm writing it on the calendar. In pen."
+    },
+    {
+     "text": "I'll try, Mom.",
+     "effects": {
+      "mom": -2
+     },
+     "reply": "'I'll try.' That's what your father says about the gutters."
+    }
+   ]
+  }
+ },
+ "memory": {
+  "ask": "So… anything you wanted to ask me?",
+  "rightPrefix": "YOU REMEMBERED! ",
+  "rightEffects": {
+   "mom": 14
+  },
+  "rightPopup": "SHE'S TELLING EVERYONE",
+  "wrong": "That's… not what I told you. Never mind.",
+  "wrongEffects": {
+   "mom": -6
+  },
+  "skipText": "So, what's new with you?",
+  "skip": "Hm. You don't remember what I told you. Okay.",
+  "skipEffects": {
+   "mom": -2
+  }
+ },
+ "topics": [
+  {
+   "id": "rosa",
+   "tell": "Your Tía Rosa is visiting this week. Pray for me.",
+   "ask": "How's the Tía Rosa visit going?",
+   "reply": "She reorganized my whole kitchen. I can't find a single spoon."
+  },
+  {
+   "id": "dentist",
+   "tell": "I have that dentist appointment coming up. The scary one.",
+   "ask": "How did the dentist go?",
+   "reply": "No cavities! He says I have the teeth of a woman half my age."
+  },
+  {
+   "id": "flan",
+   "tell": "I'm making a new flan for the church bake sale.",
+   "ask": "Did your flan win the bake sale?",
+   "reply": "Sold out in nine minutes. Mrs. Delgado is FURIOUS."
+  },
+  {
+   "id": "roses",
+   "tell": "The neighbor's dog keeps digging up my roses. I'm going to have a word with him.",
+   "ask": "Did you talk to the neighbor about your roses?",
+   "reply": "He apologized and brought me a new rosebush. The dog did not apologize."
+  },
+  {
+   "id": "pottery",
+   "tell": "I signed up for a pottery class! Don't laugh.",
+   "ask": "How was pottery class?",
+   "reply": "I made a bowl. It's more of a plate. I'm keeping it forever."
+  },
+  {
+   "id": "danny",
+   "tell": "Your cousin Danny got engaged. I've been told I'm 'not allowed to cry' at the party.",
+   "ask": "Did you cry at Danny's engagement party?",
+   "reply": "Only twice. Okay, four times."
+  },
+  {
+   "id": "phone",
+   "tell": "I'm finally getting a new phone. The man at the store says it's 'very smart.'",
+   "ask": "How's the new phone?",
+   "reply": "I sent you a voice memo by accident. It's eleven minutes of me looking for my glasses."
+  },
+  {
+   "id": "garden",
+   "tell": "I'm planting tomatoes this year. Real ones. From seeds.",
+   "ask": "How are the tomatoes coming along?",
+   "reply": "Three sprouts! I named them. Don't ask me their names, it's embarrassing."
+  },
+  {
+   "id": "salsa",
+   "tell": "I'm taking salsa lessons with Mrs. Delgado. We are rivals now, but in dance.",
+   "ask": "How are the salsa lessons going?",
+   "reply": "I beat Mrs. Delgado in the spin-off. She says the judge was biased. The judge was me."
+  },
+  {
+   "id": "car",
+   "tell": "The car is making a noise. Like a goose. A sad goose.",
+   "ask": "Did you get the goose noise fixed?",
+   "reply": "It was a water bottle rolling under the seat. Two hundred dollars to find out."
+  },
+  {
+   "id": "bookclub",
+   "tell": "My book club picked a mystery novel. I already know who did it. I always know.",
+   "ask": "Who did it in the book club mystery?",
+   "reply": "The butler. I KNEW it. Nobody listens to me."
+  },
+  {
+   "id": "cat",
+   "tell": "A stray cat keeps visiting my porch. I am NOT feeding him. …I bought him a bowl.",
+   "ask": "How's your new cat?",
+   "reply": "He is not my cat. His name is Quarterback and he sleeps on my bed. It's different."
+  },
+  {
+   "id": "tamales",
+   "tell": "I'm making tamales for the whole family this weekend. Two hundred of them.",
+   "ask": "How did the tamale marathon go?",
+   "reply": "Two hundred and twelve. Your tío ate thirty. I counted."
+  },
+  {
+   "id": "walking",
+   "tell": "My doctor says I need to walk more, so I joined a walking group. They walk FAST.",
+   "ask": "How's the walking group?",
+   "reply": "I'm the fastest now. They call me 'The Rocket.' I didn't ask them to."
+  },
+  {
+   "id": "jersey",
+   "tell": "I ordered a jersey with your name on it. Size large. For me. Don't say anything.",
+   "ask": "Did your jersey arrive?",
+   "reply": "It's huge. I love it. I wear it to the grocery store and people ask for my autograph. I give it to them."
+  },
+  {
+   "id": "garage",
+   "tell": "I'm cleaning out the garage. I found your old Little League trophies. ALL of them.",
+   "ask": "Did you keep my old trophies?",
+   "reply": "Of course. Even the participation ones. ESPECIALLY the participation ones."
+  },
+  {
+   "id": "karaoke",
+   "tell": "The church is having a karaoke night. I'm thinking about singing. Maybe.",
+   "ask": "Did you sing at karaoke night?",
+   "reply": "I sang. They gave me a standing ovation. Or they were leaving. Either way, standing."
+  },
+  {
+   "id": "neighbor",
+   "tell": "New neighbors moved in. They have a trampoline. I am considering it.",
+   "ask": "Did you try the neighbors' trampoline?",
+   "reply": "Once. I saw my whole life flash before my eyes. Ten out of ten."
+  }
+ ],
+ "tellResponses": [
+  {
+   "text": "Tell me more!",
+   "effects": {
+    "mom": 3
+   },
+   "reply": "I'll tell you everything next time you call. IF you call."
+  },
+  {
+   "text": "That's great, Mom.",
+   "reply": "It IS great. Thank you."
+  },
+  {
+   "text": "Mm-hm.",
+   "effects": {
+    "mom": -3
+   },
+   "reply": "Are you on your phone while you're on the phone?"
+  }
+ ],
+ "promise": {
+  "ask": "And you'll call me after the game Sunday, right?",
+  "yes": {
+   "text": "I promise.",
+   "effects": {
+    "mom": 4
+   },
+   "reply": "I'm holding you to it."
+  },
+  "no": {
+   "text": "We'll see, Mom.",
+   "effects": {
+    "mom": -5
+   },
+   "reply": "'We'll see.' Okay."
+  }
+ },
+ "goodbyes": [
+  "Love you. Eat a vegetable.",
+  "Love you. Wear a jacket, it's cold. …It's Vegas? Wear one anyway.",
+  "Love you. Go study your little drawings.",
+  "Okay, go be famous. Love you.",
+  "Love you. Call me after practice. Or before. Or during, I don't care.",
+  "Love you, mijo. Drink water. Not soda. WATER.",
+  "Okay, I have to go, my show is on. Love you."
+ ],
+ "texts": {
+  "warm": "❤️ call me when you can",
+  "cold": "Okay.",
+  "coldNote": "A text can't fix two missed calls."
+ },
+ "interrupt": {
+  "text": "Your phone is buzzing. The playbook is open. Mom does not know what a playbook is.",
+  "answer": "Answer it",
+  "ignore": "Ignore it",
+  "multitask": "Put her on speaker and multitask",
+  "multitaskGood": "Mom: \"You sound busy, but it was nice to hear your voice.\"",
+  "multitaskBad": "Mom: \"Are you even listening to me?\""
+ },
+ "pregame": {
+  "high": "Mijo. You've been ready for this since you were six and threw a football through my kitchen window. Go have fun. I'm so proud of you.",
+  "mid": "Good luck, honey. Wear your mouthguard.",
+  "low": "Oh, NOW you call. …Good luck, I guess."
+ },
+ "postgame": {
+  "win": "MY SON! I yelled so loud the neighbor's dog barked back.",
+  "loss": "You played so hard. I don't care about the score. Did you eat?",
+  "mentionedMom": "You said my name on TV! Tía Rosa is screaming.",
+  "promisedNote": "You promised. You called. That's my boy.",
+  "skipPromised": "Okay.",
+  "skipUnpromised": "Call me when you can ❤️"
+ }
+}

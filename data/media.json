@@ -1,0 +1,991 @@
+{
+ "_help": "Press questions. Each answer has a style, effects, a reporter reaction and an optional headline. 'alt' gives different effects when its 'if' condition is true, so no style is always right. 'tag' is remembered for follow-up questions that 'require' it. {player}, {opponent}, {lastScore} are filled in.",
+ "questions": [
+  {
+   "id": "lead",
+   "q": "How will you lead this team?",
+   "answers": [
+    {
+     "text": "Earn their trust every day.",
+     "style": "humble",
+     "effects": {
+      "pr": 3,
+      "chem": 3
+     },
+     "reaction": "Heads nod around the room.",
+     "headline": "MENDOZA PUTS TEAM FIRST"
+    },
+    {
+     "text": "Let my play speak.",
+     "style": "quiet",
+     "effects": {
+      "pr": 2
+     },
+     "reaction": "Short. The reporters wanted more.",
+     "headline": null
+    },
+    {
+     "text": "Just watch me.",
+     "style": "bold",
+     "effects": {
+      "pr": 5,
+      "chem": -1
+     },
+     "alt": {
+      "if": "study>=55",
+      "effects": {
+       "pr": 6,
+       "chem": 2
+      },
+      "reaction": "Confident, and the locker room knows he's done the homework."
+     },
+     "reaction": "That one's going on the highlight reel.",
+     "headline": "MENDOZA: \"JUST WATCH ME\"",
+     "tag": "watchMe"
+    }
+   ]
+  },
+  {
+   "id": "defense",
+   "q": "What stands out about the {opponent} defense?",
+   "answers": [
+    {
+     "text": "Their safeties disguise everything. We've studied it.",
+     "style": "prepared",
+     "effects": {
+      "pr": 2
+     },
+     "alt": {
+      "if": "study>=50",
+      "effects": {
+       "pr": 6,
+       "chem": 2
+      },
+      "reaction": "Specific. Somebody did his film work."
+     },
+     "reaction": "Sounds good. A reporter asks him to name one disguise. He can't.",
+     "headline": "MENDOZA TALKS FILM"
+    },
+    {
+     "text": "They're good. We'll have to be better.",
+     "style": "humble",
+     "effects": {
+      "pr": 3
+     },
+     "reaction": "Respectful. Safe.",
+     "headline": null
+    },
+    {
+     "text": "Honestly? I've watched so much film my dreams are in slow motion.",
+     "style": "funny",
+     "effects": {
+      "pr": 5
+     },
+     "reaction": "Laughter. The clip will do numbers.",
+     "headline": "ROOKIE QB DREAMS IN SLOW MOTION"
+    }
+   ]
+  },
+  {
+   "id": "nerves",
+   "q": "Big stage in Vegas. Are you nervous?",
+   "answers": [
+    {
+     "text": "A little. That means I care.",
+     "style": "honest",
+     "effects": {
+      "pr": 5
+     },
+     "reaction": "Refreshingly real.",
+     "headline": "MENDOZA: NERVES MEAN \"I CARE\""
+    },
+    {
+     "text": "Nervous? This is what I was built for.",
+     "style": "bold",
+     "effects": {
+      "pr": 4,
+      "chem": -1
+     },
+     "alt": {
+      "if": "pr>=65",
+      "effects": {
+       "pr": 6
+      }
+     },
+     "reaction": "Big words. Fans love it. Some vets roll their eyes.",
+     "headline": null,
+     "tag": "builtForThis"
+    },
+    {
+     "text": "Only about the buffet lines.",
+     "style": "funny",
+     "effects": {
+      "pr": 4
+     },
+     "reaction": "The room laughs. Good timing.",
+     "headline": "MENDOZA FEARS ONLY THE BUFFET"
+    }
+   ]
+  },
+  {
+   "id": "college",
+   "q": "What's the biggest difference from college?",
+   "answers": [
+    {
+     "text": "Everyone here is a pro. I'm the new guy.",
+     "style": "humble",
+     "effects": {
+      "pr": 3,
+      "chem": 3
+     },
+     "reaction": "Respect earned.",
+     "headline": null
+    },
+    {
+     "text": "Speed. And I'm already caught up.",
+     "style": "bold",
+     "effects": {
+      "pr": 2,
+      "chem": -2
+     },
+     "alt": {
+      "if": "study>=60",
+      "effects": {
+       "pr": 5,
+       "chem": 1
+      }
+     },
+     "reaction": "Bold. Is it true?",
+     "headline": "MENDOZA: \"ALREADY CAUGHT UP\"",
+     "tag": "caughtUp"
+    },
+    {
+     "text": "I have to do my own laundry now. It's going badly.",
+     "style": "honest",
+     "effects": {
+      "pr": 6
+     },
+     "reaction": "Relatable. Somebody offers to do his laundry.",
+     "headline": "ROOKIE QB VS. LAUNDRY: LAUNDRY LEADS"
+    }
+   ]
+  },
+  {
+   "id": "jersey",
+   "q": "Your jersey is already a bestseller. Thoughts?",
+   "answers": [
+    {
+     "text": "I'm grateful. I want to earn it.",
+     "style": "humble",
+     "effects": {
+      "pr": 4
+     },
+     "reaction": "Classy.",
+     "headline": null
+    },
+    {
+     "text": "My mom bought most of them.",
+     "style": "funny",
+     "effects": {
+      "pr": 5,
+      "mom": 2
+     },
+     "reaction": "Huge laugh. Mom will hear about this.",
+     "headline": "MENDOZA'S MOM: TOP CUSTOMER?"
+    },
+    {
+     "text": "Good. They'll want the playoff version too.",
+     "style": "bold",
+     "effects": {
+      "pr": 3,
+      "chem": -2
+     },
+     "reaction": "Whoa. Playoff talk already.",
+     "headline": "MENDOZA ALREADY TALKING PLAYOFFS",
+     "tag": "playoffs"
+    }
+   ]
+  },
+  {
+   "id": "guarantee",
+   "q": "Any guarantees for Sunday against {opponent}?",
+   "answers": [
+    {
+     "text": "Only that we'll prepare like crazy.",
+     "style": "humble",
+     "effects": {
+      "pr": 3,
+      "chem": 2
+     },
+     "reaction": "Nothing to put on a bulletin board. Smart.",
+     "headline": null
+    },
+    {
+     "text": "We're winning Sunday. Write it down.",
+     "style": "bold",
+     "effects": {
+      "pr": 6,
+      "chem": -2
+     },
+     "reaction": "Oh, they wrote it down.",
+     "headline": "MENDOZA GUARANTEES WIN",
+     "tag": "guarantee"
+    },
+    {
+     "text": "I can guarantee I'll wear a helmet.",
+     "style": "funny",
+     "effects": {
+      "pr": 4
+     },
+     "reaction": "Dodged it with a smile.",
+     "headline": null
+    }
+   ]
+  },
+  {
+   "id": "vets",
+   "q": "How are the veterans treating you?",
+   "answers": [
+    {
+     "text": "They've been great. I'm taking notes.",
+     "style": "humble",
+     "effects": {
+      "pr": 2,
+      "chem": 4
+     },
+     "reaction": "A few vets see the clip and nod.",
+     "headline": null
+    },
+    {
+     "text": "They made me sing at dinner. Nobody clapped.",
+     "style": "funny",
+     "effects": {
+      "pr": 5,
+      "chem": 2
+     },
+     "reaction": "The team group chat posts the video. It's bad. It's great.",
+     "headline": "ROOKIE QB'S SINGING REVIEWED: ONE STAR"
+    },
+    {
+     "text": "Some of them still call me 'the intern.'",
+     "style": "honest",
+     "effects": {
+      "pr": 4,
+      "chem": -3
+     },
+     "alt": {
+      "if": "chem>=60",
+      "effects": {
+       "pr": 6,
+       "chem": 1
+      },
+      "reaction": "Everyone knows it's a joke. The intern bit spreads."
+     },
+     "reaction": "Funny… but a couple of vets didn't love it.",
+     "headline": "MENDOZA: VETS CALL ME \"THE INTERN\""
+    }
+   ]
+  },
+  {
+   "id": "vegas",
+   "q": "Have you had a chance to enjoy Vegas yet?",
+   "answers": [
+    {
+     "text": "Not really. Football first.",
+     "style": "quiet",
+     "effects": {
+      "pr": 2,
+      "study": 1
+     },
+     "reaction": "All business.",
+     "headline": null
+    },
+    {
+     "text": "I saw the fountains. I cried a little.",
+     "style": "honest",
+     "effects": {
+      "pr": 5
+     },
+     "reaction": "The fountains' social account reposts it.",
+     "headline": "MENDOZA MOVED TO TEARS BY FOUNTAINS"
+    },
+    {
+     "text": "I'll enjoy it after Sunday's win.",
+     "style": "bold",
+     "effects": {
+      "pr": 4,
+      "chem": -1
+     },
+     "reaction": "Confident.",
+     "headline": null,
+     "tag": "guarantee"
+    }
+   ]
+  },
+  {
+   "id": "mom",
+   "q": "We hear your mom calls a lot. True?",
+   "answers": [
+    {
+     "text": "Every day. She's my biggest fan.",
+     "style": "humble",
+     "effects": {
+      "pr": 5,
+      "mom": 4
+     },
+     "reaction": "The room melts a little.",
+     "headline": "MENDOZA'S BIGGEST FAN: MOM"
+    },
+    {
+     "text": "I may have a few missed calls right now.",
+     "style": "honest",
+     "effects": {
+      "pr": 4,
+      "mom": -3
+     },
+     "alt": {
+      "if": "missed==0",
+      "effects": {
+       "pr": 4
+      },
+      "reaction": "Relatable. And he's actually caught up. Nice."
+     },
+     "reaction": "Relatable. His mom is definitely watching.",
+     "headline": "MENDOZA IS DODGING HIS MOM'S CALLS"
+    },
+    {
+     "text": "No comment. She might be watching.",
+     "style": "funny",
+     "effects": {
+      "pr": 4
+     },
+     "reaction": "Laughs.",
+     "headline": null
+    }
+   ]
+  },
+  {
+   "id": "sleep",
+   "q": "How are you sleeping before big games?",
+   "answers": [
+    {
+     "text": "Like a baby. Eight hours.",
+     "style": "bold",
+     "effects": {
+      "pr": 2
+     },
+     "reaction": "Nobody believes him.",
+     "headline": null
+    },
+    {
+     "text": "I count blitz packages instead of sheep.",
+     "style": "funny",
+     "effects": {
+      "pr": 5
+     },
+     "reaction": "The room laughs.",
+     "headline": "MENDOZA COUNTS BLITZES TO FALL ASLEEP"
+    },
+    {
+     "text": "Honestly? Not great. I'm working on it.",
+     "style": "honest",
+     "effects": {
+      "pr": 4
+     },
+     "reaction": "Human. Relatable.",
+     "headline": null
+    }
+   ]
+  },
+  {
+   "id": "rookie",
+   "q": "What's one rookie mistake you've already made?",
+   "answers": [
+    {
+     "text": "I walked into the defensive meeting room. Twice.",
+     "style": "funny",
+     "effects": {
+      "pr": 6
+     },
+     "reaction": "Big laugh.",
+     "headline": "MENDOZA CROSSES ENEMY LINES (THE MEETING ROOM)"
+    },
+    {
+     "text": "Trying to do too much. I'm learning to trust the guys.",
+     "style": "humble",
+     "effects": {
+      "pr": 3,
+      "chem": 3
+     },
+     "reaction": "Mature.",
+     "headline": null
+    },
+    {
+     "text": "Mistakes? Not yet.",
+     "style": "bold",
+     "effects": {
+      "pr": -2,
+      "chem": -2
+     },
+     "reaction": "Eyebrows go up around the room.",
+     "headline": "MENDOZA: \"MISTAKES? NOT YET.\""
+    }
+   ]
+  },
+  {
+   "id": "crowd",
+   "q": "What do you make of the crowd at Allegiant?",
+   "answers": [
+    {
+     "text": "Loudest place I've ever played. I love it.",
+     "style": "humble",
+     "effects": {
+      "pr": 4
+     },
+     "reaction": "Fans will love that.",
+     "headline": "MENDOZA: ALLEGIANT IS \"THE LOUDEST\""
+    },
+    {
+     "text": "They're louder than my mom. Barely.",
+     "style": "funny",
+     "effects": {
+      "pr": 5,
+      "mom": 1
+     },
+     "reaction": "Mom will hear about this one too.",
+     "headline": null
+    },
+    {
+     "text": "I need them even louder Sunday.",
+     "style": "bold",
+     "effects": {
+      "pr": 5,
+      "chem": 1
+     },
+     "reaction": "A rallying cry.",
+     "headline": "MENDOZA CALLS ON THE CROWD"
+    }
+   ]
+  },
+  {
+   "id": "pressure",
+   "q": "Number one overall pick. Do you feel the pressure?",
+   "answers": [
+    {
+     "text": "Pressure is a privilege.",
+     "style": "humble",
+     "effects": {
+      "pr": 4
+     },
+     "reaction": "Classic. Safe.",
+     "headline": null
+    },
+    {
+     "text": "Only when my mom calls.",
+     "style": "funny",
+     "effects": {
+      "pr": 5
+     },
+     "reaction": "Laughter.",
+     "headline": null
+    },
+    {
+     "text": "Every day. I'd be lying if I said no.",
+     "style": "honest",
+     "effects": {
+      "pr": 5,
+      "chem": 1
+     },
+     "reaction": "Honest and grounded.",
+     "headline": "MENDOZA OPENS UP ABOUT PRESSURE"
+    }
+   ]
+  },
+  {
+   "id": "style",
+   "q": "Describe your playing style in three words.",
+   "answers": [
+    {
+     "text": "Prepared. Patient. Pumped.",
+     "style": "prepared",
+     "effects": {
+      "pr": 3
+     },
+     "alt": {
+      "if": "study>=55",
+      "effects": {
+       "pr": 5,
+       "chem": 1
+      }
+     },
+     "reaction": "Alliteration. Nice.",
+     "headline": null
+    },
+    {
+     "text": "Tall. Hungry. Sleepy.",
+     "style": "funny",
+     "effects": {
+      "pr": 5
+     },
+     "reaction": "That's going on a T-shirt.",
+     "headline": "MENDOZA: \"TALL. HUNGRY. SLEEPY.\""
+    },
+    {
+     "text": "Just watch me.",
+     "style": "bold",
+     "effects": {
+      "pr": 4,
+      "chem": -1
+     },
+     "reaction": "He's sticking with that line.",
+     "headline": null,
+     "tag": "watchMe"
+    }
+   ]
+  },
+  {
+   "id": "offday",
+   "q": "What do you do on your off day?",
+   "answers": [
+    {
+     "text": "Film. Then more film.",
+     "style": "quiet",
+     "effects": {
+      "pr": 1,
+      "study": 2
+     },
+     "reaction": "All business.",
+     "headline": null
+    },
+    {
+     "text": "I call my mom. Then she calls me back to finish the story.",
+     "style": "funny",
+     "effects": {
+      "pr": 5,
+      "mom": 2
+     },
+     "reaction": "Wholesome.",
+     "headline": "MENDOZA'S OFF DAY: MOSTLY MOM"
+    },
+    {
+     "text": "Golf. I'm terrible. Please don't film me.",
+     "style": "honest",
+     "effects": {
+      "pr": 4
+     },
+     "reaction": "Somebody is definitely going to film him.",
+     "headline": null
+    }
+   ]
+  },
+  {
+   "id": "opp_qb",
+   "q": "Anything you admire about {opponent}?",
+   "answers": [
+    {
+     "text": "They're well coached and disciplined. We have to match that.",
+     "style": "humble",
+     "effects": {
+      "pr": 3
+     },
+     "reaction": "Respectful.",
+     "headline": null
+    },
+    {
+     "text": "Their uniforms are nice. Ours are nicer.",
+     "style": "funny",
+     "effects": {
+      "pr": 4
+     },
+     "reaction": "Petty, in a fun way.",
+     "headline": "MENDOZA WEIGHS IN ON UNIFORMS"
+    },
+    {
+     "text": "Nothing I'm worried about.",
+     "style": "bold",
+     "effects": {
+      "pr": 3,
+      "chem": -2
+     },
+     "reaction": "Bulletin-board material.",
+     "headline": "MENDOZA \"NOT WORRIED\" ABOUT {OPPONENT}",
+     "tag": "guarantee"
+    }
+   ]
+  },
+  {
+   "id": "advice",
+   "q": "What's the best advice you've gotten so far?",
+   "answers": [
+    {
+     "text": "From my mom: 'Eat a vegetable.'",
+     "style": "funny",
+     "effects": {
+      "pr": 5,
+      "mom": 3
+     },
+     "reaction": "Mom wins the press conference again.",
+     "headline": "MENDOZA'S MOM GIVES BEST ADVICE IN VEGAS"
+    },
+    {
+     "text": "Short memory. Next play.",
+     "style": "humble",
+     "effects": {
+      "pr": 3,
+      "chem": 2
+     },
+     "reaction": "Solid.",
+     "headline": null
+    },
+    {
+     "text": "Don't read the comments.",
+     "style": "honest",
+     "effects": {
+      "pr": 4
+     },
+     "reaction": "Wise. Does he follow it?",
+     "headline": null
+    }
+   ]
+  }
+ ],
+ "followups": [
+  {
+   "requires": "watchMe",
+   "q": "You told us to 'just watch you.' After {lastScore}, what did we see?",
+   "answers": [
+    {
+     "text": "A team that's still growing. Including me.",
+     "style": "humble",
+     "effects": {
+      "pr": 5,
+      "chem": 3
+     },
+     "reaction": "Good recovery.",
+     "headline": null
+    },
+    {
+     "text": "Keep watching.",
+     "style": "bold",
+     "effects": {
+      "pr": 3
+     },
+     "alt": {
+      "if": "lastWin",
+      "effects": {
+       "pr": 7
+      },
+      "reaction": "After a win, it lands. Swagger."
+     },
+     "reaction": "After a loss? Bold choice.",
+     "headline": "MENDOZA: \"KEEP WATCHING\""
+    },
+    {
+     "text": "I never said that.",
+     "style": "dodge",
+     "effects": {
+      "pr": -7
+     },
+     "reaction": "They have the tape. They play the tape.",
+     "headline": "MENDOZA DENIES OWN QUOTE. TAPE DISAGREES."
+    }
+   ]
+  },
+  {
+   "requires": "guarantee",
+   "q": "You guaranteed a win. Do you regret saying that?",
+   "answers": [
+    {
+     "text": "I stand by it. I believe in this team.",
+     "style": "bold",
+     "effects": {
+      "pr": 4,
+      "chem": 2
+     },
+     "alt": {
+      "if": "lastLoss",
+      "effects": {
+       "pr": -2,
+       "chem": 3
+      },
+      "reaction": "Loyal, but the scoreboard says otherwise."
+     },
+     "reaction": "Consistent.",
+     "headline": null
+    },
+    {
+     "text": "Lesson learned. Prepare more, promise less.",
+     "style": "humble",
+     "effects": {
+      "pr": 5
+     },
+     "reaction": "Mature answer.",
+     "headline": "MENDOZA: \"PROMISE LESS\""
+    },
+    {
+     "text": "Guarantee? I said 'guarantee-ish.'",
+     "style": "funny",
+     "effects": {
+      "pr": 1
+     },
+     "reaction": "Half the room laughs. Half writes 'guarantee-ish.'",
+     "headline": "MENDOZA INVENTS \"GUARANTEE-ISH\""
+    }
+   ]
+  },
+  {
+   "requires": "caughtUp",
+   "q": "You said you were 'already caught up.' Your coach says the playbook is 400 pages. Have you read it all?",
+   "answers": [
+    {
+     "text": "Every page. Ask me anything.",
+     "style": "bold",
+     "effects": {
+      "pr": -6
+     },
+     "alt": {
+      "if": "study>=65",
+      "effects": {
+       "pr": 7
+      },
+      "reaction": "A reporter quizzes him. He nails it."
+     },
+     "reaction": "A reporter quizzes him. He does not nail it.",
+     "headline": "MENDOZA FLUNKS POP QUIZ"
+    },
+    {
+     "text": "Most of it. Some of it twice.",
+     "style": "honest",
+     "effects": {
+      "pr": 3
+     },
+     "reaction": "Fair.",
+     "headline": null
+    },
+    {
+     "text": "I meant caught up on sleep.",
+     "style": "funny",
+     "effects": {
+      "pr": 2
+     },
+     "reaction": "Nobody believes that either.",
+     "headline": null
+    }
+   ]
+  },
+  {
+   "requires": "builtForThis",
+   "q": "Earlier you said you were 'built for this.' Still feel built for it?",
+   "answers": [
+    {
+     "text": "Built for it. Still under construction.",
+     "style": "funny",
+     "effects": {
+      "pr": 6
+     },
+     "reaction": "That's a good line.",
+     "headline": "MENDOZA \"STILL UNDER CONSTRUCTION\""
+    },
+    {
+     "text": "Every day.",
+     "style": "bold",
+     "effects": {
+      "pr": 3
+     },
+     "reaction": "Consistent.",
+     "headline": null
+    },
+    {
+     "text": "Did I say that? Sounds like me.",
+     "style": "dodge",
+     "effects": {
+      "pr": -2
+     },
+     "reaction": "Hm.",
+     "headline": null
+    }
+   ]
+  },
+  {
+   "requires": "church",
+   "q": "Fans spotted you at church this week. What role does faith play for you?",
+   "answers": [
+    {
+     "text": "It keeps me grounded. Win or lose, I know who I am.",
+     "style": "honest",
+     "effects": {
+      "pr": 4
+     },
+     "reaction": "Sincere. The room is quiet for a second.",
+     "headline": "MENDOZA: FAITH KEEPS HIM GROUNDED"
+    },
+    {
+     "text": "That part of my life I keep personal, but thanks for asking.",
+     "style": "quiet",
+     "effects": {
+      "pr": 3
+     },
+     "reaction": "Respectful boundary. Nobody pushes.",
+     "headline": null
+    },
+    {
+     "text": "It's the only place in Vegas where nobody asks me about the Chiefs.",
+     "style": "funny",
+     "effects": {
+      "pr": 4
+     },
+     "reaction": "Laughter.",
+     "headline": null
+    }
+   ]
+  }
+ ],
+ "postgame": {
+  "win": {
+   "q": "Big win over {opponent}. Walk us through it.",
+   "answers": [
+    {
+     "text": "It was a team win. The line was incredible.",
+     "style": "humble",
+     "effects": {
+      "pr": 5,
+      "chem": 5
+     },
+     "reaction": "His linemen hear about it. Dinner's on them.",
+     "headline": "MENDOZA CREDITS TEAMMATES AFTER WIN"
+    },
+    {
+     "text": "I told you. Just watch me.",
+     "style": "bold",
+     "effects": {
+      "pr": 5,
+      "chem": -1
+     },
+     "reaction": "Swagger after a win plays well.",
+     "headline": "\"I TOLD YOU\": MENDOZA DELIVERS"
+    },
+    {
+     "text": "Honestly? I need to call my mom.",
+     "style": "honest",
+     "effects": {
+      "pr": 7
+     },
+     "flag": "mentionedMom",
+     "reaction": "That clip will be everywhere by morning.",
+     "headline": "MENDOZA ENDS PRESSER TO CALL HIS MOM"
+    }
+   ]
+  },
+  "loss": {
+   "q": "Tough loss to {opponent}. What happened out there?",
+   "answers": [
+    {
+     "text": "That one's on me. I'll be better.",
+     "style": "humble",
+     "effects": {
+      "pr": 5,
+      "chem": 5
+     },
+     "reaction": "Accountability. The locker room notices.",
+     "headline": "MENDOZA TAKES THE BLAME, EARNS RESPECT"
+    },
+    {
+     "text": "The refs had a rough day.",
+     "style": "bold",
+     "effects": {
+      "pr": -6
+     },
+     "reaction": "Oof. That'll cost him.",
+     "headline": "MENDOZA BLAMES REFS"
+    },
+    {
+     "text": "Honestly? I need to call my mom.",
+     "style": "honest",
+     "effects": {
+      "pr": 6
+     },
+     "flag": "mentionedMom",
+     "reaction": "Human. Fans rally behind him.",
+     "headline": "AFTER LOSS, MENDOZA JUST WANTS HIS MOM"
+    }
+   ]
+  }
+ },
+ "misquote": {
+  "_help": "Reporters repeat something you said. Sometimes they get it wrong on purpose.",
+  "realChance": 0.55,
+  "ask": "{when} you said: \"{quote}\" Do you stand by that?",
+  "stand": "Absolutely. I stand by it.",
+  "deny": "I never said that.",
+  "dodge": "Different day, different me.",
+  "standReal": {
+   "effects": {
+    "pr": 4
+   },
+   "reaction": "Consistent. Respect.",
+   "headline": "MENDOZA DOUBLES DOWN"
+  },
+  "standFake": {
+   "effects": {
+    "pr": -7
+   },
+   "reaction": "Wait… you never said that. They misquoted you, and you just agreed.",
+   "headline": "MENDOZA \"STANDS BY\" QUOTE HE NEVER SAID"
+  },
+  "denyReal": {
+   "effects": {
+    "pr": -7
+   },
+   "reaction": "You did say it. They have the tape.",
+   "headline": "MENDOZA DENIES OWN QUOTE"
+  },
+  "denyFake": {
+   "effects": {
+    "pr": 6
+   },
+   "reaction": "Correct! Sharp memory. The reporter quietly sits down.",
+   "headline": "MENDOZA CATCHES REPORTER'S MISQUOTE"
+  },
+  "dodgeAny": {
+   "effects": {
+    "pr": 1
+   },
+   "reaction": "Slippery. Nobody's sure what that means.",
+   "headline": null
+  }
+ },
+ "shoutout": {
+  "_help": "Reporter asks you to name a teammate by number.",
+  "ask": "Your #{number} had a monster practice. Give him a shout-out, by name!",
+  "right": {
+   "effects": {
+    "pr": 3,
+    "chem": 4
+   },
+   "reaction": "#{number} sees the clip. He's fired up.",
+   "headline": "MENDOZA PRAISES {NAME}: \"THAT'S MY GUY\""
+  },
+  "wrong": {
+   "effects": {
+    "pr": -3,
+    "chem": -6
+   },
+   "reaction": "That's {name}. {said} wears #{saidNumber}. Two teammates are now annoyed.",
+   "headline": "MENDOZA CALLS #{number} \"{SAIDFIRST}\" ON LIVE TV"
+  }
+ },
+ "timeout": {
+  "effects": {
+   "pr": -6
+  },
+  "reaction": "You froze. The silence is going viral.",
+  "headline": "ROOKIE QB STARES INTO THE VOID FOR TEN FULL SECONDS"
+ },
+ "canned": {
+  "effects": {
+   "pr": -4
+  },
+  "note": "Same answer style three times in a row. Reporters are rolling their eyes.",
+  "prefix": "You keep giving us the same answer. "
+ }
+}

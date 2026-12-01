@@ -1,0 +1,357 @@
+{
+ "_help": "Morning curveballs, one per day from Tuesday to Saturday. Actions: 'media' starts a surprise interview (uses a slot), 'callMom' starts a call (uses a slot), 'useSlot' spends a time slot. 'flag' sets a flag. 'chance' rolls between 'result' and 'else'.",
+ "events": [
+  {
+   "id": "quiz",
+   "who": "coach",
+   "text": "\"The playbook quiz got moved to TONIGHT. Study today or I'll know.\"",
+   "choices": [
+    {
+     "text": "Yes, Coach.",
+     "flag": "quizToday",
+     "result": "Study at least once today. Coach is watching."
+    }
+   ]
+  },
+  {
+   "id": "leak",
+   "who": "phone",
+   "text": "Group-chat leak! A screenshot of you calling the new alternate uniforms \"grape soda\" is trending.",
+   "choices": [
+    {
+     "text": "Own it. Post a grape soda emoji.",
+     "if": "pr>=50",
+     "effects": {
+      "pr": 7,
+      "chem": 3
+     },
+     "headline": "MENDOZA EMBRACES GRAPE SODA ERA",
+     "result": "The internet loves it. The equipment manager does not.",
+     "else": {
+      "effects": {
+       "pr": -4
+      },
+      "headline": "ROOKIE QB MOCKS OWN UNIFORMS",
+      "result": "Without much goodwill banked, it reads as smug."
+     }
+    },
+    {
+     "text": "Sincerely apologize to grape soda.",
+     "effects": {
+      "pr": 3
+     },
+     "headline": "MENDOZA ISSUES STATEMENT TO A BEVERAGE",
+     "result": "Weird, but harmless."
+    },
+    {
+     "text": "Say you were hacked.",
+     "effects": {
+      "pr": -6,
+      "chem": -2
+     },
+     "headline": "\"HACKED\"? MENDOZA BLAMES MYSTERY HACKER",
+     "result": "Nobody believes you. The O-line group chat sends you a 🍇."
+    }
+   ]
+  },
+  {
+   "id": "ambush",
+   "who": "reporter",
+   "text": "Surprise! A TV crew is in your lobby. They \"just have a couple quick questions.\"",
+   "choices": [
+    {
+     "text": "Face the cameras (uses a time slot)",
+     "action": "media"
+    },
+    {
+     "text": "Sneak out the back.",
+     "effects": {
+      "pr": -6
+     },
+     "headline": "MENDOZA DUCKS CAMERAS, EXITS THROUGH LOADING DOCK",
+     "result": "Someone filmed it. Of course they did."
+    }
+   ]
+  },
+  {
+   "id": "birthday",
+   "who": "phone",
+   "text": "Wait. Is Mom's birthday… today? You're about 60% sure.",
+   "choices": [
+    {
+     "text": "Call her right now (uses a time slot)",
+     "action": "callMom",
+     "effects": {
+      "mom": 10
+     }
+    },
+    {
+     "text": "Send flowers just in case.",
+     "effects": {
+      "mom": 8
+     },
+     "result": "Mom: \"Flowers?? It's not my birthday… but I'll take them.\""
+    },
+    {
+     "text": "Nah. Pretty sure it's next month.",
+     "chance": 0.6,
+     "effects": {
+      "mom": -18
+     },
+     "result": "It was today. Tía Rosa posted the cake. You were not tagged.",
+     "else": {
+      "result": "Phew. It IS next month. Put it in your calendar."
+     }
+    }
+   ]
+  },
+  {
+   "id": "couch",
+   "who": "phone",
+   "text": "O-line group chat: \"need help moving a couch. it's a big couch. bring snacks\"",
+   "choices": [
+    {
+     "text": "On my way (uses a time slot)",
+     "action": "useSlot",
+     "effects": {
+      "chem": 8,
+      "energy": -10
+     },
+     "result": "It was a VERY big couch. Your linemen will remember this."
+    },
+    {
+     "text": "Can't, studying.",
+     "effects": {
+      "chem": -2
+     },
+     "result": "The group chat replies: \"k\""
+    }
+   ]
+  },
+  {
+   "id": "party",
+   "who": "phone",
+   "text": "The neighbors threw a pool party until 3 AM. You got about four hours of sleep.",
+   "choices": [
+    {
+     "text": "Ugh. Coffee.",
+     "effects": {
+      "energy": -20
+     },
+     "result": "Running on fumes today."
+    },
+    {
+     "text": "Join for one song.",
+     "effects": {
+      "energy": -28,
+      "pr": 4
+     },
+     "headline": "ROOKIE QB SPOTTED DOING THE ROBOT AT 2 AM",
+     "result": "It was three songs. There is video."
+    }
+   ]
+  },
+  {
+   "id": "fan",
+   "who": "phone",
+   "text": "A kid in a #15 jersey is waiting outside your building with a homemade sign.",
+   "choices": [
+    {
+     "text": "Sign it and take a photo.",
+     "effects": {
+      "pr": 6,
+      "energy": -3
+     },
+     "headline": "MENDOZA MAKES YOUNG FAN'S DAY",
+     "result": "The kid's dad posts it. Vegas approves."
+    },
+    {
+     "text": "Wave from the car.",
+     "effects": {
+      "pr": 1
+     },
+     "result": "The kid waves back. Wholesome."
+    }
+   ]
+  },
+  {
+   "id": "carwash",
+   "who": "phone",
+   "text": "Your car is covered in red silly string from a team prank. Somebody has a camera.",
+   "choices": [
+    {
+     "text": "Laugh and post it.",
+     "effects": {
+      "pr": 4,
+      "chem": 4
+     },
+     "result": "The team group chat explodes with laughing emojis."
+    },
+    {
+     "text": "Plot revenge.",
+     "effects": {
+      "chem": 6,
+      "energy": -6
+     },
+     "flag": "revenge",
+     "result": "Revenge is planned. It involves glitter."
+    }
+   ]
+  },
+  {
+   "id": "lostphone",
+   "who": "phone",
+   "text": "You can't find your phone. Your mom has called four times. Your phone is in the fridge.",
+   "choices": [
+    {
+     "text": "Call her back immediately.",
+     "action": "callMom"
+    },
+    {
+     "text": "Text: 'phone was in fridge, long story'",
+     "effects": {
+      "mom": 2
+     },
+     "result": "Mom: \"…the FRIDGE?\""
+    }
+   ]
+  },
+  {
+   "id": "rookieDinner",
+   "who": "phone",
+   "text": "The vets say it's tradition: the rookie QB pays for team dinner. It's a big team.",
+   "choices": [
+    {
+     "text": "Pay up and order dessert for everyone.",
+     "effects": {
+      "chem": 10,
+      "energy": -4
+     },
+     "result": "The bill is enormous. The chemistry is priceless."
+    },
+    {
+     "text": "Negotiate: just the offense.",
+     "effects": {
+      "chem": 4
+     },
+     "result": "The defense will remember this."
+    }
+   ]
+  },
+  {
+   "id": "kidLetter",
+   "who": "phone",
+   "text": "A kid wrote you a letter in crayon: 'Dear Fernando, my dad says you're good. Are you good?'",
+   "choices": [
+    {
+     "text": "Write back.",
+     "effects": {
+      "pr": 5,
+      "energy": -3
+     },
+     "headline": "MENDOZA WRITES BACK TO YOUNG FAN",
+     "result": "You write: 'Working on it. Thanks for asking.' The dad posts it. Vegas melts."
+    },
+    {
+     "text": "Pin it on the fridge.",
+     "effects": {
+      "energy": 3
+     },
+     "result": "It's on the fridge next to Mom's grocery list."
+    }
+   ]
+  },
+  {
+   "id": "podcast",
+   "who": "reporter",
+   "text": "A popular podcast wants you for 'just twenty minutes.' Podcasts are never twenty minutes.",
+   "choices": [
+    {
+     "text": "Do it (uses a time slot).",
+     "action": "useSlot",
+     "effects": {
+      "pr": 8,
+      "energy": -8
+     },
+     "headline": "MENDOZA OPENS UP ON PODCAST",
+     "result": "It was two hours. You talked about your mom for forty minutes."
+    },
+    {
+     "text": "Politely decline.",
+     "effects": {
+      "study": 2
+     },
+     "result": "More time for film."
+    }
+   ]
+  },
+  {
+   "id": "powerout",
+   "who": "phone",
+   "text": "Power outage in your building. No lights, no Wi-Fi, no tablet. Just you and a paper playbook.",
+   "choices": [
+    {
+     "text": "Study by flashlight.",
+     "effects": {
+      "study": 6,
+      "energy": -6
+     },
+     "result": "Old school. It actually works."
+    },
+    {
+     "text": "Early night.",
+     "effects": {
+      "energy": 15
+     },
+     "result": "Best sleep you've had in weeks."
+    }
+   ]
+  },
+  {
+   "id": "photoshoot",
+   "who": "phone",
+   "text": "A sponsor photoshoot runs long. They want you to 'look like you're thinking about victory.'",
+   "choices": [
+    {
+     "text": "Give it your best smolder.",
+     "effects": {
+      "pr": 5,
+      "energy": -5
+     },
+     "headline": "MENDOZA'S SMOLDER BREAKS THE INTERNET",
+     "result": "The smolder lands. The photographer weeps."
+    },
+    {
+     "text": "Leave early for practice.",
+     "effects": {
+      "chem": 3,
+      "pr": -2
+     },
+     "result": "The sponsor is miffed. Coach is pleased."
+    }
+   ]
+  },
+  {
+   "id": "twinGame",
+   "who": "phone",
+   "text": "Your high school coach texts: 'Proud of you. Remember the triple-option disaster of junior year?'",
+   "choices": [
+    {
+     "text": "Reply with a laughing photo from back then.",
+     "effects": {
+      "energy": 4,
+      "mom": 2
+     },
+     "result": "Mom sees it on Facebook within six minutes."
+    },
+    {
+     "text": "\"We don't talk about that.\"",
+     "effects": {
+      "energy": 2
+     },
+     "result": "Coach replies with 'lol never forget.'"
+    }
+   ]
+  }
+ ]
+}

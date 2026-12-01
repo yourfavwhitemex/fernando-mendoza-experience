@@ -1,0 +1,45 @@
+{
+  "_help": "What makes each season different. 'archetypes': 3 are offered at the start of a new season. 'gain'/'loss' multiply stat gains/losses. 'twists': one per week, drawn so you rarely see the same ones twice in a row across seasons. 'weather' only happens at outdoor road stadiums.",
+  "startJitter": 8,
+  "openingHeadlines": [
+    "MENDOZA ARRIVES IN VEGAS. CITY HOLDS ITS BREATH.",
+    "ROOKIE QB SPOTTED CARRYING OWN LUGGAGE. FANS CONFUSED.",
+    "VEGAS HAS A NEW FACE OF THE FRANCHISE. HE IS VERY TALL.",
+    "MENDOZA'S FIRST VEGAS MEAL: A SALAD. FANS DEMAND ANSWERS.",
+    "SOURCES: MENDOZA HAS ALREADY MEMORIZED THE WI-FI PASSWORD"
+  ],
+  "archetypes": [
+    { "id": "film", "title": "FILM JUNKIE", "text": "You'd rather watch tape than sleep. Study gains +30%, but PR gains -20%.", "start": { "study": 15 }, "gain": { "study": 1.3, "pr": 0.8 } },
+    { "id": "mama", "title": "MAMA'S BOY", "text": "You and Mom talk every day. Mom starts happy and forgives faster.", "start": { "mom": 22 }, "missed": 0, "loss": { "mom": 0.5 } },
+    { "id": "social", "title": "SOCIAL NATURAL", "text": "The internet loves you. PR starts high and PR gains +30%. Trolls hit harder.", "start": { "pr": 15 }, "gain": { "pr": 1.3 }, "loss": { "pr": 1.3 } },
+    { "id": "gym", "title": "GYM RAT", "text": "Tireless. +10 energy every night, rest restores more.", "overnight": 10, "gain": { "energy": 1.2 } },
+    { "id": "glue", "title": "LOCKER ROOM GLUE", "text": "Everybody's guy. Chemistry starts higher and grows +25% faster.", "start": { "chem": 15 }, "gain": { "chem": 1.25 } },
+    { "id": "owl", "title": "NIGHT OWL", "text": "Late nights don't wreck you, but mornings are rough: -5 energy overnight. Midnight arguments cost half.", "overnight": -5, "nightOwl": true },
+    { "id": "rollercoaster", "title": "WILD CARD", "text": "Every swing is bigger, good and bad. All stat changes +25%.", "gain": { "pr": 1.25, "mom": 1.25, "study": 1.25, "chem": 1.25 }, "loss": { "pr": 1.25, "mom": 1.25, "study": 1.25, "chem": 1.25 } }
+  ],
+  "twists": [
+    { "id": "momVisit", "title": "MOM IS IN TOWN", "text": "Mom flew to Vegas for the week. No missed calls, and every moment with her counts 50% more. She has opinions about your apartment.", "mult": { "mom": 1.5 }, "noMissedCalls": true, "flag": "momVisit" },
+    { "id": "mediaFrenzy", "title": "MEDIA FRENZY", "text": "Everyone wants a soundbite. Press is available every day and PR swings 50% bigger.", "mult": { "pr": 1.5 }, "mediaDaily": true },
+    { "id": "shortWeek", "title": "SHORT WEEK", "text": "Travel day Monday. You lose Monday's time slots and start the week on Tuesday.", "skipMonday": true },
+    { "id": "heatWave", "title": "HEAT WAVE", "text": "It's 112°F in Vegas. Everything costs 30% more energy.", "energyCostMult": 1.3 },
+    { "id": "breakthrough", "title": "FILM BREAKTHROUGH", "text": "The offense finally clicks for you. Study gains +50% this week.", "mult": { "study": 1.5 } },
+    { "id": "teamBonding", "title": "TEAM BONDING WEEK", "text": "Bowling night, karaoke, the works. Chemistry gains +50%.", "mult": { "chem": 1.5 } },
+    { "id": "doubleCurveball", "title": "CHAOS WEEK", "text": "Something is in the air. Expect a curveball on Monday too.", "mondayEvent": true },
+    { "id": "rivalryWeek", "title": "RIVALRY WEEK", "text": "The whole city is watching. Sunday composure +8, but every PR loss stings 30% more.", "loss": { "pr": 1.3 }, "sunday": { "comp": 8 } },
+    { "id": "viral", "title": "YOU WENT VIRAL", "text": "A clip of you dancing in the tunnel has 9 million views. Your feed is on fire. PR +6 to start the week.", "start": { "pr": 6 }, "flag": "viralWeek" },
+    { "id": "flu", "title": "SNIFFLES", "text": "A cold is going around the facility. Overnight energy recovery -8.", "overnight": -8 },
+    { "id": "quiet", "title": "QUIET WEEK", "text": "No drama. Just football. Rest restores 30% more.", "mult": { "energy": 1.3 } },
+    { "id": "coachHeat", "title": "COACH IS WATCHING", "text": "Coach Kubiak wants to see growth. Skipping study any day costs 5 study at night, but Sunday reads +6.", "studyEveryDay": true, "sunday": { "read": 6 } }
+  ],
+  "weather": {
+    "_help": "Only for road games at outdoor stadiums. Later weeks get colder.",
+    "outdoor": ["DEN", "CLE", "KC", "NE", "NYJ", "SF", "BUF"],
+    "kinds": [
+      { "id": "clear", "text": "Clear skies on the road.", "weight": 4 },
+      { "id": "wind", "text": "Swirling wind tonight. Deep balls and long kicks are an adventure.", "pass": 0.03, "kick": 0.12, "weight": 2 },
+      { "id": "rain", "text": "Steady rain. The ball is slick; expect a ground game.", "pass": 0.05, "kick": 0.06, "run": 0.15, "weight": 2 },
+      { "id": "snow", "text": "SNOW GAME! First snow game of Mendoza's life.", "pass": 0.06, "kick": 0.1, "run": 0.2, "weight": 1, "lateOnly": true },
+      { "id": "cold", "text": "It's 19°F. Fingers are numb, breath is visible.", "pass": 0.03, "kick": 0.05, "weight": 2, "lateOnly": true }
+    ]
+  }
+}

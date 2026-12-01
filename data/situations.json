@@ -1,0 +1,354 @@
+{
+ "_help": "Read the Situation scenarios. ballOn is yards from your own goal line (72 = opponent's 28). Each choice has its own score (2 = best, 1 = okay, 0 = wrong) and explanation, so the right play depends on the situation.",
+ "scenarios": [
+  {
+   "id": "sideline-fg",
+   "quarter": "4TH QUARTER",
+   "clock": "0:18 REMAINING",
+   "score": "DOWN BY 1",
+   "down": "3RD & 4",
+   "ballText": "OPPONENT'S 28-YARD LINE",
+   "timeouts": "0 TIMEOUTS",
+   "ballOn": 72,
+   "toGo": 4,
+   "prompt": "What's the call?",
+   "choices": [
+    {
+     "text": "Run up the middle.",
+     "score": 0,
+     "why": "A tackle in bounds runs the clock out before you can kick."
+    },
+    {
+     "text": "Quick pass toward the sideline.",
+     "score": 2,
+     "why": "Work the sideline to gain yards and stop the clock."
+    },
+    {
+     "text": "Take a sack.",
+     "score": 0,
+     "why": "Lose yards AND the clock keeps running. Worst of both."
+    }
+   ]
+  },
+  {
+   "id": "kill-clock",
+   "quarter": "4TH QUARTER",
+   "clock": "2:00 REMAINING",
+   "score": "UP BY 10",
+   "down": "1ST & 10",
+   "ballText": "OPPONENT'S 40-YARD LINE",
+   "timeouts": "OPPONENT: 1 TIMEOUT",
+   "ballOn": 60,
+   "toGo": 10,
+   "prompt": "Up ten late. What's the call?",
+   "choices": [
+    {
+     "text": "Run up the middle.",
+     "score": 2,
+     "why": "Here the run is right: keep the clock moving and make them burn the timeout."
+    },
+    {
+     "text": "Quick pass toward the sideline.",
+     "score": 0,
+     "why": "Going out of bounds stops the clock for THEM. Don't help them."
+    },
+    {
+     "text": "Take a deep shot.",
+     "score": 1,
+     "why": "Could end it, but an incompletion stops the clock. Risky."
+    }
+   ]
+  },
+  {
+   "id": "kneel",
+   "quarter": "4TH QUARTER",
+   "clock": "0:35 REMAINING",
+   "score": "UP BY 4",
+   "down": "1ST & 10",
+   "ballText": "OWN 35-YARD LINE",
+   "timeouts": "OPPONENT: 0 TIMEOUTS",
+   "ballOn": 35,
+   "toGo": 10,
+   "prompt": "They're out of timeouts. What's the call?",
+   "choices": [
+    {
+     "text": "Take a knee.",
+     "score": 2,
+     "why": "Victory formation. Three kneels and the game is over."
+    },
+    {
+     "text": "Quick pass toward the sideline.",
+     "score": 0,
+     "why": "A turnover here is the only way to lose. Don't throw."
+    },
+    {
+     "text": "Run up the middle.",
+     "score": 1,
+     "why": "Fine, but a fumble is possible. Kneeling is safer."
+    }
+   ]
+  },
+  {
+   "id": "blitz",
+   "quarter": "1ST QUARTER",
+   "clock": "9:30 REMAINING",
+   "score": "TIED 0-0",
+   "down": "2ND & 7",
+   "ballText": "OWN 25-YARD LINE",
+   "timeouts": "3 TIMEOUTS",
+   "ballOn": 25,
+   "toGo": 7,
+   "tag": "blitz",
+   "prompt": "Both linebackers creep up. Blitz look. What's the call?",
+   "choices": [
+    {
+     "text": "Hot route to the slot.",
+     "score": 2,
+     "why": "A blitz empties the middle. Get the ball out fast."
+    },
+    {
+     "text": "Hold it and wait for the deep route.",
+     "score": 0,
+     "why": "The blitz gets home before the deep route opens."
+    },
+    {
+     "text": "Call a timeout.",
+     "score": 1,
+     "why": "Safe, but you're wasting a timeout in the first quarter."
+    }
+   ]
+  },
+  {
+   "id": "go-for-it",
+   "quarter": "4TH QUARTER",
+   "clock": "0:40 REMAINING",
+   "score": "DOWN BY 4",
+   "down": "4TH & 2",
+   "ballText": "OPPONENT'S 3-YARD LINE",
+   "timeouts": "1 TIMEOUT",
+   "ballOn": 97,
+   "toGo": 2,
+   "prompt": "Kick or go for it?",
+   "choices": [
+    {
+     "text": "Kick the field goal.",
+     "score": 0,
+     "why": "Down four, a field goal still loses."
+    },
+    {
+     "text": "Go for it.",
+     "score": 2,
+     "why": "You need the touchdown. Go win it."
+    },
+    {
+     "text": "Take a delay penalty to think.",
+     "score": 0,
+     "why": "Now it's 4th & 7. Please don't."
+    }
+   ]
+  },
+  {
+   "id": "half-hail",
+   "quarter": "2ND QUARTER",
+   "clock": "0:04 REMAINING",
+   "score": "DOWN BY 3",
+   "down": "1ST & 10",
+   "ballText": "OPPONENT'S 45-YARD LINE",
+   "timeouts": "0 TIMEOUTS",
+   "ballOn": 55,
+   "toGo": 10,
+   "prompt": "Last play of the half. What's the call?",
+   "choices": [
+    {
+     "text": "Throw to the end zone.",
+     "score": 2,
+     "why": "Four seconds, 45 yards. Take the free shot."
+    },
+    {
+     "text": "Quick pass toward the sideline.",
+     "score": 0,
+     "why": "Even if it's caught, the half is over."
+    },
+    {
+     "text": "Run up the middle.",
+     "score": 0,
+     "why": "The half ends at midfield."
+    }
+   ]
+  },
+  {
+   "id": "backed-up",
+   "quarter": "4TH QUARTER",
+   "clock": "6:00 REMAINING",
+   "score": "UP BY 14",
+   "down": "3RD & 12",
+   "ballText": "OWN 10-YARD LINE",
+   "timeouts": "3 TIMEOUTS",
+   "ballOn": 10,
+   "toGo": 12,
+   "prompt": "Big lead, backed up. What's the call?",
+   "choices": [
+    {
+     "text": "Safe run, then punt.",
+     "score": 2,
+     "why": "Don't hand them a short field. Protect the lead."
+    },
+    {
+     "text": "Deep shot downfield.",
+     "score": 0,
+     "why": "An interception here gives them a gift."
+    },
+    {
+     "text": "Trick play.",
+     "score": 0,
+     "why": "Save the trick plays for when you need them."
+    }
+   ]
+  },
+  {
+   "id": "play-action",
+   "quarter": "3RD QUARTER",
+   "clock": "6:12 REMAINING",
+   "score": "TIED 14-14",
+   "down": "3RD & 1",
+   "ballText": "OPPONENT'S 35-YARD LINE",
+   "timeouts": "2 TIMEOUTS",
+   "ballOn": 65,
+   "toGo": 1,
+   "prompt": "Safety walks down: eight in the box. What's the call?",
+   "choices": [
+    {
+     "text": "QB sneak into the pile.",
+     "score": 1,
+     "why": "Might work, but they're loaded up for it."
+    },
+    {
+     "text": "Play-action shot outside.",
+     "score": 2,
+     "why": "Eight in the box means one-on-one outside. Take it."
+    },
+    {
+     "text": "Take a sack.",
+     "score": 0,
+     "why": "Never on purpose."
+    }
+   ]
+  },
+  {
+   "id": "redzone-clock",
+   "quarter": "2ND QUARTER",
+   "clock": "0:09 REMAINING",
+   "score": "TIED 10-10",
+   "down": "2ND & GOAL",
+   "ballText": "OPPONENT'S 6-YARD LINE",
+   "timeouts": "0 TIMEOUTS",
+   "ballOn": 94,
+   "toGo": 6,
+   "prompt": "Nine seconds, no timeouts. What's the call?",
+   "choices": [
+    {
+     "text": "Run up the middle.",
+     "score": 0,
+     "why": "If he's stopped short, the clock runs out. No points."
+    },
+    {
+     "text": "Quick fade to the end zone.",
+     "score": 2,
+     "why": "An incompletion stops the clock and you still get a field goal try."
+    },
+    {
+     "text": "Kick the field goal now.",
+     "score": 1,
+     "why": "Safe three points, but you can take one shot first."
+    }
+   ]
+  },
+  {
+   "id": "onside",
+   "quarter": "4TH QUARTER",
+   "clock": "1:58 REMAINING",
+   "score": "UP BY 5",
+   "down": "OPPONENT ONSIDE KICK",
+   "ballText": "YOUR HANDS TEAM",
+   "timeouts": "3 TIMEOUTS",
+   "ballOn": 50,
+   "toGo": 10,
+   "prompt": "You recovered the onside kick! First play?",
+   "choices": [
+    {
+     "text": "Take a knee and run the clock.",
+     "score": 2,
+     "why": "They have no way to stop the clock enough. Kneel it out."
+    },
+    {
+     "text": "Play-action deep shot.",
+     "score": 0,
+     "why": "An interception is the only way this goes wrong."
+    },
+    {
+     "text": "Run outside.",
+     "score": 1,
+     "why": "Fine, but kneeling is safer."
+    }
+   ]
+  },
+  {
+   "id": "twopoint",
+   "quarter": "4TH QUARTER",
+   "clock": "0:04 REMAINING",
+   "score": "DOWN BY 8 → JUST SCORED, DOWN 2",
+   "down": "TRY",
+   "ballText": "OPPONENT'S 2-YARD LINE",
+   "timeouts": "0 TIMEOUTS",
+   "ballOn": 98,
+   "toGo": 2,
+   "prompt": "You just scored. Down two. Kick or go for two?",
+   "choices": [
+    {
+     "text": "Kick the extra point.",
+     "score": 0,
+     "why": "Down two, an extra point still loses."
+    },
+    {
+     "text": "Go for two.",
+     "score": 2,
+     "why": "You need two to tie. Go get it."
+    },
+    {
+     "text": "Take a delay of game to think.",
+     "score": 0,
+     "why": "Now it's from the 7. Bad idea."
+    }
+   ]
+  },
+  {
+   "id": "zone-cover",
+   "quarter": "3RD QUARTER",
+   "clock": "8:40 REMAINING",
+   "score": "UP BY 3",
+   "down": "3RD & 8",
+   "ballText": "OWN 42-YARD LINE",
+   "timeouts": "3 TIMEOUTS",
+   "ballOn": 42,
+   "toGo": 8,
+   "prompt": "Two deep safeties, corners playing soft. Where's the ball going?",
+   "choices": [
+    {
+     "text": "Deep post between the safeties.",
+     "score": 0,
+     "why": "Two deep safeties are waiting for exactly that."
+    },
+    {
+     "text": "Sit down in the soft spot underneath, past the sticks.",
+     "score": 2,
+     "why": "Soft zone gives you the underneath. Take what they give."
+    },
+    {
+     "text": "QB draw.",
+     "score": 1,
+     "why": "Can work against soft coverage, but 8 yards is a lot."
+    }
+   ]
+  }
+ ]
+}

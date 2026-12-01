@@ -1,0 +1,141 @@
+{
+  "_help": "Faith & Reflection. Church details are configurable. There is no score: the game keeps a private journal and small, human effects (composure, perspective, rest). Prayer never guarantees results, and a loss never means anything about faith. Scripture is the World English Bible (public domain). Intention 'tag's connect to things you actually do that day: credit, patience, truth, promise, boundary, service, gratitude, rest, friend.",
+  "church": {
+    "name": "Desert Light Community Church",
+    "pastor": "Pastor Gil Navarro",
+    "pastorTitle": "PASTOR",
+    "midweekName": "Wednesday night service",
+    "midweekDay": 2,
+    "chapelName": "Team chapel",
+    "chapelDay": 5,
+    "lateServiceName": "Sunday evening service",
+    "pastorLook": { "skin": "#a86a43", "hair": "#c9c6dc", "style": "short" },
+    "translation": "World English Bible"
+  },
+  "weeklyComposureCap": 3,
+  "morning": {
+    "invite": "Want to start your days with a short morning prayer? You can change this anytime in your journal.",
+    "prompts": [
+      "Morning light over the Strip. A quiet minute before the day starts.",
+      "Coffee's brewing. Phone's face down. A minute to pray before everything gets loud.",
+      "Before the meetings, the media and the noise: a moment to breathe and pray."
+    ],
+    "choices": [
+      { "text": "Pray for patience and focus.", "intention": "patience", "journal": "Prayed for patience and focus." },
+      { "text": "Give thanks for the day.", "intention": "gratitude", "journal": "Started the day thankful." },
+      { "text": "Pray for Mom and family.", "intention": "promise", "journal": "Prayed for Mom and the family.", "effects": { "mom": 1 } },
+      { "text": "Not today. Straight into the day.", "skip": true }
+    ]
+  },
+  "passages": [
+    { "id": "prov27", "ref": "Proverbs 27:2", "text": "Let another man praise you, and not your own mouth; a stranger, and not your own lips.", "theme": "humility",
+      "apply": [ { "text": "Give my teammates the credit today.", "tag": "credit" }, { "text": "Skip the victory-lap posts today.", "tag": "patience" } ] },
+    { "id": "phil4", "ref": "Philippians 4:6", "text": "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God.", "theme": "anxiety",
+      "apply": [ { "text": "Bring the pressure to God instead of carrying it alone.", "tag": "rest" }, { "text": "Name three things I'm thankful for before practice.", "tag": "gratitude" } ] },
+    { "id": "ps46", "ref": "Psalm 46:10", "text": "Be still, and know that I am God.", "theme": "stillness",
+      "apply": [ { "text": "Put the phone down tonight.", "tag": "boundary" }, { "text": "Take a real rest today.", "tag": "rest" } ] },
+    { "id": "col3", "ref": "Colossians 3:23", "text": "And whatever you do, work heartily, as for the Lord, and not for men.", "theme": "work",
+      "apply": [ { "text": "Study like nobody's watching.", "tag": "truth" }, { "text": "Help a teammate get better today.", "tag": "friend" } ] },
+    { "id": "mic6", "ref": "Micah 6:8", "text": "He has shown you, O man, what is good. What does Yahweh require of you, but to act justly, to love mercy, and to walk humbly with your God?", "theme": "character",
+      "apply": [ { "text": "Be kind to the people nobody films.", "tag": "service" }, { "text": "Own my mistakes out loud.", "tag": "truth" } ] },
+    { "id": "jas1", "ref": "James 1:19", "text": "Let every man be swift to hear, slow to speak, and slow to anger.", "theme": "patience",
+      "apply": [ { "text": "Don't take the bait from the trolls.", "tag": "patience" }, { "text": "Really listen to Mom today.", "tag": "promise" } ] },
+    { "id": "mat5", "ref": "Matthew 5:37", "text": "But let your 'Yes' be 'Yes' and your 'No' be 'No.'", "theme": "integrity",
+      "apply": [ { "text": "Keep every promise I make today.", "tag": "promise" }, { "text": "Say no when I need to.", "tag": "boundary" } ] },
+    { "id": "gal6", "ref": "Galatians 6:2", "text": "Bear one another's burdens, and so fulfill the law of Christ.", "theme": "community",
+      "apply": [ { "text": "Check on a teammate.", "tag": "friend" }, { "text": "Show up for someone who needs help.", "tag": "service" } ] },
+    { "id": "thes5", "ref": "1 Thessalonians 5:18", "text": "In everything give thanks.", "theme": "gratitude",
+      "apply": [ { "text": "Thank someone who doesn't get thanked enough.", "tag": "credit" }, { "text": "Stay grateful, win or lose.", "tag": "gratitude" } ] },
+    { "id": "prov16", "ref": "Proverbs 16:18", "text": "Pride goes before destruction, and an arrogant spirit before a fall.", "theme": "pride",
+      "apply": [ { "text": "No guarantees, no trash talk this week.", "tag": "patience" }, { "text": "Credit the guys who block for me.", "tag": "credit" } ] },
+    { "id": "prov15", "ref": "Proverbs 15:1", "text": "A gentle answer turns away wrath, but a harsh word stirs up anger.", "theme": "criticism",
+      "apply": [ { "text": "Answer critics with patience.", "tag": "patience" }, { "text": "Apologize if I snap at someone.", "tag": "truth" } ] },
+    { "id": "mat6", "ref": "Matthew 6:3", "text": "But when you do merciful deeds, don't let your left hand know what your right hand does.", "theme": "quiet service",
+      "apply": [ { "text": "Help someone without posting about it.", "tag": "service" }, { "text": "Give without keeping score.", "tag": "service" } ] }
+  ],
+  "lived": {
+    "credit": "You gave credit where it was due.",
+    "patience": "You answered noise with patience.",
+    "truth": "You told the truth, even when it cost something.",
+    "promise": "You kept your word.",
+    "boundary": "You set a boundary and kept it.",
+    "service": "You showed up for someone.",
+    "gratitude": "You stayed grateful.",
+    "rest": "You actually rested.",
+    "friend": "You were there for a teammate."
+  },
+  "sermons": [
+    { "theme": "pressure", "text": "Pastor Navarro talks about Peter walking on water: fine until he looked at the wind. \"Some of you are staring at the wind this week.\"" },
+    { "theme": "identity", "text": "The sermon is about identity. \"What you do is not who you are. Your worth was settled before your first touchdown, and it doesn't move after your worst game.\"" },
+    { "theme": "rest", "text": "A sermon on Sabbath rest. \"Even God rested. You are not more important than that.\" A few people laugh. You feel a little seen." },
+    { "theme": "gratitude", "text": "A message on the ten lepers: one came back to say thank you. \"Be the one who comes back.\"" },
+    { "theme": "temptation", "text": "The pastor talks about temptation without making anyone feel small. \"The goal isn't to never be tempted. It's to know who you are before the invitation arrives.\"" },
+    { "theme": "humility", "text": "A sermon on John the Baptist: \"He must increase, but I must decrease.\" You think about the jersey sales." }
+  ],
+  "pastorTopics": [
+    { "id": "pressure", "label": "\"I feel like I can't disappoint anyone.\"", "reply": "That's a heavy jersey to wear all week. You're allowed to be a person who sometimes disappoints people. You're still loved, on the field and off it.",
+      "choices": [ { "text": "That's hard to believe some days.", "reply": "I know. That's why we say it every week. Come back and hear it again.", "effects": { "energy": 4 }, "composure": 1 }, { "text": "Can we pray about it?", "reply": "*Pastor Navarro prays for peace, wisdom and good rest. Nothing about touchdowns.*", "composure": 1, "journal": "Prayed with Pastor Navarro about the pressure." } ] },
+    { "id": "boundaries", "label": "\"I'm having trouble setting boundaries.\"", "reply": "Vegas will always have one more invitation. A boundary isn't a punishment, it's a fence around something you love.",
+      "choices": [ { "text": "So what do I do at 1 AM when everyone wants one more stop?", "reply": "Decide before you walk in. Tell a friend your leave time. Let them hold you to it.", "intention": "boundary", "composure": 1 }, { "text": "I'll work on it.", "reply": "That's all any of us are doing.", "composure": 1 } ] },
+    { "id": "grateful", "label": "\"I have a lot to be grateful for.\"", "reply": "Then let's start there. What's at the top of the list?",
+      "choices": [ { "text": "My mom.", "reply": "Call her and tell her. Today.", "effects": { "mom": 3 }, "intention": "promise", "composure": 1 }, { "text": "The guys in that locker room.", "reply": "Tell them, too. Gratitude spoken out loud does something.", "effects": { "chem": 2 }, "intention": "credit", "composure": 1 } ] },
+    { "id": "pray", "label": "\"Can we pray?\"", "reply": "Always.",
+      "choices": [ { "text": "*bow your head*", "reply": "*He prays for your health, your teammates, your mom, and for peace no matter the score on Sunday.*", "composure": 1, "effects": { "energy": 4 }, "journal": "Prayed with Pastor Navarro." } ] },
+    { "id": "pride", "label": "\"I think the hype is getting to me.\"", "reply": "Hype is loud and it doesn't last. Humility isn't thinking less of yourself; it's thinking of yourself less.",
+      "choices": [ { "text": "That's going on my wall.", "reply": "Put it next to the playbook.", "intention": "credit", "composure": 1 } ] },
+    { "id": "loss", "label": "\"I'm still carrying Sunday.\"", "afterLoss": true, "reply": "A loss is a game, not a verdict. It doesn't mean God's against you or that you didn't believe enough. What do you need to take responsibility for, and what do you need to let go?",
+      "choices": [ { "text": "My interceptions. I'll own those.", "reply": "Good. Own it, learn it, and then leave it at the cross. You don't get to carry it all week.", "intention": "truth", "composure": 1, "effects": { "energy": 6 } }, { "text": "I just need to be sad for a minute.", "reply": "Then be sad. That's allowed here too.", "composure": 1, "effects": { "energy": 4 } } ] },
+    { "id": "win", "label": "\"Things are going really well.\"", "afterWin": true, "reply": "Good weeks need faith too. Who helped you get here?",
+      "choices": [ { "text": "My line. They kept me clean.", "reply": "Then find a way to thank them this week.", "intention": "credit", "effects": { "chem": 2 }, "composure": 1 }, { "text": "Honestly? A lot of people I don't thank enough.", "reply": "That's a good place to start.", "intention": "gratitude", "composure": 1 } ] }
+  ],
+  "service": [
+    { "id": "foodbank", "title": "Church food drive", "text": "The church is packing food boxes for families across the valley. They need hands for two hours.", "effects": { "energy": -8 }, "composure": 1, "journal": "Packed food boxes at the church food drive." },
+    { "id": "hospital", "title": "Children's hospital visit", "text": "A children's hospital asked if you'd stop by. One kid has your jersey on over his hospital gown.", "effects": { "energy": -6, "mom": 2 }, "composure": 1, "journal": "Visited the children's hospital." },
+    { "id": "shelter", "title": "Shelter dinner", "text": "The church serves dinner at a shelter on Thursdays. Nobody there cares about your passer rating.", "effects": { "energy": -6 }, "composure": 1, "journal": "Served dinner at the shelter." },
+    { "id": "mentor", "title": "Youth mentoring", "text": "A teen from the youth group wants to talk about college, pressure and his dad. He mostly needs someone to listen.", "effects": { "energy": -4 }, "composure": 1, "journal": "Spent an evening listening to a kid from youth group." }
+  ],
+  "servicePost": {
+    "ask": "Someone snapped a photo of you serving. Post about it?",
+    "quiet": { "text": "Keep it quiet.", "journal": "Kept it quiet. That one was just for them." },
+    "post": { "text": "Post it to encourage others to volunteer.", "effects": { "pr": 3 }, "headline": "MENDOZA QUIETLY VOLUNTEERS, ENCOURAGES FANS TO SERVE" }
+  },
+  "evening": {
+    "intro": "Evening reflection. A few quiet minutes before bed.",
+    "phoneInterrupt": "You planned to spend a few minutes in prayer, but your phone keeps lighting up.",
+    "phoneChoices": [
+      { "text": "Silence the phone and reflect.", "v": "silence" },
+      { "text": "Send one message, then put it away.", "v": "one" },
+      { "text": "Keep scrolling.", "v": "scroll" }
+    ],
+    "scrollJournal": "Tonight got away from you. Tomorrow's a new day.",
+    "gratitude": "What am I grateful for today?",
+    "gratitudeOptions": ["Mom", "My teammates", "Being healthy", "Getting to play this game", "A quiet moment", "The people who show up"],
+    "responsibility": "Anything to take responsibility for?",
+    "responsibilityOptions": [
+      { "text": "Nothing big. Today was okay.", "tag": null },
+      { "text": "I snapped at someone. I'll make it right.", "tag": "truth" },
+      { "text": "I didn't keep my word on something.", "tag": "promise" },
+      { "text": "I spent too long on my phone.", "tag": "boundary" }
+    ],
+    "intention": "Intention for tomorrow?",
+    "intentionOptions": [ { "text": "Patience", "tag": "patience" }, { "text": "Give credit", "tag": "credit" }, { "text": "Keep my word", "tag": "promise" }, { "text": "Rest well", "tag": "rest" } ]
+  },
+  "sundayOptions": {
+    "intro": "Game day. Before you head out:",
+    "chapel": { "text": "Team chapel before the game", "journal": "Went to team chapel before the game.", "composure": 1 },
+    "pray": { "text": "A quiet personal prayer", "journal": "Prayed quietly before the game.", "composure": 1 },
+    "later": { "text": "Plan on the evening service after the game", "journal": "Made the Sunday evening service after the game." },
+    "skip": { "text": "Straight to the stadium" },
+    "chapelNote": "Chapel ends ninety minutes before kickoff. You'll never miss warmups for it."
+  },
+  "postgame": {
+    "win": "Big win. Before the noise starts: a quiet minute.",
+    "loss": "Tough loss. Before the noise starts: a quiet minute. A loss is just a game, not a verdict on you or your faith.",
+    "grateful": "What am I grateful for this week?",
+    "helped": "Who helped me this week?",
+    "own": "What do I need to take responsibility for?",
+    "ownOptions": ["My turnovers", "My preparation", "How I treated people", "Nothing I'm carrying tonight"]
+  },
+  "sundayNote": "Mendoza looks centered and steady out there.",
+  "momChurch": "Tía Rosa saw you at church on the livestream! I'm so happy, mijo."
+}

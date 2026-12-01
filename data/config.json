@@ -1,0 +1,254 @@
+{
+  "title": "The Fernando Mendoza Experience",
+  "player": {
+    "name": "Fernando Mendoza",
+    "short": "Mendoza",
+    "number": 15,
+    "position": "QB",
+    "portrait": "img/portraits/fernando.webp"
+  },
+  "team": {
+    "name": "Las Vegas",
+    "short": "LV",
+    "jersey": "#18181c",
+    "trim": "#c9c6dc",
+    "defense": 55
+  },
+  "season": [
+    {
+      "week": 1,
+      "opponent": "Miami Dolphins",
+      "short": "MIA",
+      "home": true,
+      "strength": 50,
+      "jersey": "#008e97",
+      "trim": "#fc4c02"
+    },
+    {
+      "week": 2,
+      "opponent": "Los Angeles Chargers",
+      "short": "LAC",
+      "home": false,
+      "strength": 62,
+      "jersey": "#0080c6",
+      "trim": "#ffc20e"
+    },
+    {
+      "week": 3,
+      "opponent": "New Orleans Saints",
+      "short": "NO",
+      "home": false,
+      "strength": 48,
+      "jersey": "#d3bc8d",
+      "trim": "#101820"
+    },
+    {
+      "week": 4,
+      "opponent": "Kansas City Chiefs",
+      "short": "KC",
+      "home": true,
+      "strength": 64,
+      "jersey": "#e31837",
+      "trim": "#ffb81c"
+    },
+    {
+      "week": 5,
+      "opponent": "New England Patriots",
+      "short": "NE",
+      "home": false,
+      "strength": 60,
+      "jersey": "#002244",
+      "trim": "#c60c30"
+    },
+    {
+      "week": 6,
+      "opponent": "Buffalo Bills",
+      "short": "BUF",
+      "home": true,
+      "strength": 66,
+      "jersey": "#00338d",
+      "trim": "#c60c30"
+    },
+    {
+      "week": 7,
+      "opponent": "Los Angeles Rams",
+      "short": "LAR",
+      "home": true,
+      "strength": 65,
+      "jersey": "#003594",
+      "trim": "#ffa300"
+    },
+    {
+      "week": 8,
+      "opponent": "New York Jets",
+      "short": "NYJ",
+      "home": false,
+      "strength": 46,
+      "jersey": "#125740",
+      "trim": "#ffffff"
+    },
+    {
+      "week": 9,
+      "opponent": "San Francisco 49ers",
+      "short": "SF",
+      "home": false,
+      "strength": 64,
+      "jersey": "#aa0000",
+      "trim": "#b3995d"
+    },
+    {
+      "week": 10,
+      "opponent": "Seattle Seahawks",
+      "short": "SEA",
+      "home": true,
+      "strength": 66,
+      "jersey": "#002244",
+      "trim": "#69be28"
+    },
+    {
+      "week": 11,
+      "opponent": "Denver Broncos",
+      "short": "DEN",
+      "home": false,
+      "strength": 64,
+      "jersey": "#fb4f14",
+      "trim": "#002244"
+    },
+    {
+      "week": 12,
+      "opponent": "Cleveland Browns",
+      "short": "CLE",
+      "home": false,
+      "strength": 48,
+      "jersey": "#311d00",
+      "trim": "#ff3c00"
+    },
+    {
+      "week": 14,
+      "opponent": "Los Angeles Chargers",
+      "short": "LAC",
+      "home": true,
+      "strength": 62,
+      "jersey": "#0080c6",
+      "trim": "#ffc20e"
+    },
+    {
+      "week": 15,
+      "opponent": "Denver Broncos",
+      "short": "DEN",
+      "home": true,
+      "strength": 64,
+      "jersey": "#fb4f14",
+      "trim": "#002244"
+    },
+    {
+      "week": 16,
+      "opponent": "Tennessee Titans",
+      "short": "TEN",
+      "home": true,
+      "strength": 46,
+      "jersey": "#4b92db",
+      "trim": "#0c2340"
+    },
+    {
+      "week": 17,
+      "opponent": "Arizona Cardinals",
+      "short": "ARI",
+      "home": false,
+      "strength": 52,
+      "jersey": "#97233f",
+      "trim": "#ffb612"
+    },
+    {
+      "week": 18,
+      "opponent": "Kansas City Chiefs",
+      "short": "KC",
+      "home": false,
+      "strength": 64,
+      "jersey": "#e31837",
+      "trim": "#ffb81c"
+    }
+  ],
+  "days": [
+    "MONDAY",
+    "TUESDAY",
+    "WEDNESDAY",
+    "THURSDAY",
+    "FRIDAY",
+    "SATURDAY"
+  ],
+  "slots": [
+    "9:00 AM",
+    "1:00 PM",
+    "6:30 PM"
+  ],
+  "startStats": {
+    "pr": 50,
+    "mom": 58,
+    "study": 30,
+    "chem": 40,
+    "energy": 85
+  },
+  "energyCost": {
+    "call": 5,
+    "study": 15,
+    "team": 12,
+    "media": 10
+  },
+  "restEnergy": 35,
+  "overnightEnergy": 30,
+  "lateNightEnergy": 16,
+  "typewriterCps": 30,
+  "mediaTimerSeconds": 10,
+  "availability": {
+    "call": {
+      "slots": [
+        0,
+        2
+      ],
+      "note": "Mom is at work in the afternoon."
+    },
+    "study": {
+      "slots": [
+        0,
+        1,
+        2
+      ]
+    },
+    "team": {
+      "slots": [
+        0,
+        1
+      ],
+      "note": "Teammates are at the facility during the day."
+    },
+    "media": {
+      "days": [
+        0,
+        2,
+        4
+      ],
+      "slots": [
+        0,
+        1
+      ],
+      "note": "Press availability: Mon/Wed/Fri daytime."
+    },
+    "rest": {
+      "slots": [
+        1,
+        2
+      ]
+    }
+  },
+  "momInterruptChance": 0.35,
+  "momMissedCallChance": 0.3,
+  "weeklyCarry": {
+    "_help": "How much STUDY and CHEMISTRY carry into next week (new opponent, new game plan).",
+    "study": 0.65,
+    "chem": 0.85
+  },
+  "coachPortrait": "img/portraits/coach.webp",
+  "_seasonHelp": "Raiders 2026 regular season from ESPN (checked Nov 16, 2026). 'week' is the NFL week (Week 13 is the bye). 'strength' (0-100) is game difficulty, my estimate. Colors are plain team colors, no logos.",
+  "coachName": "COACH KUBIAK"
+}

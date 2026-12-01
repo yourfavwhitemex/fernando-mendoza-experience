@@ -1,0 +1,1116 @@
+{
+ "_help": "Phone feed. All accounts are fictional. Each post: who (account id), text, like/repost effects, and replies. A reply can have effects, a style tag, 'coach' (Coach sees it next morning), 'risky' (can be deleted, may be screenshotted), 'quote' (remembered and can resurface after a loss), 'flag', 'trust' (teammate), and 'thread' (they answer back, with more choices). Placeholders: {headline} {opponent} {record} {us} {them} {yds} {td} {int} {mate} {mateFirst} {num} {said} {quote} {name}.",
+ "accounts": {
+  "fan": {
+   "name": "Vegas Night Fan",
+   "handle": "@VegasNightFan",
+   "color": "#ff4fa8",
+   "icon": "profile"
+  },
+  "fan2": {
+   "name": "702 Faithful",
+   "handle": "@702faithful",
+   "color": "#62e391",
+   "icon": "profile"
+  },
+  "buffet": {
+   "name": "Buffet King",
+   "handle": "@lvbuffetking",
+   "color": "#ffc62b",
+   "icon": "profile"
+  },
+  "page": {
+   "name": "Silver State Sports",
+   "handle": "@SilverStateSports",
+   "color": "#9b97e6",
+   "icon": "fire",
+   "verified": true
+  },
+  "drive": {
+   "name": "The Daily Drive",
+   "handle": "@TheDailyDrive",
+   "color": "#4b8bff",
+   "icon": "mail",
+   "verified": true
+  },
+  "troll": {
+   "name": "Gridiron Goblin",
+   "handle": "@GridironGoblin",
+   "color": "#5a8a3a",
+   "icon": "profile"
+  },
+  "hottake": {
+   "name": "Hot Take Hank",
+   "handle": "@hottakehank",
+   "color": "#ff6b3a",
+   "icon": "fire"
+  },
+  "photog": {
+   "name": "Vegas Team Photo",
+   "handle": "@lv_teamphotog",
+   "color": "#c9c6dc",
+   "icon": "save",
+   "verified": true
+  },
+  "artist": {
+   "name": "Pixel Paula",
+   "handle": "@pixelpaula",
+   "color": "#c43bd6",
+   "icon": "profile"
+  },
+  "youth": {
+   "name": "Vegas Youth Football",
+   "handle": "@VegasYouthFB",
+   "color": "#22b04a",
+   "icon": "home",
+   "verified": true
+  },
+  "mom": {
+   "name": "Mom",
+   "handle": "@momof15",
+   "color": "#ff8aa8",
+   "icon": "like",
+   "portrait": "img/portraits/mom.webp"
+  },
+  "you": {
+   "name": "Fernando Mendoza",
+   "handle": "@fmendoza15",
+   "color": "#ffc62b",
+   "icon": "profile",
+   "portrait": "img/portraits/fernando.webp",
+   "verified": true
+  }
+ },
+ "posts": {
+  "fanSupport": {
+   "who": "fan",
+   "text": "Mendoza's our guy. Give him time. 🏈",
+   "like": {
+    "pr": 1
+   },
+   "repost": {
+    "pr": 2
+   },
+   "replies": [
+    {
+     "text": "Appreciate you! We're just getting started.",
+     "tag": "THANK THEM",
+     "effects": {
+      "pr": 3,
+      "energy": -2
+     },
+     "thread": {
+      "who": "fan",
+      "text": "HE REPLIED. Framing this. 😭"
+     }
+    },
+    {
+     "text": "🙏",
+     "tag": "QUICK",
+     "effects": {
+      "pr": 1
+     }
+    }
+   ]
+  },
+  "sportsTake": {
+   "who": "page",
+   "text": "Is Vegas asking too much of its rookie QB? Our take on \"{headline}\" 🧵",
+   "like": {
+    "pr": 1
+   },
+   "repost": {
+    "pr": -1
+   },
+   "replies": [
+    {
+     "text": "Just focused on getting better every day.",
+     "tag": "PROFESSIONAL",
+     "effects": {
+      "pr": 3
+     }
+    },
+    {
+     "text": "Asking too much? I'm asking for a nap.",
+     "tag": "JOKE",
+     "effects": {
+      "pr": 5
+     }
+    },
+    {
+     "text": "Maybe write about the game instead of me.",
+     "tag": "DEFENSIVE",
+     "effects": {
+      "pr": -5,
+      "energy": -4
+     },
+     "risky": true,
+     "quote": true,
+     "thread": {
+      "who": "page",
+      "text": "We'd love to! Want to come on the podcast and talk about it? 🎙️",
+      "replies": [
+       {
+        "text": "Sure. Let's talk football.",
+        "tag": "SHOW UP",
+        "effects": {
+         "pr": 6,
+         "energy": -6,
+         "study": -2
+        }
+       },
+       {
+        "text": "Pass.",
+        "tag": "SHUT IT DOWN",
+        "effects": {
+         "pr": -1
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "teammatePhoto": {
+   "who": "photog",
+   "text": "Mendoza and {mate} (#{num}) putting in extra work after practice 💪📸",
+   "like": {
+    "chem": 1,
+    "trust": 3
+   },
+   "repost": {
+    "chem": 3,
+    "pr": 1,
+    "trust": 6
+   },
+   "replies": [
+    {
+     "text": "{mateFirst} doesn't miss. Sunday's coming 🔥",
+     "knownText": "#{num} doesn't miss. Sunday's coming 🔥",
+     "tag": "HYPE HIM UP",
+     "effects": {
+      "chem": 4,
+      "pr": 1
+     },
+     "trust": 8
+    },
+    {
+     "text": "Ignore the guy in the back, he's just the QB.",
+     "tag": "JOKE",
+     "effects": {
+      "pr": 3,
+      "chem": 2
+     },
+     "trust": 4
+    }
+   ]
+  },
+  "troll": {
+   "who": "troll",
+   "text": "Bro studies everything except the defense 🥱",
+   "like": {
+    "pr": -2
+   },
+   "repost": {
+    "pr": -3
+   },
+   "replies": [
+    {
+     "text": "Says the guy whose profile pic is a goblin.",
+     "tag": "CLAP BACK",
+     "effects": {
+      "pr": 4,
+      "energy": -4
+     },
+     "coach": true,
+     "risky": true,
+     "quote": true,
+     "thread": {
+      "who": "troll",
+      "text": "ratio + you're {record}",
+      "replies": [
+       {
+        "text": "Ratio this: Sunday.",
+        "tag": "KEEP GOING",
+        "effects": {
+         "pr": 2,
+         "energy": -8,
+         "study": -3
+        }
+       },
+       {
+        "text": "Logging off. See you Sunday.",
+        "tag": "LOG OFF",
+        "effects": {
+         "pr": 3
+        }
+       }
+      ]
+     }
+    },
+    {
+     "text": "Fair. Adding the defense to my reading list 😂",
+     "tag": "LAUGH IT OFF",
+     "effects": {
+      "pr": 5
+     }
+    },
+    {
+     "text": "",
+     "mute": true,
+     "tag": "PROTECT YOUR PEACE",
+     "effects": {
+      "energy": 3
+     },
+     "popup": "PEACE PROTECTED"
+    }
+   ]
+  },
+  "momProud": {
+   "who": "mom",
+   "text": "So proud of my baby ❤️ #15",
+   "mom": true,
+   "like": {
+    "mom": 2
+   },
+   "repost": {
+    "mom": 3,
+    "pr": 2
+   },
+   "replies": [
+    {
+     "text": "Love you Mom ❤️",
+     "tag": "AFFECTIONATE",
+     "effects": {
+      "mom": 6
+     },
+     "flag": "momPostReplied",
+     "thread": {
+      "who": "mom",
+      "text": "Everyone at church saw this. I'm famous now. 😎"
+     }
+    },
+    {
+     "text": "Mom, the whole internet can see this 😭",
+     "tag": "EMBARRASSED",
+     "effects": {
+      "mom": 2,
+      "pr": 3
+     },
+     "thread": {
+      "who": "mom",
+      "text": "GOOD. 😘"
+     }
+    }
+   ]
+  },
+  "momMissed": {
+   "who": "mom",
+   "text": "Does anyone know if my son still has a phone? Asking for me. 📵",
+   "mom": true,
+   "like": {
+    "mom": -1,
+    "pr": 1
+   },
+   "repost": {
+    "pr": 2
+   },
+   "replies": [
+    {
+     "text": "Calling you right now. I promise.",
+     "tag": "OWN IT",
+     "effects": {
+      "mom": 4,
+      "pr": 2
+     },
+     "flag": "momPostReplied",
+     "thread": {
+      "who": "mom",
+      "text": "I'll believe it when my phone rings. ☎️"
+     }
+    },
+    {
+     "text": "Mom this is public 😭",
+     "tag": "PANIC",
+     "effects": {
+      "pr": 3,
+      "mom": -2
+     },
+     "thread": {
+      "who": "mom",
+      "text": "So is your voicemail box. It's full."
+     }
+    }
+   ]
+  },
+  "fanArt": {
+   "who": "artist",
+   "text": "Drew Mendoza as a 16-bit QB! 🎨🏈",
+   "art": true,
+   "like": {
+    "pr": 1
+   },
+   "repost": {
+    "pr": 4
+   },
+   "replies": [
+    {
+     "text": "This is incredible. Framing it.",
+     "tag": "SHOW LOVE",
+     "effects": {
+      "pr": 4
+     },
+     "thread": {
+      "who": "artist",
+      "text": "I'M SCREAMING. Thank you!!"
+     }
+    },
+    {
+     "text": "Can you make my arm a little bigger?",
+     "tag": "JOKE",
+     "effects": {
+      "pr": 3
+     }
+    }
+   ]
+  },
+  "youthCamp": {
+   "who": "youth",
+   "text": "Free youth camp this Saturday! Any Vegas pros want to stop by? 👀",
+   "like": {
+    "pr": 1
+   },
+   "repost": {
+    "pr": 2
+   },
+   "replies": [
+    {
+     "text": "I'll be there. Bring your best spiral.",
+     "tag": "SHOW UP",
+     "effects": {
+      "pr": 7,
+      "energy": -8,
+      "mom": 2
+     },
+     "thread": {
+      "who": "youth",
+      "text": "The kids are going to lose their minds. 🙌"
+     }
+    },
+    {
+     "text": "Busy week, but good luck to the kids!",
+     "tag": "POLITE PASS",
+     "effects": {
+      "pr": 1
+     }
+    }
+   ]
+  },
+  "buffet": {
+   "who": "buffet",
+   "text": "Mendoza if you win Sunday the shrimp is on me 🍤",
+   "like": {
+    "pr": 1
+   },
+   "repost": {
+    "pr": 2
+   },
+   "replies": [
+    {
+     "text": "Hold me to it. Extra cocktail sauce.",
+     "tag": "DEAL",
+     "effects": {
+      "pr": 3
+     }
+    }
+   ]
+  },
+  "grocery": {
+   "who": "fan2",
+   "text": "Saw Mendoza at the grocery store. He bought 9 bananas. Is that a play call? 🍌",
+   "like": {
+    "pr": 1
+   },
+   "repost": {
+    "pr": 2
+   },
+   "replies": [
+    {
+     "text": "Banana 9 is a real play. You didn't hear it from me.",
+     "tag": "PLAY ALONG",
+     "effects": {
+      "pr": 4
+     }
+    },
+    {
+     "text": "Potassium is a lifestyle.",
+     "tag": "JOKE",
+     "effects": {
+      "pr": 3
+     }
+    }
+   ]
+  },
+  "pregame": {
+   "who": "fan2",
+   "text": "{opponent} this Sunday. Who's ready?! 🏈🔥",
+   "like": {
+    "pr": 1
+   },
+   "repost": {
+    "pr": 2,
+    "chem": 1
+   },
+   "replies": [
+    {
+     "text": "Locked in. See you there.",
+     "tag": "HYPE",
+     "effects": {
+      "pr": 3,
+      "chem": 1
+     }
+    },
+    {
+     "text": "We guarantee a win.",
+     "tag": "GUARANTEE",
+     "effects": {
+      "pr": 5,
+      "chem": -2
+     },
+     "coach": true,
+     "quote": true,
+     "flag": "guaranteeTweet"
+    }
+   ]
+  },
+  "reporterQuote": {
+   "who": "drive",
+   "text": "Mendoza on facing {opponent}: \"{quote}\" Bulletin-board material? 📌",
+   "like": {
+    "pr": 1
+   },
+   "repost": {
+    "pr": 1
+   },
+   "replies": [
+    {
+     "text": "Respect to {opponent}. Just excited to play.",
+     "tag": "CLARIFY",
+     "effects": {
+      "pr": 3,
+      "chem": 1
+     }
+    },
+    {
+     "text": "Bulletin board? I didn't know they still made those.",
+     "tag": "JOKE",
+     "effects": {
+      "pr": 3
+     }
+    },
+    {
+     "text": "I stand by every word.",
+     "tag": "DOUBLE DOWN",
+     "effects": {
+      "pr": 2,
+      "chem": -1
+     },
+     "coach": true
+    }
+   ]
+  },
+  "wrongName": {
+   "who": "fan",
+   "text": "Mendoza called #{num} \"{said}\" on live TV 💀💀💀",
+   "like": {
+    "pr": -2,
+    "chem": -2
+   },
+   "repost": {
+    "pr": -3,
+    "chem": -3
+   },
+   "replies": [
+    {
+     "text": "{name}, my bad. Dinner's on me.",
+     "tag": "MAKE IT RIGHT",
+     "effects": {
+      "chem": 5,
+      "pr": 2
+     },
+     "trust": 10,
+     "thread": {
+      "who": "fan",
+      "text": "Respect for owning it 🫡"
+     }
+    },
+    {
+     "text": "In my defense, I've met 52 new people this month.",
+     "tag": "JOKE",
+     "effects": {
+      "pr": 3,
+      "chem": -1
+     }
+    }
+   ]
+  },
+  "winRecap": {
+   "who": "page",
+   "text": "FINAL: Vegas {us}, {opponent} {them}. Mendoza: {yds} yds, {td} TD. The rookie is HIM? 👀",
+   "like": {
+    "pr": 1
+   },
+   "repost": {
+    "pr": 2,
+    "chem": -1
+   },
+   "replies": [
+    {
+     "text": "Team win. On to the next.",
+     "tag": "HUMBLE",
+     "effects": {
+      "pr": 3,
+      "chem": 3
+     }
+    },
+    {
+     "text": "Told y'all. 🔥",
+     "tag": "VICTORY LAP",
+     "effects": {
+      "pr": 5,
+      "chem": -2
+     },
+     "quote": true
+    }
+   ]
+  },
+  "winHype": {
+   "who": "fan",
+   "text": "MENDOZA SZN 🔥🔥🔥 {us}-{them}!!",
+   "like": {
+    "pr": 1
+   },
+   "repost": {
+    "pr": 3
+   },
+   "replies": [
+    {
+     "text": "We're just getting started, Vegas.",
+     "tag": "HYPE",
+     "effects": {
+      "pr": 4
+     }
+    }
+   ]
+  },
+  "lossRecap": {
+   "who": "page",
+   "text": "FINAL: {opponent} {them}, Vegas {us}. {int} INT for Mendoza. Growing pains or red flags? 🤔",
+   "like": {
+    "pr": -1
+   },
+   "repost": {
+    "pr": -2
+   },
+   "replies": [
+    {
+     "text": "We'll learn from it. Back to work.",
+     "tag": "PROFESSIONAL",
+     "effects": {
+      "pr": 4,
+      "chem": 2
+     }
+    },
+    {
+     "text": "Red flags? Watch the tape.",
+     "tag": "DEFENSIVE",
+     "effects": {
+      "pr": -4,
+      "energy": -3
+     },
+     "risky": true,
+     "quote": true,
+     "coach": true
+    }
+   ]
+  },
+  "lossTroll": {
+   "who": "troll",
+   "text": "{us} points. My fantasy team is in shambles and so is Mendoza 🤡",
+   "like": {
+    "pr": -2
+   },
+   "repost": {
+    "pr": -3
+   },
+   "replies": [
+    {
+     "text": "Bench me next week, then. 😂",
+     "tag": "LAUGH IT OFF",
+     "effects": {
+      "pr": 4
+     }
+    },
+    {
+     "text": "Get a real hobby.",
+     "tag": "CLAP BACK",
+     "effects": {
+      "pr": -2,
+      "energy": -5
+     },
+     "risky": true,
+     "quote": true,
+     "coach": true
+    },
+    {
+     "text": "",
+     "mute": true,
+     "tag": "PROTECT YOUR PEACE",
+     "effects": {
+      "energy": 3
+     },
+     "popup": "PEACE PROTECTED"
+    }
+   ]
+  },
+  "lossSupport": {
+   "who": "fan2",
+   "text": "Tough one. Still riding with Mendoza. Rookies take lumps. 💜",
+   "like": {
+    "pr": 1
+   },
+   "repost": {
+    "pr": 2
+   },
+   "replies": [
+    {
+     "text": "That means a lot. We'll get it back.",
+     "tag": "THANK THEM",
+     "effects": {
+      "pr": 3,
+      "energy": 2
+     }
+    }
+   ]
+  },
+  "resurface": {
+   "who": "troll",
+   "text": "Remember when Mendoza posted \"{quote}\"? Aged like milk 🥛",
+   "like": {
+    "pr": -3
+   },
+   "repost": {
+    "pr": -4
+   },
+   "replies": [
+    {
+     "text": "Fair. I'll be better.",
+     "tag": "OWN IT",
+     "effects": {
+      "pr": 5
+     }
+    },
+    {
+     "text": "Still believe it.",
+     "tag": "DOUBLE DOWN",
+     "effects": {
+      "pr": -2
+     },
+     "coach": true
+    },
+    {
+     "text": "",
+     "mute": true,
+     "tag": "PROTECT YOUR PEACE",
+     "effects": {
+      "energy": 2
+     },
+     "popup": "PEACE PROTECTED"
+    }
+   ]
+  },
+  "screenshot": {
+   "who": "drive",
+   "text": "📸 Mendoza deleted this reply, but the internet never forgets: \"{quote}\"",
+   "like": {
+    "pr": -2
+   },
+   "repost": {
+    "pr": -3
+   },
+   "replies": [
+    {
+     "text": "Yeah, I said it. I've grown since… yesterday.",
+     "tag": "OWN IT",
+     "effects": {
+      "pr": 4
+     }
+    },
+    {
+     "text": "That was a bad look. My apologies.",
+     "tag": "APOLOGIZE",
+     "effects": {
+      "pr": 2,
+      "chem": 1
+     }
+    }
+   ]
+  },
+  "taco": {
+   "who": "buffet",
+   "text": "Mendoza tip jar at my taco truck. Every TD = free tacos for the block 🌮",
+   "like": {
+    "pr": 1
+   },
+   "repost": {
+    "pr": 3
+   },
+   "replies": [
+    {
+     "text": "Better start prepping. 🌮🌮🌮",
+     "tag": "PLAY ALONG",
+     "effects": {
+      "pr": 4
+     }
+    }
+   ]
+  },
+  "sign": {
+   "who": "fan2",
+   "text": "Made a sign for Sunday: 'MENDOZA, CALL YOUR MOM' 📣",
+   "like": {
+    "pr": 1,
+    "mom": 1
+   },
+   "repost": {
+    "pr": 2,
+    "mom": 2
+   },
+   "replies": [
+    {
+     "text": "She'd love this. Don't encourage her.",
+     "tag": "LAUGH",
+     "effects": {
+      "pr": 4,
+      "mom": 2
+     }
+    }
+   ]
+  },
+  "nerd": {
+   "who": "page",
+   "text": "THREAD: Mendoza's footwork in the pocket, broken down frame by frame 🧵",
+   "like": {
+    "pr": 1,
+    "study": 1
+   },
+   "repost": {
+    "pr": 2
+   },
+   "replies": [
+    {
+     "text": "Saving this. You saw things I didn't.",
+     "tag": "HUMBLE",
+     "effects": {
+      "pr": 3,
+      "study": 2
+     }
+    },
+    {
+     "text": "You forgot frame 47. That's where the magic is.",
+     "tag": "NERD OUT",
+     "effects": {
+      "pr": 4,
+      "study": 1
+     }
+    }
+   ]
+  },
+  "dogfan": {
+   "who": "fan",
+   "text": "My dog only sits when I say 'Mendoza.' Not sure what this means.",
+   "like": {
+    "pr": 1
+   },
+   "repost": {
+    "pr": 2
+   },
+   "replies": [
+    {
+     "text": "Good dog. Great taste.",
+     "tag": "WHOLESOME",
+     "effects": {
+      "pr": 4
+     }
+    }
+   ]
+  },
+  "trollStats": {
+   "who": "troll",
+   "text": "Mendoza's arm strength is mid. I could throw farther. (I have not thrown a football since 2009)",
+   "like": {
+    "pr": -1
+   },
+   "repost": {
+    "pr": -2
+   },
+   "replies": [
+    {
+     "text": "Meet me at the park. Bring a football from 2009.",
+     "tag": "CLAP BACK",
+     "effects": {
+      "pr": 4,
+      "energy": -3
+     },
+     "coach": true,
+     "risky": true,
+     "quote": true
+    },
+    {
+     "text": "Respect the confidence 😂",
+     "tag": "LAUGH IT OFF",
+     "effects": {
+      "pr": 4
+     }
+    },
+    {
+     "text": "",
+     "mute": true,
+     "tag": "PROTECT YOUR PEACE",
+     "effects": {
+      "energy": 3
+     },
+     "popup": "PEACE PROTECTED"
+    }
+   ]
+  },
+  "charity": {
+   "who": "youth",
+   "text": "Vegas food bank needs volunteers this Thursday. Every hand helps 🍎",
+   "like": {
+    "pr": 1
+   },
+   "repost": {
+    "pr": 3
+   },
+   "replies": [
+    {
+     "text": "I'm in. Bringing a few teammates.",
+     "tag": "SHOW UP",
+     "effects": {
+      "pr": 7,
+      "chem": 3,
+      "energy": -8
+     }
+    },
+    {
+     "text": "Sharing this. Go help, Vegas!",
+     "tag": "AMPLIFY",
+     "effects": {
+      "pr": 3
+     }
+    }
+   ]
+  },
+  "memes": {
+   "who": "fan2",
+   "text": "Mendoza's face when the play clock hits 1 [pixelated photo] 😂",
+   "art": true,
+   "like": {
+    "pr": 1
+   },
+   "repost": {
+    "pr": 3
+   },
+   "replies": [
+    {
+     "text": "This is me doing my taxes too.",
+     "tag": "JOKE",
+     "effects": {
+      "pr": 5
+     }
+    }
+   ]
+  },
+  "rival": {
+   "who": "drive",
+   "text": "Poll: Which rookie QB has the brighter future? Vote now 🗳️",
+   "like": {
+    "pr": 1
+   },
+   "repost": {
+    "pr": 2,
+    "chem": -1
+   },
+   "replies": [
+    {
+     "text": "Just worried about my own team.",
+     "tag": "PROFESSIONAL",
+     "effects": {
+      "pr": 3
+     }
+    },
+    {
+     "text": "Vote early, vote often, Vegas.",
+     "tag": "CAMPAIGN",
+     "effects": {
+      "pr": 5,
+      "chem": -1
+     },
+     "coach": true
+    }
+   ]
+  },
+  "nightGood": {
+   "who": "fan2",
+   "text": "Spotted on the Strip last night: {text} 🙌",
+   "like": {
+    "pr": 1
+   },
+   "repost": {
+    "pr": 2
+   },
+   "replies": [
+    {
+     "text": "Vegas has been good to me. 💜",
+     "tag": "GRATEFUL",
+     "effects": {
+      "pr": 3
+     }
+    },
+    {
+     "text": "I plead the fifth. 😂",
+     "tag": "JOKE",
+     "effects": {
+      "pr": 3
+     }
+    }
+   ]
+  },
+  "nightBad": {
+   "who": "drive",
+   "text": "📸 {text}. Should a rookie QB be out this late during the season?",
+   "like": {
+    "pr": -2
+   },
+   "repost": {
+    "pr": -3
+   },
+   "replies": [
+    {
+     "text": "Fair question. Locked in from here.",
+     "tag": "OWN IT",
+     "effects": {
+      "pr": 5
+     }
+    },
+    {
+     "text": "I'm allowed to have dinner.",
+     "tag": "DEFENSIVE",
+     "effects": {
+      "pr": -3,
+      "energy": -3
+     },
+     "risky": true,
+     "quote": true,
+     "coach": true
+    },
+    {
+     "text": "",
+     "mute": true,
+     "tag": "PROTECT YOUR PEACE",
+     "effects": {
+      "energy": 2
+     },
+     "popup": "PEACE PROTECTED"
+    }
+   ]
+  }
+ },
+ "fillers": [
+  "fanSupport",
+  "troll",
+  "fanArt",
+  "youthCamp",
+  "buffet",
+  "grocery",
+  "sportsTake",
+  "taco",
+  "sign",
+  "nerd",
+  "dogfan",
+  "trollStats",
+  "charity",
+  "memes",
+  "rival"
+ ],
+ "midnight": {
+  "_help": "'Put the phone down' — happens some nights. Arguing costs energy and study.",
+  "chance": 0.4,
+  "intro": "It's midnight. Film study at 8 AM. And someone just posted the worst football take you've ever seen.",
+  "takes": [
+   "Hot take: QBs should only throw to the other team on 3rd down. Builds trust. 🧠",
+   "Punting is cowardice. Go for it on 4th and 40. Every time.",
+   "Field goals should be worth 1 point and touchdowns worth 11. Fight me.",
+   "Mendoza's spiral is too spiral-y. Throw a knuckleball. Nobody's ready for that.",
+   "Kickers should be allowed to use their hands. It's 2026. Evolve.",
+   "The best play in football is the kneel-down. Undefeated. Never been sacked.",
+   "Mendoza would be better if he played with his eyes closed. Trust the force.",
+   "Offensive linemen are just large hugs that block. Prove me wrong.",
+   "Teams should punt on first down to confuse the defense. Big brain stuff.",
+   "Real QBs throw left-handed on Sundays. Tradition."
+  ],
+  "replies": [
+   {
+    "text": "Okay, let me explain how football works…",
+    "tag": "ARGUE",
+    "effects": {
+     "energy": -14,
+     "study": -4
+    },
+    "flag": "lateArgue",
+    "thread": {
+     "who": "hottake",
+     "text": "source?",
+     "replies": [
+      {
+       "text": "SOURCE?? I PLAY QUARTERBACK.",
+       "tag": "KEEP ARGUING",
+       "effects": {
+        "energy": -10,
+        "pr": -2
+       }
+      },
+      {
+       "text": "…Goodnight, Hank.",
+       "tag": "LOG OFF",
+       "effects": {}
+      }
+     ]
+    }
+   },
+   {
+    "text": "Screenshot it to the team group chat 💀",
+    "tag": "GROUP CHAT",
+    "effects": {
+     "chem": 3,
+     "energy": -4
+    }
+   },
+   {
+    "text": "",
+    "mute": true,
+    "tag": "PUT THE PHONE DOWN",
+    "effects": {
+     "energy": 5
+    },
+    "popup": "PUT THE PHONE DOWN"
+   }
+  ]
+ },
+ "coachMorning": "Saw your posts last night. Let's keep the noise off the internet and the fire on the field.",
+ "deleteSafe": "Deleted. Nobody saw it. Probably.",
+ "deleteCaught": "Deleted… but someone already took a screenshot. 📸",
+ "screenshotChance": 0.5,
+ "doomscrollAfter": 6
+}

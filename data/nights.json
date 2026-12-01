@@ -1,0 +1,117 @@
+{
+  "_help": "Vegas nights out. Everyone here is fictional; real players never appear in nightlife scenes. Venues are 12x8 tile maps: # wall, . floor, D dance floor (crowd: slower, you get recognized), B bar, K DJ booth, V VIP area, S slots, G gaming table, P pool, L lounge seats, T table, R rooftop rail, E exit. Invites unlock with fame (tier 0-3). 'public' is the chance a moment gets filmed (scaled by fame).",
+  "inviteChance": [0.35, 0.5, 0.6, 0.7],
+  "attentionMult": [0.5, 1, 1.4, 1.8],
+  "startMinutes": 1350,
+  "closeMinutes": 1650,
+  "stepMinutes": 5,
+  "crowdMinutes": 10,
+  "recognizeChance": 0.12,
+  "venues": {
+    "lounge":  { "name": "Low-key lounge", "floor": "#3a2a52", "floor2": "#33244a", "wall": "#1c1430", "neon": ["#ffc62b", "#ff8aa8"],
+      "map": ["############", "#BBBB......#", "#......L.L.#", "#..T..T....#", "#..T..T..L.#", "#........L.#", "#LL........#", "#####E######"] },
+    "club":    { "name": "Nightclub", "floor": "#2a1a4a", "floor2": "#24163f", "wall": "#120a24", "neon": ["#ff4fa8", "#4bd1ff", "#ffc62b"],
+      "map": ["############", "#BBB..K..VV#", "#....DDD.VV#", "#...DDDDD..#", "#...DDDDD..#", "#L...DDD..L#", "#L.........#", "#####E######"] },
+    "casino":  { "name": "Casino lounge", "floor": "#4a1420", "floor2": "#3f101b", "wall": "#1e0a10", "neon": ["#ffc62b", "#ff6b3a"],
+      "map": ["############", "#SSS....GG.#", "#.......GG.#", "#..GG......#", "#..GG..BBB.#", "#......VV..#", "#SSS...VV..#", "#####E######"] },
+    "rooftop": { "name": "Rooftop", "floor": "#2f2650", "floor2": "#2a2148", "wall": "#140f2a", "neon": ["#4bd1ff", "#ff4fa8"],
+      "map": ["RRRRRRRRRRRR", "R....PPP...R", "R.L..PPP.L.R", "R....PPP...R", "R..DDD...K.R", "R..DDD..VV.R", "R.BBB...VV.R", "RRRRRERRRRRR"] }
+  },
+  "invites": [
+    { "id": "bowling", "tier": 0, "venue": "lounge", "title": "Bowling & wings with the young guys", "short": "BOWLING NIGHT", "vibe": 1.2, "attention": 0.6, "chem": 3 },
+    { "id": "dannyBday", "tier": 0, "venue": "lounge", "title": "Cousin Danny's birthday dinner", "short": "DANNY'S BIRTHDAY", "vibe": 1, "attention": 0.5, "mom": 4, "friend": "danny" },
+    { "id": "comedy", "tier": 0, "venue": "lounge", "title": "Open-mic comedy night", "short": "COMEDY NIGHT", "vibe": 1.1, "attention": 0.7 },
+    { "id": "vipTable", "tier": 1, "venue": "club", "title": "VIP table at Neon Hollow nightclub", "short": "VIP TABLE", "vibe": 1.3, "attention": 1.1 },
+    { "id": "charityPoker", "tier": 1, "venue": "casino", "title": "Charity poker night at the casino", "short": "CHARITY POKER", "vibe": 1.1, "attention": 1, "pr": 3 },
+    { "id": "listening", "tier": 1, "venue": "rooftop", "title": "Rooftop album listening party", "short": "ROOFTOP PARTY", "vibe": 1.2, "attention": 1 },
+    { "id": "celebDJ", "tier": 2, "venue": "club", "title": "Celebrity DJ set at Velvet Static", "short": "CELEB DJ SET", "vibe": 1.5, "attention": 1.4 },
+    { "id": "poolSuite", "tier": 2, "venue": "rooftop", "title": "Pool party at a sky suite", "short": "SKY SUITE POOL", "vibe": 1.5, "attention": 1.3 },
+    { "id": "highRoller", "tier": 2, "venue": "casino", "title": "High-roller lounge invite", "short": "HIGH-ROLLER LOUNGE", "vibe": 1.3, "attention": 1.4 },
+    { "id": "afterparty", "tier": 3, "venue": "rooftop", "title": "A chart-topping singer's private afterparty", "short": "PRIVATE AFTERPARTY", "vibe": 1.8, "attention": 1.8 },
+    { "id": "fightNight", "tier": 3, "venue": "club", "title": "Fight-night afterparty on the Strip", "short": "FIGHT-NIGHT PARTY", "vibe": 1.7, "attention": 1.8 }
+  ],
+  "circle": {
+    "marisol": { "name": "Marisol", "role": "college friend", "grounded": true, "look": { "skin": "#c98d68", "hair": "#2a1a10", "style": "locs" },
+      "lines": ["It's {time}. You have film at 8. Want me to get us out of here?", "I'm proud of you, but you look tired. Home?"], "ride": "Marisol already has the car outside." },
+    "danny":   { "name": "Cousin Danny", "role": "family", "grounded": true, "look": { "skin": "#d39a72", "hair": "#3a2010", "style": "short" },
+      "lines": ["If Tía sees you out at {time}, we BOTH die. Let's go.", "Your mom texted me to check on you. Twice."], "ride": "Danny drives you home and lectures you the whole way." },
+    "ollie":   { "name": "Ollie", "role": "agent's assistant", "grounded": true, "look": { "skin": "#e6be9c", "hair": "#8a5a2a", "style": "short" },
+      "lines": ["Calendar says: sleep. I'm the calendar. Let's go.", "Two sponsor emails and a 7 AM lift. Your call, boss."], "ride": "Ollie booked a car twenty minutes ago. Of course he did." },
+    "tank":    { "name": "Tank", "role": "college roommate", "chaos": true, "look": { "skin": "#8a5534", "hair": "#140d09", "style": "headband" },
+      "lines": ["Bro. The night is YOUNG. It's only {time}.", "We're not leaving until they play our song. They don't know our song."], "oneMore": "Bro. ONE more spot. It's right around the corner. I swear on my mom." },
+    "skyler":  { "name": "Skyler Vance", "role": "club promoter", "chaos": true, "minTier": 1, "look": { "skin": "#f0c39b", "hair": "#e9c45a", "style": "short" },
+      "lines": ["Everyone's asking for you. EVERYONE.", "I can get you into anywhere. Literally anywhere. Let's go anywhere."], "oneMore": "My guy, the REAL party just started across the street. Five minutes. VIP. Trust me." }
+  },
+  "encounters": {
+    "fanCamera": { "name": "Excited fan", "look": { "skin": "#e0b08a", "hair": "#5a3214", "style": "cap", "hat": "#18181c" }, "text": "OMG it's Mendoza!! Can I get a pic?! My dad is going to lose it.",
+      "choices": [
+        { "text": "Take the picture.", "effects": { "pr": 2, "vibe": 2 }, "public": 0.6, "good": "MENDOZA STOPS FOR FAN PHOTO. CERTIFIED GOOD GUY." },
+        { "text": "Politely decline.", "effects": { "pr": -1 }, "public": 0.2, "bad": "MENDOZA WAVES OFF FAN AT CLUB" },
+        { "text": "Joke around: pose like a statue.", "effects": { "pr": 3, "vibe": 3 }, "public": 0.5, "good": "MENDOZA'S STATUE POSE IS THE INTERNET'S NEW FAVORITE MEME", "bad": "CLIP WITHOUT CONTEXT: IS MENDOZA OK?", "badChance": 0.3 } ] },
+    "influencer": { "name": "Gabi Glow", "role": "influencer · 2.1M followers", "contact": "influencer", "look": { "skin": "#c98d68", "hair": "#e9c45a", "style": "locs" }, "text": "Fernando! I DM'd you. Collab? My followers would LOSE it.",
+      "choices": [
+        { "text": "Swap info for a charity collab.", "effects": { "pr": 3, "vibe": 2 }, "meet": true },
+        { "text": "Film a quick video together.", "effects": { "pr": 4, "vibe": 4, "energy": -3 }, "public": 0.9, "good": "MENDOZA + GABI GLOW VIDEO HITS 3M VIEWS", "bad": "MENDOZA'S LATE-NIGHT VIDEO RAISES EYEBROWS BEFORE SUNDAY", "badChance": 0.35, "meet": true },
+        { "text": "\"Maybe after the season!\"", "effects": {} } ] },
+    "bottle": { "name": "VIP server", "where": "V", "look": { "skin": "#a86a43", "hair": "#1a1210", "style": "short" }, "text": "Your table's bill, sir. Someone ordered the 'Galaxy Sparkler Parade.' Twice.",
+      "choices": [
+        { "text": "Pay it. Good vibes for everyone.", "effects": { "chem": 4, "vibe": 4 }, "budget": -3, "result": "Your rookie budget weeps. The table cheers." },
+        { "text": "Split it with the group.", "effects": { "chem": -1, "vibe": -1 }, "budget": -1, "result": "Fair. Slightly awkward." },
+        { "text": "Question the charges.", "check": 0.55, "pass": { "effects": { "vibe": 2 }, "budget": 1, "result": "Turns out there's a $900 'celebration package' nobody ordered. Removed. Ollie would be proud." }, "fail": { "effects": { "vibe": -3, "chem": -2 }, "result": "Every charge was real. You ordered the second sparkler parade. You don't remember that." } } ] },
+    "casinoGuy": { "name": "Friendly stranger", "where": "G", "look": { "skin": "#e6be9c", "hair": "#56575e", "style": "short" }, "text": "Hey QB! Quick question. How's the injury report looking this week? Asking for… reasons. I'll make it worth your while.",
+      "choices": [
+        { "text": "Shut it down. Walk away and tell team security.", "effects": { "vibe": -1 }, "flag": "reportedIntegrity", "result": "You walk straight to team security. They thank you, and Coach Kubiak hears about it." },
+        { "text": "Laugh it off and change the subject.", "effects": {}, "result": "He keeps hovering. You get away, but you should've reported it." },
+        { "text": "\"What do you mean, 'worth my while'?\"", "result": "Your stomach drops. This is exactly what the rookie integrity seminar warned about: one conversation can end a career.",
+          "thread": [ { "text": "Walk away right now and report it.", "effects": { "pr": -1 }, "flag": "reportedIntegrity", "result": "Close call. Team security takes it from here." } ] } ] },
+    "blogger": { "name": "Gossip blogger", "look": { "skin": "#f0c39b", "hair": "#2a1a10", "style": "short" }, "text": "Fernando! Partying before {opponent}? What would your coach say?", "timer": 8,
+      "choices": [
+        { "text": "\"Just dinner with friends. Heading home soon.\"", "effects": { "pr": 2 }, "public": 0.4, "good": "MENDOZA KEEPS IT CLASSY ON NIGHT OUT" },
+        { "text": "\"Coach would say 'nice spiral.'\"", "effects": { "pr": 3, "vibe": 2 }, "public": 0.5, "good": "MENDOZA HAS JOKES ON THE STRIP", "bad": "MENDOZA JOKES ABOUT COACH WHILE PARTYING", "badChance": 0.3 },
+        { "text": "\"Get that phone out of my face.\"", "effects": { "pr": -6, "vibe": -2 }, "public": 1, "bad": "MENDOZA SNAPS AT REPORTER OUTSIDE CLUB" } ] },
+    "dj": { "name": "DJ Nova Pulse", "where": "K", "look": { "skin": "#5b3620", "hair": "#0f0a08", "style": "headband" }, "text": "*on the mic* VEGAS! The ROOKIE QB is in the BUILDING!",
+      "choices": [
+        { "text": "Wave to the crowd.", "effects": { "vibe": 5, "pr": 2 }, "public": 0.5, "good": "WHOLE CLUB CHANTS MENDOZA'S NAME" },
+        { "text": "Grab the mic: \"SEE YOU SUNDAY!\"", "effects": { "vibe": 8, "pr": 3 }, "public": 0.9, "good": "MENDOZA HYPES THE STRIP: \"SEE YOU SUNDAY!\"", "bad": "MENDOZA GRABS DJ MIC, ROOKIE ENERGY OR TOO MUCH?", "badChance": 0.35 },
+        { "text": "Hide behind a pillar.", "effects": { "vibe": -1 } } ] },
+    "chef": { "name": "Chef Ronnie Paz", "role": "late-night ramen legend", "contact": "chef", "look": { "skin": "#c98d68", "hair": "#1a1a1a", "style": "cap", "hat": "#f4f4f4" }, "text": "You look like you need real food. My ramen spot is open till 4. Athletes eat free.",
+      "choices": [ { "text": "Save his number. Ramen is recovery.", "effects": { "vibe": 2 }, "meet": true }, { "text": "Politely pass.", "effects": {} } ] },
+    "organizer": { "name": "Denise Brooks-Harlan", "role": "youth charity organizer", "contact": "organizer", "look": { "skin": "#7a4a2c", "hair": "#1a1210", "style": "locs" }, "text": "I run a youth football charity. Our kids would go nuts for a visit.",
+      "choices": [ { "text": "Count me in. Here's my number.", "effects": { "pr": 2, "vibe": 2 }, "meet": true }, { "text": "Have your people call my people.", "effects": { "pr": -1 } } ] },
+    "photog": { "name": "Lin Okoro", "role": "sports photographer", "contact": "photog", "look": { "skin": "#e0b08a", "hair": "#2a1a10", "style": "short" }, "text": "I shoot for a few magazines. Want a portrait that doesn't look like a mugshot?",
+      "choices": [ { "text": "Let's set something up.", "effects": { "pr": 2 }, "meet": true }, { "text": "I'm good, thanks.", "effects": {} } ] },
+    "danceoff": { "name": "Dance-off challenger", "where": "D", "look": { "skin": "#8a5534", "hair": "#140d09", "style": "short" }, "text": "QB! Dance-off! Right now! Loser buys tacos!",
+      "choices": [
+        { "text": "Accept. Unleash the moves.", "effects": { "vibe": 7, "energy": -6 }, "public": 0.7, "good": "MENDOZA WINS DANCE-OFF ON THE STRIP", "bad": "MENDOZA'S DANCE MOVES: A CRY FOR HELP?", "badChance": 0.45 },
+        { "text": "Concede gracefully. Buy the tacos.", "effects": { "vibe": 3 }, "budget": -1 } ] },
+    "lostTourist": { "name": "Lost tourist", "look": { "skin": "#f0c39b", "hair": "#a5582a", "style": "short" }, "text": "Excuse me, do you know the way to the buffet? …Wait, are you somebody?",
+      "choices": [ { "text": "\"Nobody important. Buffet's two blocks left.\"", "effects": { "vibe": 2 } }, { "text": "Walk them halfway there.", "effects": { "vibe": 3, "pr": 1 }, "public": 0.3, "good": "MENDOZA GIVES TOURIST DIRECTIONS, IS A GPS NOW" } ] }
+  },
+  "venueEncounters": {
+    "lounge": ["fanCamera", "chef", "organizer", "photog", "lostTourist", "blogger"],
+    "club": ["fanCamera", "influencer", "bottle", "blogger", "dj", "danceoff", "chef", "photog"],
+    "casino": ["casinoGuy", "fanCamera", "bottle", "blogger", "organizer", "lostTourist", "influencer"],
+    "rooftop": ["influencer", "dj", "danceoff", "fanCamera", "photog", "chef", "blogger"]
+  },
+  "connections": {
+    "chef":       { "text": "Chef Ronnie Paz sent over a week of meal prep. \"Recovery is a team sport.\"", "effects": { "energy": 12 } },
+    "organizer":  { "text": "Denise Brooks-Harlan's youth camp is Saturday. The kids made you a banner.", "effects": { "pr": 6, "energy": -4 }, "headline": "MENDOZA SURPRISES KIDS AT YOUTH CAMP" },
+    "photog":     { "text": "Lin Okoro's portrait of you runs in a magazine. You look like a movie poster.", "effects": { "pr": 5 } },
+    "influencer": { "text": "Gabi Glow's charity collab drops. It raises money for local schools.", "effects": { "pr": 4, "mom": 2 } }
+  },
+  "ride": { "colors": ["silver sedan", "black SUV", "white hatchback", "blue minivan"], "wrong": "That's not your car. The driver is very confused. So are you. (+15 min)" },
+  "morningAfter": {
+    "text": "You got home at {time}. Your alarm sounds like a fire drill.",
+    "choices": [
+      { "text": "Recover: sleep in (lose the morning slot).", "effects": { "energy": 15 }, "loseSlot": true },
+      { "text": "Push through: hit the film room.", "effects": { "study": 4, "energy": -10 } },
+      { "text": "Rush to the facility, late.", "effects": { "chem": -3, "energy": -4 }, "result": "You arrive 12 minutes late. Coach Kubiak looks at his watch. Then at you." }
+    ]
+  },
+  "sunday": {
+    "noFilm": "Missed read. The film room was empty on a night out this week.",
+    "scandal": "The headlines from this week followed him into the stadium.",
+    "morale": "The team looks loose and connected. Good week together.",
+    "integrity": "Mendoza did the right thing this week, and the locker room knows it."
+  }
+}
