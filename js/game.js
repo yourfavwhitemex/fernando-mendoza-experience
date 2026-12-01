@@ -397,7 +397,23 @@ document.addEventListener('keydown', e => {
 });
 
 // ---------------------------------------------------------------- title & main loop
+let pressedStart = false;
+function pressStart() {
+  if (pressedStart) return Promise.resolve();
+  const el = $('#press'); el.style.setProperty('--ps-art', `url("${D.scenes.title.img}")`); el.hidden = false; el.focus();
+  return new Promise(res => {
+    const go = e => {
+      if (e && e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta', 'Tab'].includes(e.key)) return;
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      el.removeEventListener('click', go); document.removeEventListener('keydown', go, true);
+      pressedStart = true; sfx('up'); if (typeof musicUpdate === 'function') musicUpdate();
+      el.classList.add('out'); setTimeout(() => { el.hidden = true; el.classList.remove('out'); res(); }, settings.reduced ? 0 : 450);
+    };
+    el.addEventListener('click', go); document.addEventListener('keydown', go, true);
+  });
+}
 async function title() {
+  await pressStart();
   S = null; scene('title');
   zone(SC.logo, 'title', `<h1>THE FERNANDO<br>MENDOZA<br>EXPERIENCE</h1><p>A QB LIFE SIM · LAS VEGAS</p>`);
   const saved = loadSave();
