@@ -4,6 +4,10 @@ A Sega-style pixel-art QB life sim set in Las Vegas. You're the rookie starting 
 
 > **Unofficial fan game.** Not affiliated with, sponsored by or endorsed by the NFL, the Las Vegas Raiders or Fernando Mendoza. All in-game dialogue, social posts and nightlife characters are fictional.
 
+## Press kit
+
+The media kit (trailer, screenshots, logo, key art, banner, app icon and ready-to-use copy) is at `/press/`, for example `https://mendozaexperience.victorianuestra.com/press/`.
+
 ## Play it
 
 - **Local:** serve the folder with any static web server, then open it in a browser:

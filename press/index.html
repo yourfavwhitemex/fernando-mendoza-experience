@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fernando Mendoza Experience Media Kit</title>
+<meta name="description" content="Press kit for The Fernando Mendoza Experience, a free pixel-art rookie QB life sim set in Las Vegas.">
+<meta property="og:title" content="The Fernando Mendoza Experience Media Kit">
+<meta property="og:description" content="Rookie year. Sin City. Everybody's watching. Trailer, screenshots, logo and ready-to-use copy.">
+<meta property="og:image" content="banner.jpg">
+<link rel="icon" type="image/png" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Same press-sheet layout as FLOODED LA, in the game's own colours:
+   deep navy ground, gold, lavender and hot pink; Silkscreen pixel heads, Work Sans body */
+:root{color-scheme:dark;--bg:#0a0d2a;--bg2:#121848;--ink:#f6f4ff;--mute:#aeaad8;--y:#ffc62b;--p:#9b97e6;--pk:#ff4fa8;--line:#262d6a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'Work Sans',system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+.px-art{image-rendering:pixelated}
+a{color:var(--y)}
+h1,h2,h3,.px{font-family:'Silkscreen',monospace;font-weight:700;letter-spacing:.02em;line-height:1.1}
+h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px;color:var(--y);text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px;color:var(--ink)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:linear-gradient(180deg,#070920 0,#161d58 100%);border-bottom:4px solid var(--pk)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.logo{width:min(100%,460px);margin:0 0 10px}
+.tag{font-family:'Silkscreen',monospace;color:#ffe08a;font-size:clamp(17px,2vw,22px);margin:0 0 22px}
+.tv{border:6px solid var(--y);box-shadow:0 0 0 6px var(--p),12px 14px 0 6px #03040f;background:#000}
+.tv video{width:100%;aspect-ratio:16/9}
+.cap{color:var(--mute);font-size:14px;margin-top:22px}
+.play{display:inline-flex;align-items:center;gap:10px;margin-top:4px;font:700 18px 'Silkscreen',monospace;background:var(--y);color:#121848;text-decoration:none;min-height:48px;padding:0 22px;box-shadow:inset -4px -4px 0 #c98f00,inset 4px 4px 0 #fff1b0}
+.play:focus-visible{outline:3px solid var(--pk);outline-offset:3px}
+.facts{background:#070920;border:3px solid var(--line);padding:18px 20px}
+.facts dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px 16px}
+.facts dt{font-family:'Silkscreen',monospace;color:var(--p);font-size:14px;padding-top:2px;white-space:nowrap}
+.facts dd{margin:0}
+.pitch{margin:18px 0 0;padding:16px 18px;background:var(--y);color:#121848;font-weight:600;font-size:18px;line-height:1.45}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px}
+.copy{background:var(--bg2);border:3px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
+.copy p{margin:0;max-width:70ch}
+.copy .meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.copy .meta span{color:var(--mute);font-size:14px}
+button{font:700 14px 'Silkscreen',monospace;background:var(--pk);color:#fff;border:0;min-height:44px;padding:0 16px;cursor:pointer;box-shadow:inset -3px -3px 0 #b02c74,inset 3px 3px 0 #ff9fd0}
+button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;list-style:none;padding:0;margin:0}
+.feat li{border-top:4px solid var(--y);padding-top:12px}
+.feat p{margin:0;color:var(--mute)}
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.sign{display:inline-block;background:#121848;color:var(--y);font-family:'Silkscreen',monospace;font-weight:700;font-size:18px;padding:6px 12px;border:3px solid var(--p);outline:3px solid #121848;margin:3px 3px 12px}
+.week p{margin:0;color:var(--mute)}
+.shots{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+.shots figure{flex:0 0 min(84vw,460px);margin:0;scroll-snap-align:start}
+.shots img{width:100%;border:4px solid #000;outline:3px solid var(--line)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.nav{display:flex;gap:8px;margin-bottom:14px}
+.art{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;align-items:start}
+.art figure{margin:0;background:#070920;border:3px solid var(--line);padding:14px}
+.chk{background:repeating-conic-gradient(#1a2058 0 25%,#11163f 0 50%) 0 0/16px 16px;padding:12px}
+.dl{display:inline-block;margin-top:8px;font-size:14px}
+.note{color:var(--mute);font-size:14px;margin:14px 0 0}
+footer{border-top:4px solid var(--pk);color:var(--mute);font-size:14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <img class="logo px-art" src="logo.png" width="1494" height="828" alt="The Fernando Mendoza Experience logo: gold pixel letters with a pink and navy drop shadow">
+      <p class="tag">Rookie year. Sin City. Everybody's watching.</p>
+      <div class="tv"><video controls playsinline preload="metadata" poster="poster.jpg" src="trailer.mp4" aria-label="The Fernando Mendoza Experience trailer"></video></div>
+      <p class="cap">Trailer, 25 seconds, 1920×1080, quick cuts of real gameplay with the in-game theme. <a href="trailer.mp4" download>Download MP4</a></p>
+      <a class="play" href="../">▶ Play free</a>
+    </div>
+    <aside class="facts" aria-label="Fact sheet">
+      <h2 style="font-size:24px">Fact sheet</h2>
+      <dl>
+        <dt>Title</dt><dd>The Fernando Mendoza Experience</dd>
+        <dt>Genre</dt><dd>Life sim, choices and quick mini-games</dd>
+        <dt>Platform</dt><dd>Web browser, desktop and phone. Add it to your iPhone home screen and it opens like an app.</dd>
+        <dt>Controls</dt><dd>Tap or click. Keys 1–3 pick answers on a keyboard.</dd>
+        <dt>Season</dt><dd>17 weeks, following the real 2026 Las Vegas schedule</dd>
+        <dt>Players</dt><dd>1</dd>
+        <dt>Price</dt><dd>Free, no account</dd>
+        <dt>Saves</dt><dd>Automatic, kept in the browser</dd>
+        <dt>Style</dt><dd>16-bit console pixel art with a typewriter text box and an original theme</dd>
+      </dl>
+      <p class="pitch">You're the rookie QB in Las Vegas. Win on Sunday, handle the cameras, call your mom back, and keep your head on straight in the brightest city in America.</p>
+    </aside>
+  </div>
+</header>
+
+<section class="band"><div class="wrap">
+  <h2>Ready-to-use copy</h2>
+  <div class="cols" id="copy"></div>
+</div></section>
+
+<section class="band" style="background:var(--bg2)"><div class="wrap">
+  <h2>What makes it play</h2>
+  <ul class="feat">
+    <li><h3>Handle the media</h3><p>Timed press questions with a clock on screen. Your answers shape the headlines, and the reporters remember.</p></li>
+    <li><h3>Call Mom back</h3><p>Missed calls stack up. A heart meter tracks how she's feeling, and she always knows when you've been busy.</p></li>
+    <li><h3>Study the playbook</h3><p>Flash-card route recall in the film room. Better study means sharper reads on Sunday.</p></li>
+    <li><h3>Survive the feed</h3><p>Scroll a phone full of fans, critics and teammates. Like, reply or put the phone down.</p></li>
+    <li><h3>Navigate Vegas nights</h3><p>Clubs, VIP tables and fans who want a picture. Set a leave time and decide who's really in your circle.</p></li>
+    <li><h3>Win on Sunday</h3><p>Your week turns into a play-by-play game sim with live commentary. Watch it, speed it up or skip to the score.</p></li>
+    <li><h3>Faith and reflection</h3><p>Church, a prayer corner and a journal give the week a quiet center, with its own meter.</p></li>
+    <li><h3>A different season every time</h3><p>Events, contacts and storylines are shuffled each run, so no two rookie years play the same.</p></li>
+  </ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>A week in Vegas</h2>
+  <div class="week">
+    <div><span class="sign">MONDAY</span><p>Film room and the podium. Study the routes, then face the reporters with the clock ticking.</p></div>
+    <div><span class="sign">MIDWEEK</span><p>Practice, teammates, the phone feed and a call home. Every hour costs energy, so choose what matters.</p></div>
+    <div><span class="sign">THURSDAY NIGHT</span><p>The Strip lights up. Go out, stay in, or find a quieter crowd. The city has opinions about all three.</p></div>
+    <div><span class="sign">SUNDAY</span><p>Game day. Everything you did this week shows up in the reads, the timing and the final score.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--bg2)"><div class="wrap">
+  <h2>Screenshots</h2>
+  <div class="nav"><button id="prev" aria-label="Previous screenshot">Prev</button><button id="next" aria-label="Next screenshot">Next</button></div>
+  <div class="shots" id="shots" tabindex="0" aria-label="Screenshots"></div>
+  <p class="note">1400 pixels wide, JPG. Right-click or long-press any image to save it.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Logo and art</h2>
+  <div class="art">
+    <figure><div class="chk"><img class="px-art" src="logo.png" alt="The Fernando Mendoza Experience logo on a transparent background"></div><figcaption>Logo, transparent PNG, 1494×828</figcaption><a class="dl" href="logo.png" download>Download</a></figure>
+    <figure><img src="keyart.jpg" alt="Key art: the rookie in a black #15 jersey holding a phone and a football, with the Las Vegas skyline and stadium lights behind him"><figcaption>Key art (title screen), 1448×1086</figcaption><a class="dl" href="keyart.jpg" download>Download</a></figure>
+    <figure><img src="banner.jpg" alt="Banner: the logo and the line Rookie year. Sin City. Everybody's watching. beside the key art"><figcaption>Banner, 1920×1080</figcaption><a class="dl" href="banner.jpg" download>Download</a></figure>
+    <figure><img src="app-icon.png" alt="App icon: the rookie in the #15 jersey, smiling, under stadium lights" style="max-width:220px;border-radius:22%"><figcaption>App icon, 512×512 PNG</figcaption><a class="dl" href="app-icon.png" download>Download</a></figure>
+  </div>
+  <p class="note">Please keep the pixel art crisp: scale by whole numbers with nearest-neighbor, never smooth.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">The Fernando Mendoza Experience is an unofficial fan game. It is not affiliated with or endorsed by the NFL, the Las Vegas Raiders or Fernando Mendoza. Team and player names are used for the setting only. <a href="../">Play the game</a>.</div></footer>
+
+<script>
+{
+const COPY=[
+ ['One line','The Fernando Mendoza Experience is a free pixel-art life sim: you are the rookie QB in Las Vegas, and every choice shows up on Sunday.'],
+ ['About 50 words','Rookie year. Sin City. Everybody\'s watching. The Fernando Mendoza Experience is a 16-bit style life sim where you handle timed press conferences, study the playbook, call your mom back, scroll the feed and navigate Vegas nights. Then your whole week turns into a play-by-play Sunday game. Free in any browser.'],
+ ['About 100 words','The Fernando Mendoza Experience puts you in the cleats of a rookie quarterback in Las Vegas. Across a 17-week season that follows the real schedule, you split your time between the film room, the podium, your teammates, your phone and the Strip. Timed media questions shape the headlines. Missed calls from Mom stack up. Nights out bring VIP tables, fans who want a picture and people who may not have your back. Church and a quiet prayer corner keep you grounded. On Sunday, everything you did becomes a play-by-play game sim. It\'s free, plays in any browser and is different every run.']
+];
+const host=document.getElementById('copy');
+host.innerHTML=COPY.map((c,i)=>`<div class="copy"><div class="meta"><h3>${c[0]}</h3><button data-i="${i}">Copy</button></div><p>${c[1]}</p><span class="meta"><span>${c[1].split(/\s+/).length} words</span></span></div>`).join('');
+host.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(COPY[b.dataset.i][1]);b.textContent='Copied'}catch(_){b.textContent='Select text'}setTimeout(()=>b.textContent='Copy',1600)});
+const SH=[['screenshot_1.jpg','The podium: timed questions from the press',1215],['screenshot_2.jpg','Mom calls back, and the heart meter moves',1289],['screenshot_3.jpg','Film room: playbook recall',1018],['screenshot_4.jpg','The feed: fans, critics and teammates',1045],['screenshot_5.jpg','Vegas nights: the club floor at 10:30 PM',1018],['screenshot_6.jpg','Sunday: the play-by-play game sim',1064],['screenshot_7.jpg','Wednesday night service',1018]];
+const sh=document.getElementById('shots');
+sh.innerHTML=SH.map(s=>`<figure><img src="${s[0]}" width="1400" height="${s[2]}" alt="${s[1]}"><figcaption>${s[1]}</figcaption></figure>`).join('');
+const go=d=>{const f=sh.querySelector('figure');const w=f?f.getBoundingClientRect().width+16:300;sh.scrollBy({left:d*w,behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>go(-1));document.getElementById('next').addEventListener('click',()=>go(1));
+sh.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(1);e.preventDefault()}if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}});
+}
+</script>
+</body>
+</html>
