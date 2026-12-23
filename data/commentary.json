@@ -59,5 +59,7 @@
   "Sacked!"
  ],
  "halftime": "Halftime.",
- "final": "FINAL."
+ "final": "FINAL.",
+  "callGood": ["Great call by the rookie.", "Mendoza read that perfectly.", "That was his call. Right call."],
+  "callBad": ["The defense was ready for that one.", "Mendoza wants that call back.", "Good idea. Wrong defense."]
 }

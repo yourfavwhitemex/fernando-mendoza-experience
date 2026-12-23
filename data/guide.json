@@ -97,8 +97,10 @@
     { "id": "sunday", "icon": "🏟️", "title": "Sunday", "intro": "Your week turns into a game. Preparation improves your odds but never guarantees a win.",
       "items": [
         ["Scouting report", "READS (study), TIMING (chemistry), COMPOSURE (PR, Mom, faith, headlines), STAMINA (sleep)."],
-        ["The game", "Plays itself on the field with commentary that calls back your week: \"Film study pays off\", \"Short nights all week.\""],
-        ["Controls", "Watch, 2× speed, or Skip to Result. Skipping gives the exact same result."],
+        ["The game", "Plays out on the field with commentary that calls back your week: \"Film study pays off\", \"Short nights all week.\""],
+        ["Your calls", "The game plays on its own until a big down, then it stops and you pick the play: quick pass, go deep, hand it off, or kick. You get 15 seconds, or Coach calls it."],
+        ["Reading the defense", "Quick passes beat a blitz. Deep shots beat a stacked box. Runs beat a soft zone. The more film you studied, the more often you see what is coming."],
+        ["Controls", "Watch, 2× speed, or Skip. If you skip, Coach calls the rest of the big plays."],
         ["Opponents", "The Raiders' real 2026 schedule. Some teams are much tougher than others."],
         ["Weather", "Road games at outdoor stadiums can bring wind, rain, cold or snow. Allegiant is indoors."],
         ["After the game", "Stats, a postgame interview, Mom's call (keep your promise!), and a quiet minute of reflection."],

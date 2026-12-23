@@ -107,11 +107,11 @@ function mountFeed(posts, title = 'FEED') {
     const card = b.closest('.post'); const post = card ? posts.find(p => p.id === card.dataset.id) : null;
     sfx('select'); if (feedResolve) { const r = feedResolve; feedResolve = null; r({ act: b.dataset.act, post, i: +b.dataset.i }); }
   });
-  const wide = $('#stage').clientWidth >= 640;
+  const wide = $('#stage').clientWidth >= 1700;
   $('#feedSlot').innerHTML = '';
   if (wide) zone(SC.screen, 'feedZone').appendChild(host);
   else {
-    zone(SC.screen, 'feedZone mini', `<div class="mini"><img src="${ICON('bell')}" alt=""><b>${unread || ''}</b><span>SCROLL BELOW ▼</span></div>`);
+    zone(SC.screen, 'feedZone mini', `<div class="mini"><img src="${ICON('bell')}" alt=""><b>${unread || ''}</b><span>NEW POSTS</span></div>`);
     $('#feedSlot').appendChild(host);
   }
   return host;
@@ -168,7 +168,7 @@ async function runFeed(posts, opts = {}) {
   for (;;) {
     const action = await new Promise(res => {
       feedResolve = res;
-      say({ text: opts.intro || 'Scroll the feed. Tap ♥ to like, 💬 to reply, ⇄ to repost — or just keep scrolling.', choices: [{ text: '📵 PUT THE PHONE DOWN', v: 'close' }] })
+      say({ text: opts.intro || 'Tap ♥ to like, 💬 to reply, ⇄ to repost. Or just scroll.', choices: [{ text: '📵 PUT THE PHONE DOWN', v: 'close' }] })
         .then(c => { if (c && c.v === 'close' && feedResolve === res) { feedResolve = null; res({ act: 'close' }); } });
     });
     const { act, post, i } = action;

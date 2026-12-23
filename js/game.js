@@ -118,11 +118,13 @@ const SFX = {
   ring: [[740, 988, 740, 988, 740, 988], .6, 'triangle', .06], whistle: [[1900, 2300, 1900], .35, 'sine', .04],
   td: [[523, 659, 784, 1047], .55, 'square', .05], hang: [[440, 330], .18, 'square', .035], cheer: [[300, 380, 300, 420], .5, 'sawtooth', .02]
 };
+let blipHz = 880;
+const voice = who => /MOM/.test(who) ? 1175 : /COACH|KUBIAK/.test(who) ? 440 : /REPORTER|TV/.test(who) ? 740 : /YOU/.test(who) ? 660 : who ? 587 + (who.charCodeAt(0) % 7) * 60 : 880;
 function sfx(n) {
   if (settings.muted) return;
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
-    const [fr, dur, type, vol] = SFX[n]; const o = ac.createOscillator(), g = ac.createGain(); o.type = type; const t0 = ac.currentTime;
+    let [fr, dur, type, vol] = SFX[n]; if (n === 'blip') fr = [blipHz]; const o = ac.createOscillator(), g = ac.createGain(); o.type = type; const t0 = ac.currentTime;
     fr.forEach((f, i) => o.frequency.setValueAtTime(f, t0 + i * dur / fr.length));
     g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
     o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + dur + .02);
@@ -181,6 +183,7 @@ function fill(str, v = {}) {
 // ---------------------------------------------------------------- HUD, scenes, overlays, popups
 const LBL = { pr: 'PR', mom: 'MOM', study: 'STUDY', chem: 'CHEMISTRY', energy: 'ENERGY' };
 const SHORT = { pr: 'PR', mom: 'MOM', study: 'STUDY', chem: 'CHEM', energy: 'NRG' };
+let HUDLAST = {};
 const seg = (v, n = 5) => { const k = Math.round(v / 100 * n); let s = ''; for (let i = 0; i < n; i++) s += `<i class="${i < k ? 'on' : ''}"></i>`; return `<span class="seg ${v < 25 ? 'low' : ''}">${s}</span>`; };
 function hud() {
   const h = $('#hud');
@@ -188,9 +191,10 @@ function hud() {
   if (!S) { h.innerHTML = `<span class="when">LAS VEGAS</span>${tools}`; }
   else {
     const wk = String(opp().week || S.week + 1).padStart(2, '0');
-    const when = S.phase === 'sunday' ? `<b>SUNDAY</b><span class="sep"></span><b>GAME DAY</b>` : `${D.config.days[S.day]}<span class="sep"></span><b>${D.config.slots[Math.min(S.slot, 2)]}</b>`;
-    const m = ['pr', 'mom', 'study', 'chem', 'energy'].map(k => `<span class="meter"><span class="full">${LBL[k]}</span><span class="short">${SHORT[k]}</span> ${seg(S.stats[k])}</span>`).join('');
+    const when = S.phase === 'sunday' ? `<b>SUNDAY</b><span class="sep"></span><b>GAME DAY</b>` : `<span class="dl">${D.config.days[S.day]}</span><span class="ds">${(D.config.days[S.day] || '').slice(0, 3)}</span><span class="sep"></span><b>${D.config.slots[Math.min(S.slot, 2)]}</b>`;
+    const m = ['pr', 'mom', 'study', 'chem', 'energy'].map(k => `<span class="meter${k in HUDLAST && HUDLAST[k] !== S.stats[k] ? (S.stats[k] > HUDLAST[k] ? ' bump up' : ' bump dn') : ''}"><span class="full">${LBL[k]}</span><span class="short">${SHORT[k]}</span> ${seg(S.stats[k])}</span>`).join('');
     h.innerHTML = `<span class="when">WEEK ${wk}<span class="sep"></span>${when}</span><span class="meters">${m}</span>${tools}`;
+    HUDLAST = { ...S.stats };
   }
   $('#bSnd').onclick = e => { e.stopPropagation(); settings.muted = !settings.muted; saveSettings(); hud(); sfx('select'); };
   $('#bSet').onclick = e => { e.stopPropagation(); openSettings(); };
@@ -204,19 +208,19 @@ function sceneImg(key, variant) {
   if (key === 'call' && sc.moods && S) return sc.moods[moodLabel()] || sc.img;
   return sc.img;
 }
-function setBg(src) { const bg = $('#bg'); if (!bg.src.endsWith(src)) bg.src = src; }
+function setBg(src) { const bg = $('#bg'); if (bg.getAttribute('src') !== src) { bg.src = src; if (SC) { FX.scan(); FX.amb(); } } }
 function scene(key, variant) {
   SCKEY = key; SC = D.scenes[key];
   setBg(sceneImg(key, variant));
   $('#stage').style.setProperty('--ar', `${SC.w}/${SC.h}`); $('#stage').style.setProperty('--arn', SC.w / SC.h);
-  $('#ov').innerHTML = ''; $('#pops').innerHTML = '';
+  $('#ov').innerHTML = ''; $('#pops').innerHTML = ''; $('#feedSlot').innerHTML = '';
   const cv = $('#cv'); cv.hidden = true; stopAnim();
   applyZoom();
-  hud();
+  hud(); FX.scene(key);
 }
 function applyZoom() {
-  const w = $('#world'), st = $('#stage'); w.style.transform = ''; st.classList.remove('zoomed');
-  if (!SC || !SC.zoom || st.clientWidth >= 640) return;
+  const w = $('#world'), st = $('#stage'); w.style.transform = ''; w.classList.remove('glide'); st.classList.remove('zoomed');
+  if (!SC || !SC.zoom || (st.clientWidth >= 640 && !SC.zoomAlways)) return;
   const [x0, y0, x1, y1] = SC.zoom; const s = SC.w / (x1 - x0); const cy = (y0 + y1) / 2;
   let ty = SC.h / 2 - cy * s; ty = Math.min(0, Math.max(SC.h - SC.h * s, ty));
   w.style.transform = `translate(${-x0 * s / SC.w * 100}%, ${ty / SC.h * 100}%) scale(${s})`; st.classList.add('zoomed');
@@ -273,7 +277,8 @@ function startTimer(secs, onEnd) {
 function say(o) {
   return new Promise(resolve => {
     const tok = ++sayToken; clearInterval(typeIv); clearTimer();
-    $('#nm').textContent = o.speaker ? o.speaker + ':' : '';
+    $('#nm').textContent = o.speaker ? o.speaker + ':' : ''; blipHz = voice((o.speaker || '').toUpperCase());
+    $('#dlg').scrollTop = 0;
     const pt = $('#pt'); if (o.portrait) { pt.src = o.portrait; pt.hidden = false; } else pt.hidden = true;
     const ch = $('#ch'); ch.innerHTML = ''; ch.className = o.grid ? 'grid' : o.wrap ? 'wrap' : '';
     const more = $('#more'); more.hidden = true;
@@ -354,6 +359,7 @@ function openGuide(tab) {
   $('#gBody').innerHTML = `${s.intro ? `<p class="gi">${esc(s.intro)}</p>` : ''}<dl>${s.items.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl>`;
   $('#gBody').scrollTop = 0;
   $('#guide').hidden = false;
+  const on = $('#gTabs .on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
 }
 $('#gTabs').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (b) { guideTab = b.dataset.t; openGuide(); b.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } });
 $('#gClose').onclick = () => { $('#guide').hidden = true; };
@@ -415,7 +421,7 @@ function pressStart() {
 async function title() {
   await pressStart();
   S = null; scene('title');
-  zone(SC.logo, 'title', `<h1>THE FERNANDO<br>MENDOZA<br>EXPERIENCE</h1><p>A QB LIFE SIM · LAS VEGAS</p>`);
+  zone(SC.logo, 'title', `<h1 style="white-space:nowrap">THE FERNANDO<br>MENDOZA<br>EXPERIENCE</h1><p>A QB LIFE SIM · LAS VEGAS</p>`);
   const saved = loadSave();
   const ch = [];
   if (saved) ch.push({ text: `CONTINUE · WEEK ${String((D.config.season[saved.week] || {}).week || saved.week + 1).padStart(2, '0')} · ${saved.phase === 'sunday' ? 'SUNDAY' : D.config.days[saved.day] || ''}`, v: 'cont' });
@@ -863,7 +869,7 @@ async function situation(mode) {
     const tv = zone(SC.tv, ''); const cv = document.createElement('canvas'); cv.width = 240; cv.height = 166; cv.style.cssText = 'width:100%;height:100%;image-rendering:pixelated;display:block'; tv.appendChild(cv); drawTv(cv, sc);
     zone(SC.board, 'board', `<div>${esc(sc.quarter)}<b>${esc(sc.clock)}</b></div><div><b>${esc(sc.score)}</b></div><div class="dd"><b>${esc(sc.down)}</b></div><div>${esc(sc.ballText)}</div><div>${esc(sc.timeouts)}</div>`);
     const best = Math.max(...sc.choices.map(x => x.score)); max += 1;
-    const c = await say({ speaker: 'YOU', portrait: PT.player, text: sc.prompt, keys: true, timer: mode.multitask ? 7 : 12, choices: sc.choices.map(x => ({ text: x.text, x })) });
+    const c = await say({ speaker: 'YOU', portrait: PT.player, text: sc.prompt, note: [sc.quarter, sc.clock, sc.score, sc.down, sc.ballText, sc.timeouts].join(' · '), keys: true, timer: mode.multitask ? 7 : 12, choices: sc.choices.map(x => ({ text: x.text, x })) });
     const btns = [...$('#ch').children];
     sc.choices.forEach((x, i) => { if (x.score === best) btns[i].classList.add('right'); });
     let why;
@@ -939,16 +945,15 @@ async function sunday() {
     }
     save();
   }
-  const G = simulate(S.gameSeed, r, o);
-  await playGame(G, setSB, o);
+  const G = await playGame(S.gameSeed, r, o, setSB);
   const win = G.lv > G.op;
   S.results.push({ week: S.week, opp: o.short, us: G.lv, them: G.op, win, st: G.st });
   S.flags.mentionedMom = false; save();
   // stats screen
   const st = G.st; const pct = st.att ? Math.round(st.cmp / st.att * 100) : 0;
   const titles = weekTitles(st, win);
-  zone([SC.w * .1, 230, SC.w * .9, 870], 'stats', `<div class="h">${win ? 'VICTORY' : 'DEFEAT'}</div><span>FINAL SCORE</span><b>LV ${G.lv} – ${esc(o.short)} ${G.op}</b><span>PASSING YARDS</span><b>${st.yds}</b><span>TOUCHDOWNS</span><b>${st.td}</b><span>INTERCEPTIONS</span><b>${st.int}</b><span>COMPLETION %</span><b>${pct}% (${st.cmp}/${st.att})</b><span>SEASON RECORD</span><b>${record()}</b><div class="titles">${titles.map(t => `<span>${esc(t)}</span>`).join('')}</div>`);
-  sfx(win ? 'td' : 'down');
+  zone([SC.w * .1, 230, SC.w * .9, 870], 'stats', `<div class="h">${win ? 'VICTORY' : 'DEFEAT'}</div><span>FINAL SCORE</span><b>LV ${G.lv} – ${esc(o.short)} ${G.op}</b><span>PASSING YARDS</span><b>${st.yds}</b><span>TOUCHDOWNS</span><b>${st.td}</b><span>INTERCEPTIONS</span><b>${st.int}</b><span>COMPLETION %</span><b>${pct}% (${st.cmp}/${st.att})</b>${st.calls ? `<span>YOUR BIG CALLS</span><b>${st.good}/${st.calls}</b>` : ''}<span>SEASON RECORD</span><b>${record()}</b><div class="titles">${titles.map(t => `<span>${esc(t)}</span>`).join('')}</div>`);
+  sfx(win ? 'td' : 'down'); if (win) { FX.confetti(200); crowd(.09, 2.6); }
   await say({ text: win ? `Final: Las Vegas ${G.lv}, ${o.opponent} ${G.op}. The locker room is LOUD.` : `Final: ${o.opponent} ${G.op}, Las Vegas ${G.lv}. Quiet bus ride.`, choices: [{ text: '▶ POSTGAME INTERVIEW' }] });
   await media({ postgame: win ? D.media.postgame.win : D.media.postgame.loss });
   // mom postgame
@@ -966,7 +971,7 @@ async function sunday() {
   if (typeof faithPostgame === 'function') await faithPostgame(win);
   S.seasonTitles.push(...titles);
   // advance week
-  S.week++; S.day = 0; S.slot = 0; S.phase = 'week'; S.introDone = false; S.morningDone = false; S.promise = false; S.gameSeed = null; S.composure = 0;
+  S.week++; S.day = 0; S.slot = 0; S.phase = 'week'; S.introDone = false; S.morningDone = false; S.promise = false; S.gameSeed = null; S.gameCalls = null; S.composure = 0;
   S.nightMorale = 0; ['nightNoFilm', 'nightScandal', 'reportedIntegrity', 'integrityThanked', 'pep', 'tense', 'blitz', 'preDone', 'routesSharp', 'sitScore', 'lateNights', 'quizToday'].forEach(k => delete S.flags[k]);
   S.stats.study = Math.round(S.stats.study * (D.config.weeklyCarry?.study ?? .65)); S.stats.chem = Math.round(S.stats.chem * (D.config.weeklyCarry?.chem ?? .85)); S.stats.energy = Math.max(S.stats.energy, D.config.startStats.energy); S.energyLog = [S.stats.energy]; S.contactToday = false; S.textedToday = false;
   S.weekEvents = freshPick(D.events.events.map(e => e.id), 6, 'ev'); S.twist = null; S.mateAsked = []; S.usedQ = S.usedQ.slice(-4);
@@ -988,7 +993,7 @@ function weekTitles(st, win) {
   if (s.study >= 75) t.push('PLAYBOOK GENIUS');
   if (s.mom >= 80) t.push("MOM'S FAVORITE SON… FOR NOW"); if (s.mom < 35) t.push('OWES MOM A CALL');
   if (avg(S.energyLog) < 50) t.push('RUNNING ON FUMES');
-  if (st.td >= 3) t.push('TD MACHINE'); if (st.int >= 3) t.push('PICKMAGNET');
+  if (st.calls >= 3 && st.good / st.calls >= .75) t.push('ICE IN HIS VEINS'); if (st.td >= 3) t.push('TD MACHINE'); if (st.int >= 3) t.push('PICKMAGNET');
   if (!t.length) t.push(win ? 'GETTING IT DONE' : 'ROOKIE IN PROGRESS');
   return t.slice(0, 4);
 }
@@ -1003,209 +1008,13 @@ async function seasonEnd() {
   S = newState(); await seasonSetup(); save(); await play();
 }
 
-// ---------------------------------------------------------------- game simulation (seeded, so skipping resolves the same game)
-function simulate(seed, Rt, o) {
-  const rnd = mulberry32(seed); const C = D.commentary; const used = {};
-  const line = (k, v = {}) => { const a = C[k]; if (!a) return null; used[k] = (used[k] || 0) + 1; return fill(Array.isArray(a) ? a[Math.floor(rnd() * a.length)] : a, v); };
-  const limited = (k, max, v) => (used[k] || 0) < max ? line(k, v) : null;
-  const recv = D.roster.filter(m => /WR|TE/.test(m.position) && m.starter !== false); const rb = D.roster.find(m => m.position === 'RB');
-  const pickTarget = () => { const w = recv.map(m => Math.max(10, S.trust[m.id] || 40) + (S.extra[m.id] || 0) * 15); let x = rnd() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < recv.length; i++) { x -= w[i]; if (x <= 0) return recv[i]; } return recv[0]; };
-  const ev = []; const st = { att: 0, cmp: 0, yds: 0, td: 0, int: 0 };
-  let lv = 0, op = 0, t = 0, poss = rnd() < .5 ? 'lv' : 'op'; const first = poss; let ball = 25, down = 1, togo = 10, rattled = 0, afterInt = false, half2 = false;
-  const abs = b => poss === 'lv' ? b : 100 - b;
-  const push = (o2) => ev.push({ t: Math.min(t, 3600), lv, op, poss, down, togo, ...o2 });
-  const turnover = (spot) => { poss = poss === 'lv' ? 'op' : 'lv'; ball = clamp(100 - spot, 5, 95); down = 1; togo = 10; };
-  const kick = () => { poss = poss === 'lv' ? 'op' : 'lv'; ball = 25; down = 1; togo = 10; };
-  push({ kind: 'note', text: line('kickoff', { opponent: o.opponent }), from: 25, to: 25 });
-  if (S.flags.pep === 2) push({ kind: 'note', comment: line('momPep'), from: 25, to: 25 });
-  if (S.flags.tense) push({ kind: 'note', comment: line('momTense'), from: 25, to: 25 });
-  if (S.tags.includes('guarantee')) push({ kind: 'note', comment: line('guarantee'), from: 25, to: 25 });
-  const edge = (o.strength - D.config.team.defense) / 100;
-  const WX = S.gameWeather || {};
-  if (typeof nightSundayNotes === 'function') nightSundayNotes().forEach(c => push({ kind: 'note', comment: c, from: 25, to: 25 }));
-  if (WX.text) push({ kind: 'note', comment: WX.text, from: 25, to: 25 });
-  let safety = 0;
-  while (t < 3600 && safety++ < 400) {
-    if (!half2 && t >= 1800) { half2 = true; poss = first === 'lv' ? 'op' : 'lv'; ball = 25; down = 1; togo = 10; push({ kind: 'note', text: C.halftime, from: abs(ball), to: abs(ball) }); }
-    const margin = poss === 'lv' ? lv - op : op - lv; const late = t > 3240;
-    const from = abs(ball);
-    if (down === 4) {
-      const dist = 100 - ball + 17;
-      const mustGo = late && margin < -3;
-      if (!mustGo && dist <= 52) {
-        const p = (dist <= 35 ? .93 : dist <= 45 ? .82 : .6) - (WX.kick || 0); const good = rnd() < p; t += 5;
-        if (good) { if (poss === 'lv') lv += 3; else op += 3; }
-        push({ kind: 'fg', from, to: poss === 'lv' ? 100 : 0, good, text: line(good ? 'fgGood' : 'fgMiss', { yards: dist }), score: good });
-        if (good) kick(); else turnover(ball); continue;
-      }
-      if (!mustGo && !(togo <= 2 && ball > 45 && rnd() < .45)) {
-        const net = R2(rnd, 34, 48); const spot = ball + net; t += 8;
-        push({ kind: 'punt', from, to: abs(Math.min(spot, 80)), text: line('punt') });
-        turnover(spot >= 100 ? 80 : spot); continue;
-      }
-    }
-    let yards = 0, kind, text = '', comment = null, target = null, td = false;
-    if (poss === 'lv') {
-      if (rattled > 0) rattled--;
-      const passP = (togo > 7 ? .72 : togo <= 2 ? .38 : .58) - (WX.run || 0) + (late && margin < 0 ? .25 : 0);
-      if (rnd() < passP) {
-        const blitz = rnd() < .18; let pc = .47 - (WX.pass || 0) + Rt.read * .0012 + Rt.chem * .0016 + (Rt.comp - 50) * .001 + (t > 2700 ? (Rt.stam - 60) * .002 : (Rt.stam - 60) * .0006) - (rattled ? .08 : 0);
-        const pint = Math.max(.008, .028 + (60 - Rt.read) * .0004 + (t > 2700 && Rt.stam < 50 ? .015 : 0) + (rattled ? .015 : 0));
-        if (blitz) {
-          if (rnd() < .15 + Rt.read * .0085) { pc += .14; comment = limited('blitzRead', 2); }
-          else if (rnd() < .55) { yards = -R2(rnd, 3, 8); kind = 'sack'; text = `${line('sack')} Loss of ${-yards}.`; comment = limited('blitzMiss', 1); }
-        }
-        if (!kind) {
-          target = pickTarget(); st.att++; kind = 'pass';
-          if (S.extra[target.id]) pc += .05;
-          const wrong = S.wrongNames.find(w => w.id === target.id); if (wrong) pc -= .05;
-          if (rnd() < pint) {
-            kind = 'int'; st.int++; text = `${line('int')} Intended for ${target.name}.`;
-            if (t > 2700 && Rt.stam < 50) comment = limited('tired', 1); else if (wrong) comment = limited('nameMix', 1, { receiver: target.name });
-            rattled = Rt.comp < 55 ? 3 : 0; afterInt = true;
-          } else if (rnd() < pc) {
-            yards = 3 + Math.floor(rnd() * 12) + (rnd() < .1 + Rt.chem * .0008 ? 12 + Math.floor(rnd() * 30) : 0);
-            if (ball + yards >= 100) { yards = 100 - ball; td = true; }
-            st.cmp++; st.yds += yards; kind = 'comp';
-            text = td ? line('td', { receiver: target.name }) : `${D.config.player.short} to ${target.name}, ${yards} yards.`;
-            if (afterInt && Rt.comp >= 55) { comment = line('shakeOff'); afterInt = false; }
-            else if (S.extra[target.id] && rnd() < .4) comment = limited('extraWork', 2, { receiver: target.name });
-            else if (Rt.chem >= 65 && rnd() < .12) comment = limited('timing', 1, { receiver: target.name });
-          } else {
-            kind = 'inc'; text = `Incomplete, intended for ${target.first}.`;
-            if (t > 2700 && Rt.stam < 50 && rnd() < .4) comment = limited('tired', 2);
-            else if (wrong && rnd() < .5) comment = limited('nameMix', 1, { receiver: target.name });
-            else if (rattled && rnd() < .5) comment = limited('rattled', 1);
-          }
-        }
-      } else {
-        kind = 'run'; yards = -1 + Math.floor(rnd() * 8) + (rnd() < .06 ? 12 + Math.floor(rnd() * 25) : 0);
-        if (ball + yards >= 100) { yards = 100 - ball; td = true; }
-        text = td ? line('rushTd', { rb: rb.name }) : `${rb.name.split(' ').slice(-1)[0]} runs for ${yards}.`;
-      }
-    } else {
-      const r = rnd();
-      if (r < .022) { kind = 'int'; text = 'Las Vegas defense takes it away!'; }
-      else if (r < .07) { kind = 'sack'; yards = -R2(rnd, 3, 7); text = `${o.short} quarterback sacked!`; }
-      else {
-        kind = rnd() < .55 ? 'comp' : 'run'; yards = Math.floor(-0.4 + rnd() * 9 + edge * 9 + (rnd() < .08 + edge * .12 ? 12 + rnd() * 25 : 0));
-        if (ball + yards >= 100) { yards = 100 - ball; td = true; }
-        text = td ? line('oppTd', { opponent: o.opponent }) : `${o.short} ${kind === 'run' ? 'runs' : 'completes one'} for ${yards}.`;
-      }
-    }
-    // resolve
-    if (kind === 'int') { t += 10; const spot = ball + R2(rnd, 5, 20); push({ kind, from, to: abs(Math.min(spot, 95)), text, comment, target: target?.id }); turnover(Math.min(spot, 95)); continue; }
-    ball = clamp(ball + yards, 1, 100); t += kind === 'inc' ? 6 : R2(rnd, 24, 40);
-    if (td) { if (poss === 'lv') { lv += 7; st.td += kind === 'comp' ? 1 : 0; } else op += 7; push({ kind, from, to: abs(100), text, comment, target: target?.id, score: true, td: true }); kick(); continue; }
-    if (yards >= togo) { down = 1; togo = Math.min(10, 100 - ball); } else { down++; togo -= yards; }
-    push({ kind, from, to: abs(ball), text, comment, target: target?.id });
-    if (ball <= 0) { if (poss === 'lv') op += 2; else lv += 2; kick(); }
-  }
-  if (lv === op) {
-    const win = rnd() < .5 + ((Rt.read + Rt.chem + Rt.comp + Rt.stam) / 4 - o.strength) / 200;
-    if (win) lv += 3; else op += 3;
-    push({ kind: 'fg', from: 70, to: win ? 100 : 0, poss: win ? 'lv' : 'op', text: `OVERTIME! ${win ? 'Las Vegas' : o.short} kicks the winning field goal!`, good: true, score: true });
-  }
-  push({ kind: 'note', text: C.final, from: 50, to: 50, final: true });
-  return { ev, st, lv, op };
-}
-function R2(rnd, a, b) { return Math.floor(rnd() * (b - a + 1)) + a; }
-
-// ---------------------------------------------------------------- game playback
 let anim = null;
 function stopAnim() { if (anim) { cancelAnimationFrame(anim.raf); anim = null; } }
-function playGame(G, setSB, o) {
-  return new Promise(resolve => {
-    const cv = $('#cv'); cv.hidden = false; cv.width = 362; cv.height = 272; const g = cv.getContext('2d');
-    const F = SC; const X = a => (F.goalLeft + a * (F.goalRight - F.goalLeft) / 100) / 4; const MID = (F.top + F.bottom) / 8;
-    let i = -1, start = 0, speed = 1, dur = 1000, finished = false; const feed = [];
-    const team = { lv: { j: D.config.team.jersey, h: D.config.team.trim }, op: { j: o.jersey, h: o.trim } };
-    sayToken++; clearInterval(typeIv); clearTimer(); tapHandler = null;
-    $('#nm').textContent = 'COMMENTARY'; $('#pt').hidden = true; $('#more').hidden = true;
-    const ch = $('#ch'); ch.className = 'grid';
-    const ctrl = () => {
-      ch.innerHTML = '';
-      [['WATCH', 1], ['2× SPEED', 2], ['SKIP TO RESULT', 0]].forEach(([l, s]) => {
-        const b = document.createElement('button'); b.className = 'btn ctrl' + (s && s === speed ? ' pick' : ''); b.textContent = l;
-        b.onclick = e => { e.stopPropagation(); sfx('select'); if (s) { speed = s; ctrl(); } else skip(); }; ch.appendChild(b);
-      });
-    };
-    ctrl();
-    const qc = t => { const q = Math.min(4, Math.floor(t / 900) + 1); const left = t >= 3600 ? 0 : Math.round(q * 900 - t); return [['1ST', '2ND', '3RD', '4TH'][q - 1], `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`]; };
-    const ord = n => ['', '1ST', '2ND', '3RD', '4TH'][n] || '4TH';
-    const showFeed = () => { $('#tx').innerHTML = `<div class="feed">${feed.slice(0, 3).map(f => `<div>${esc(f)}</div>`).join('')}</div>`; };
-    const apply = (e, quiet) => {
-      const [q, cl] = qc(e.t); setSB(e.lv, e.op, q, cl, e.final ? 'FINAL' : e.kind === 'note' ? '' : `${e.poss === 'lv' ? 'LV' : o.short} · ${ord(e.down)} & ${e.togo}`);
-      if (e.text) feed.unshift(e.text); if (e.comment) feed.unshift('🎙 ' + e.comment); showFeed();
-      if (quiet) return;
-      const items = []; if (e.comment) items.push({ t: e.comment, c: 'gold' });
-      if (e.td) items.push({ t: e.poss === 'lv' ? 'TOUCHDOWN!' : `${o.short} TOUCHDOWN`, c: e.poss === 'lv' ? 'up' : 'down' });
-      if (e.kind === 'int') items.push({ t: e.poss === 'lv' ? 'INTERCEPTION' : 'TURNOVER!', c: e.poss === 'lv' ? 'down' : 'up' });
-      if (items.length) popup(items);
-      if (e.td && e.poss === 'lv') sfx('td'); else if (e.kind === 'int' || e.kind === 'sack') sfx(e.poss === 'lv' ? 'down' : 'up'); else if (e.kind === 'note' && !e.final) sfx('whistle');
-    };
-    const next = now => {
-      i++; if (i >= G.ev.length) { finish(); return; }
-      const e = G.ev[i]; apply(e);
-      dur = (e.kind === 'note' ? (e.comment ? 1500 : 900) : e.poss === 'lv' ? 1500 : 800) / speed; if (e.comment || e.td) dur += 600 / speed;
-      start = now;
-    };
-    const finish = () => {
-      if (finished) return; finished = true; stopAnim();
-      const e = G.ev.at(-1); setSB(e.lv, e.op, '4TH', '0:00', 'FINAL'); draw(e, 1);
-      ch.innerHTML = '';
-      const b = document.createElement('button'); b.className = 'btn ctrl'; b.textContent = '▶ SEE THE STATS'; b.onclick = e2 => { e2.stopPropagation(); sfx('select'); resolve(); }; ch.appendChild(b);
-      tapHandler = null;
-    };
-    const skip = () => { for (let k = i + 1; k < G.ev.length; k++) { const e = G.ev[k]; if (e.text) feed.unshift(e.text); if (e.comment) feed.unshift('🎙 ' + e.comment); } i = G.ev.length - 1; showFeed(); finish(); };
-    const sprite = (x, y, tm) => { x = Math.round(x); y = Math.round(y); g.fillStyle = '#0006'; g.fillRect(x - 2, y + 3, 5, 1); g.fillStyle = tm.h; g.fillRect(x - 1, y - 5, 3, 2); g.fillStyle = tm.j; g.fillRect(x - 2, y - 3, 5, 4); g.fillStyle = '#ddd'; g.fillRect(x - 2, y + 1, 2, 2); g.fillRect(x + 1, y + 1, 2, 2); };
-    const draw = (e, p) => {
-      g.clearRect(0, 0, 362, 272); if (!e) return;
-      const dir = e.poss === 'lv' ? 1 : -1; const lx = X(e.from), ex = X(e.to);
-      const a = settings.reduced ? (p > .5 ? 1 : 0) : clamp((p - .18) / .62, 0, 1);
-      if (e.kind !== 'note') { g.fillStyle = '#3b7bffaa'; g.fillRect(Math.round(lx), F.top / 4, 1, (F.bottom - F.top) / 4); }
-      const off = team[e.poss], def = team[e.poss === 'lv' ? 'op' : 'lv'];
-      const kickPlay = e.kind === 'punt' || e.kind === 'fg';
-      const pass = ['comp', 'inc', 'int'].includes(e.kind); const run = e.kind === 'run'; const sack = e.kind === 'sack';
-      // carrier position
-      const qbx = lx - dir * (6 + (pass || sack ? a * 6 : 0)), qby = MID;
-      let tgtY = MID + (e.target ? ((D.roster.findIndex(m => m.id === e.target) % 2) ? 1 : -1) * (14 + (e.target.length % 3) * 9) : 18);
-      let carrier = [qbx, qby];
-      if (run) carrier = [lx - dir * 8 + (ex - lx + dir * 8) * a, MID + 4 - a * 4];
-      if (pass && a > .55) { const k = (a - .55) / .45; carrier = [lx + (ex - lx) * Math.min(1, k * 1.2), tgtY]; }
-      // offense
-      [-14, -7, 0, 7, 14].forEach(d => sprite(lx - dir * 3 + dir * a * 3, MID + d, off));
-      sprite(qbx, qby, off);
-      sprite(run ? carrier[0] : lx - dir * 14, run ? carrier[1] : MID + 6, off);
-      const wrs = [-48, 48, -30, 26];
-      wrs.forEach((d, k) => { const depth = (pass && k === 0 && e.target) ? 0 : (12 + k * 7) * a; const isT = pass && k === 0; const y = isT ? MID + d + (tgtY - MID - d) * a : MID + d; const x = isT ? lx + (ex - lx) * Math.min(1, a * 1.1) : lx - dir * 3 + dir * depth; sprite(x, y, off); });
-      // defense converges on carrier
-      const dpos = [[4, -10], [4, -3], [4, 4], [4, 11], [14, -20], [14, 0], [14, 20], [9, -50], [9, 50], [30, -24], [30, 26]];
-      dpos.forEach(([dx, dy]) => { const sx = lx + dir * dx, sy = MID + dy; const k = kickPlay ? 0 : a * .8; sprite(sx + (carrier[0] - sx) * k * (dx > 10 ? 1 : .6), sy + (carrier[1] - sy) * k * .7, def); });
-      // ball
-      let bx = carrier[0], by = carrier[1] - 1;
-      if (pass && a > .3 && a <= .55) { const k = (a - .3) / .25; bx = qbx + (lx + (ex - lx) * .9 - qbx) * k; by = qby + (tgtY - qby) * k - Math.sin(k * Math.PI) * 10; }
-      if (kickPlay) { bx = lx + (ex - lx) * a; by = MID - Math.sin(a * Math.PI) * 30; }
-      if (e.kind === 'inc' && a > .55) { by = tgtY + 6; bx = lx + (ex - lx) * .9 + dir * 8; }
-      if (e.kind !== 'note') { g.fillStyle = '#7a3e1c'; g.fillRect(Math.round(bx) - 1, Math.round(by), 3, 2); g.fillStyle = '#fff'; g.fillRect(Math.round(bx), Math.round(by), 1, 1); }
-    };
-    let lastNow = 0;
-    const loop = now => {
-      anim.raf = requestAnimationFrame(loop);
-      if (!$('#pause').hidden || !$('#guide').hidden) { if (lastNow) start += now - lastNow; lastNow = now; return; }
-      lastNow = now;
-      if (!start) start = now;
-      if (i < 0 || now - start >= dur) next(now);
-      if (finished) return;
-      const e = G.ev[i]; draw(e, Math.min(1, (now - start) / dur));
-    };
-    stopAnim(); anim = { raf: requestAnimationFrame(loop) };
-  });
-}
 
 // ---------------------------------------------------------------- boot
+function FX_READY() { const go = () => FX.start(); document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go(); }
 (async function boot() {
-  saveSettings(); hud();
+  saveSettings(); FX_READY(); hud();
   try { await loadData(); }
   catch (e) { $('#tx').textContent = 'Could not load the game data files. If you opened this from disk, run it from a web server.'; console.error(e); return; }
   document.title = D.config.title;

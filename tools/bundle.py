@@ -2,12 +2,13 @@ import os, re, json, base64
 import sys
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 assets={}
-for d in ['img','audio']:
+for d in ['img','audio','fonts']:
     for dp,_,fs in os.walk(os.path.join(R,d)):
         for f in fs:
             p=os.path.relpath(os.path.join(dp,f),R)
+            if f.endswith('.txt') or 'work-sans' in f: continue
             if p in ('img/portraits/marcus-reed.webp','img/portraits/tyler-brooks.webp','img/portraits/jay-carter.webp'): continue
-            mime={'webp':'image/webp','mp3':'audio/mpeg','png':'image/png','jpg':'image/jpeg'}[f.rsplit('.',1)[1]]
+            mime={'webp':'image/webp','mp3':'audio/mpeg','png':'image/png','jpg':'image/jpeg','woff2':'font/woff2'}[f.rsplit('.',1)[1]]
             assets[p]=f'data:{mime};base64,'+base64.b64encode(open(os.path.join(dp,f),'rb').read()).decode()
 def sub(text):
     # replace longest paths first
@@ -30,6 +31,9 @@ for name in re.findall(r'<script src="js/([\w.]+)"></script>',html):
 icons={p.split('/')[-1][:-5]:u for p,u in assets.items() if p.startswith('img/icons/')}
 pre='<script>window.__FME_DATA='+json.dumps(data,ensure_ascii=False).replace('</','<\\/')+';window.__FME_ICONS='+json.dumps(icons)+';</script>\n'
 html=re.sub(r'(<script src="js/[\w.]+"></script>\n?)+', lambda m: pre+js, html, count=1)
+html=re.sub(r'<link rel="(manifest|apple-touch-icon)"[^>]*>\n','',html)
+html=html.replace('href="img/favicon-32.png"','href="'+assets['img/favicon-32.png']+'"')
+html=re.sub(r'url\("(fonts/[^"]+)"\)',lambda m:'url("'+assets[m.group(1)]+'")',html)
 html=html.replace('src="audio/theme.mp3"','src="'+assets['audio/theme.mp3']+'"')
 out=os.path.join(R,'dist','the-fernando-mendoza-experience.html')
 open(out,'w').write(html)

@@ -28,7 +28,7 @@ The media kit (trailer, screenshots, logo, key art, banner, app icon and ready-t
 - **Vegas nights out:** walkable venues, a circle of friends, rides home, public attention.
 - **Vegas Circle:** fictional nightlife contacts, some supportive and some bad influences.
 - **Faith & Reflection:** optional routine with a private journal (no scores).
-- **Sunday:** seeded simulation (skip gives the same result), real 2026 schedule.
+- **Sunday:** a seeded game you watch and steer. It stops on big downs so you can read the defense and call the play. Skip lets Coach call the rest. Real 2026 schedule.
 - **Variety:** rookie styles, weekly twists, road weather.
 - **Extras:** How to Play guide, pause menu, settings, theme music, autosave.
 
@@ -37,13 +37,17 @@ The media kit (trailer, screenshots, logo, key art, banner, app icon and ready-t
 | Path | What it is |
 | --- | --- |
 | `index.html` | Page, styles and layout |
-| `js/game.js` | Core engine: week loop, Mom, media, study, Sunday sim |
+| `js/game.js` | Core engine: week loop, Mom, media, study, Sunday scenes |
+| `js/gameday.js` | Sunday: the seeded simulation, your play calls, on-field playback |
+| `js/fx.js` | Scene effects, transitions, weather, week strip, label fitting |
 | `js/social.js` | Phone feed |
 | `js/nights.js` | Nights out |
 | `js/faith.js` | Faith & Reflection |
 | `js/circle.js` | Vegas Circle contacts |
 | `data/*.json` | All editable content: dialogue, roster, schedule, events, scene layouts |
 | `img/`, `audio/` | Art, portraits, icons, theme music |
+| `fonts/` | Silkscreen, Pixelify Sans, VT323 (digits) and Work Sans, each under the SIL Open Font License |
+| `press/` | Press page, trailer, screenshots, logo and the press kit ZIP |
 | `tools/bundle.py` | Rebuilds the one-file version in `dist/` |
 | `media/` | Video ad |
 

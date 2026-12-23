@@ -32,17 +32,21 @@ function nightInvite() {
 // ---------------------------------------------------------------- drawing
 const FACE_CACHE = {};
 let faceOf = (key, look) => FACE_CACHE[key] || (FACE_CACHE[key] = pixelFace({ ...look, bg: '#3b2f7a' }));
-function drawPerson(g, x, y, o, t, bob = 0) {
-  const P = (a, b, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x + a), Math.round(y + b + bob), w, h); };
-  g.fillStyle = '#0006'; g.fillRect(Math.round(x - 6), Math.round(y + 11), 12, 3);
-  P(-4, 4, 3, 8, o.pants || '#2a2a3a'); P(1, 4, 3, 8, o.pants || '#2a2a3a');
-  P(-6, -5, 12, 10, o.shirt || '#18181c'); P(-8, -4, 2, 7, o.skin); P(6, -4, 2, 7, o.skin);
-  P(-4, -14, 8, 9, o.skin);
-  P(-5, -16, 10, 4, o.hair); if (o.curly) { P(-6, -15, 2, 5, o.hair); P(4, -15, 2, 5, o.hair); P(-3, -17, 6, 1, o.hair); }
-  if (o.hat) P(-5, -17, 11, 3, o.hat);
-  P(-2, -10, 1, 1, '#111'); P(2, -10, 1, 1, '#111');
+function drawPerson(g, x, y, o, t, bob = 0, step = 0) {
+  x = Math.round(x); y = Math.round(y + bob); const P = (a, b, w, h, c) => { g.fillStyle = c; g.fillRect(x + a, y + b, w, h); };
+  const L = step ? (Math.floor(step) % 2 ? 2 : -2) : 0, pants = o.pants || '#2a2a3a', shirt = o.shirt || '#18181c', edge = '#07040f';
+  g.fillStyle = '#0007'; g.fillRect(x - 7, y + 11 - bob, 14, 3);
+  P(-6, 3, 5, 9 + Math.min(0, L), edge); P(1, 3, 5, 9 + Math.min(0, -L), edge); P(-5, 4, 3, 7 + Math.min(0, L), pants); P(2, 4, 3, 7 + Math.min(0, -L), pants);
+  P(-9, -6, 18, 10, edge); P(-7, -5, 14, 9, shirt); P(-7, -5, 14, 2, '#ffffff22'); P(3, -3, 4, 7, '#0003');           // body, light, shade
+  P(-8, -4, 2, 7 + (L > 0 ? -2 : 0), o.skin); P(6, -4, 2, 7 + (L < 0 ? -2 : 0), o.skin);
+  P(-6, -18, 12, 14, edge); P(-5, -14, 10, 9, o.skin); P(3, -13, 2, 8, '#0002');
+  P(-5, -17, 10, 4, o.hair); P(-5, -14, 1, 3, o.hair); P(4, -14, 1, 3, o.hair); P(-3, -17, 4, 1, '#ffffff33');
+  if (o.curly) { P(-6, -16, 2, 5, o.hair); P(4, -16, 2, 5, o.hair); P(-4, -19, 8, 2, o.hair); P(-2, -18, 2, 1, '#9a5a30'); }
+  if (o.hat) { P(-6, -18, 12, 4, o.hat); P(-7, -14, 14, 1, edge); }
+  if (o.num) { P(-3, -3, 1, 5, '#e3dcff'); P(0, -3, 3, 1, '#e3dcff'); P(0, -1, 3, 1, '#e3dcff'); P(0, 1, 3, 1, '#e3dcff'); P(0, -2, 1, 1, '#e3dcff'); P(2, 0, 1, 1, '#e3dcff'); }
+  P(-3, -11, 2, 2, '#fff'); P(1, -11, 2, 2, '#fff'); P(-2, -11, 1, 2, '#1a0e1a'); P(2, -11, 1, 2, '#1a0e1a'); P(-1, -7, 3, 1, '#8a3a3a');
 }
-const PLAYER_LOOK = { skin: '#d39a72', hair: '#6b3a1c', curly: true, shirt: '#18181c', pants: '#9c98b4' };
+const PLAYER_LOOK = { skin: '#d39a72', hair: '#6b3a1c', curly: true, shirt: '#18181c', pants: '#9c98b4', num: true };
 function drawVenue(N, t) {
   const g = N.g, V = N.venue, map = N.map;
   g.clearRect(0, 0, COLS * TILE, ROWS * TILE);
@@ -68,7 +72,7 @@ function drawVenue(N, t) {
   }
   // light beams
   if (/club|rooftop/.test(N.venueId)) {
-    g.save(); g.globalAlpha = .12;
+    g.save(); g.globalAlpha = .1; g.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 3; i++) { const a = t / 1400 + i * 2.1; g.fillStyle = V.neon[i % V.neon.length]; g.beginPath(); g.moveTo(COLS * TILE / 2, 0); g.lineTo(COLS * TILE / 2 + Math.cos(a) * 260 - 30, ROWS * TILE); g.lineTo(COLS * TILE / 2 + Math.cos(a) * 260 + 30, ROWS * TILE); g.fill(); }
     g.restore();
   }
@@ -83,13 +87,30 @@ function drawVenue(N, t) {
     const x = n.c * TILE + 16, y = n.r * TILE + 16;
     if (n.friend) { g.strokeStyle = '#62e391'; g.lineWidth = 2; g.strokeRect(x - 10, y + 9, 20, 6); }
     drawPerson(g, x, y, { ...n.look, curly: false, shirt: n.friend ? '#2f8a4a' : n.look.shirt || '#4a3a7a' }, t, 0);
-    const bob = Math.sin(t / 250) > 0 ? 0 : -2;
-    g.fillStyle = n.friend ? '#62e391' : '#ffc62b'; g.fillRect(x - 4, y - 30 + bob, 8, 9); g.fillStyle = '#141a4a'; g.fillRect(x - 1, y - 28 + bob, 2, 4); g.fillRect(x - 1, y - 23 + bob, 2, 1);
   });
   // you
-  const px = N.pos.c * TILE + 16, py = N.pos.r * TILE + 16;
+  const gx = N.pos.c * TILE + 16, gy = N.pos.r * TILE + 16; if (N.vx === undefined || Math.abs(N.vx - gx) + Math.abs(N.vy - gy) > TILE * 3 || settings.reduced) { N.vx = gx; N.vy = gy; }
+  const dt = Math.min(50, t - (N.vt || t)); N.vt = t; const mv = dt * .26; N.walking = Math.abs(gx - N.vx) + Math.abs(gy - N.vy) > 1;
+  N.vx += clamp(gx - N.vx, -mv, mv); N.vy += clamp(gy - N.vy, -mv, mv); const px = N.vx, py = N.vy;
   g.strokeStyle = '#ffc62b'; g.lineWidth = 2; g.strokeRect(px - 10, py + 9, 20, 6);
-  drawPerson(g, px, py, PLAYER_LOOK, t, 0);
+  drawPerson(g, px, py, PLAYER_LOOK, t, 0, N.walking ? t / 110 : 0);
+  lightVenue(N, g, t, px, py);
+}
+// pools of coloured light over a darkened room, drawn small and scaled up so it stays chunky
+const LM = document.createElement('canvas');
+function lightVenue(N, g, t, px, py) {
+  const w = COLS * 8, h = ROWS * 8; if (LM.width !== w) { LM.width = w; LM.height = h; }
+  const k = LM.getContext('2d'); k.globalCompositeOperation = 'source-over'; k.fillStyle = /lounge/.test(N.venueId) ? '#9a8ab4' : /casino/.test(N.venueId) ? '#b0909c' : '#a79de0'; k.fillRect(0, 0, w, h); k.globalCompositeOperation = 'lighter';
+  const pool = (x, y, r, c, a) => { const q = k.createRadialGradient(x / 4, y / 4, 0, x / 4, y / 4, r / 4); q.addColorStop(0, c); q.addColorStop(1, '#0000'); k.globalAlpha = a; k.fillStyle = q; k.fillRect(0, 0, w, h); };
+  const V = N.venue; pool(px, py - 4, 54, '#ffe6b8', .75);
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const ch = N.map[r][c], x = c * TILE + 16, y = r * TILE + 16;
+    if (ch === 'D' && (r + c) % 2) pool(x, y, 40, V.neon[(Math.floor(t / 400) + r + c) % V.neon.length], .45);
+    if (ch === 'B' && c % 2) pool(x, y, 52, '#ffb84a', .55); if (ch === 'K') pool(x, y, 70, V.neon[Math.floor(t / 250) % V.neon.length], .8);
+    if (ch === 'S') pool(x, y, 34, '#ffb03a', .5); if (ch === 'T') pool(x, y, 34, '#ffc98a', .55); if (ch === 'V') pool(x, y, 30, '#c46aff', .35); if (ch === 'P') pool(x, y, 40, '#6ac8ff', .6); if (ch === 'E') pool(x, y - 10, 34, '#62e391', .8); if (ch === 'G') pool(x, y, 34, '#9affb0', .35); }
+  N.npcs.forEach(n => pool(n.c * TILE + 16, n.r * TILE + 8, 34, n.friend ? '#8affb0' : '#ffe08a', .55));
+  k.globalAlpha = 1; g.save(); g.imageSmoothingEnabled = false; g.globalCompositeOperation = 'multiply'; g.drawImage(LM, 0, 0, COLS * TILE, ROWS * TILE); g.restore();
+  // markers stay bright
+  N.npcs.forEach(n => { const x = n.c * TILE + 16, y = n.r * TILE + 16, b = Math.sin(t / 250) > 0 ? 0 : -2; g.fillStyle = '#07040f'; g.fillRect(x - 6, y - 34 + b, 12, 13); g.fillStyle = n.friend ? '#62e391' : '#ffc62b'; g.fillRect(x - 5, y - 33 + b, 10, 11); g.fillStyle = '#141a4a'; g.fillRect(x - 1, y - 31 + b, 2, 4); g.fillRect(x - 1, y - 26 + b, 2, 2); });
 }
 
 // ---------------------------------------------------------------- the night
@@ -213,8 +234,8 @@ async function memoryQuiz(N) {
 async function runNight(inv) {
   S.contacts = S.contacts || []; S.circle = S.circle || {};
   const tier = fameTier();
-  scene('night');
-  zone([0, 0, SC.w, SC.h], 'title', `<h1>${esc(inv.short)}</h1><p>${esc(inv.title.toUpperCase())}</p>`);
+  scene('night'); FX.night(true);
+  zone([SC.w * .04, SC.h * .04, SC.w * .96, SC.h * .42], 'title neon', `<h1>${esc(inv.short)}</h1><p>${esc(inv.title.toUpperCase())}</p>`);
   const friend = await chooseFriend(inv);
   const lb = await say({ text: 'Before you go: set a leave time?', choices: [{ text: 'Home by 11:30.', v: 1410 }, { text: 'Home by 12:30.', v: 1470 }, { text: 'No plan. See how it goes.', v: null }] });
   const N = { inv, tier, friend, chaos: friend && NJ().circle[friend].chaos, t: NJ().startMinutes, vibe: 0, budget: 0, leaveBy: lb.v, met: [], public: [], usedEnc: [], leaving: null, followed: 0 };
@@ -291,7 +312,7 @@ async function runNight(inv) {
 }
 async function finishNight(N, skippedFilm) {
   const home = N.t + 20;
-  scene('night');
+  scene('night'); FX.night(true);
   const vibe = Math.round(clamp(N.vibe, 0, 20));
   const good = N.public.filter(p => p.good), bad = N.public.filter(p => !p.good);
   zone([SC.w * .1, SC.h * .1, SC.w * .9, SC.h * .9], 'stats', `<div class="h">NIGHT RECAP</div><span>HOME AT</span><b>${clock(home)}</b><span>VIBE</span><b>${vibe}/20</b><span>PEOPLE MET</span><b>${N.met.length}</b><span>PHOTOS & CLIPS</span><b>${N.public.length + (N.spotted || 0)}</b>${N.public.length ? `<div class="titles">${N.public.slice(0, 3).map(p => `<span style="border-color:${p.good ? 'var(--good)' : 'var(--bad)'};color:${p.good ? 'var(--good)' : 'var(--bad)'}">${esc(p.text)}</span>`).join('')}</div>` : ''}`);
